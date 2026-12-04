@@ -25,25 +25,57 @@ export interface StudentProfile {
 export class ProfileService {
   profile = signal<StudentProfile | null>(null);
   loading = signal(true);
+  error = signal<string | null>(null);
+
+  private async fetchProfileWithRetry(userId: string, retries: number = 3, delayMs: number = 800): Promise<StudentProfile | null> {
+    let lastError: any = null;
+
+    for (let attempt = 1; attempt <= retries; attempt++) {
+      try {
+        const { data: profile, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .single();
+
+        if (error || !profile) {
+          // Profile row genuinely missing — not a transient failure, don't retry
+          return null;
+        }
+
+        return profile;
+      } catch (err) {
+        lastError = err;
+        console.warn(`[ProfileService] Attempt ${attempt}/${retries} failed for user ${userId}:`, err);
+        if (attempt < retries) {
+          await new Promise((resolve) => setTimeout(resolve, delayMs * attempt));
+        }
+      }
+    }
+
+    console.error('[ProfileService] All retry attempts failed for user', userId, lastError);
+    return null;
+  }
 
   async loadProfile(userId: string): Promise<void> {
     this.loading.set(true);
-    try {
-      const { data: profile, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
+    this.error.set(null);
 
-      if (error || !profile) {
+    try {
+      const profile = await this.fetchProfileWithRetry(userId);
+
+      if (!profile) {
         this.profile.set(null);
+        this.error.set('Unable to load your student credentials. Please try again.');
         return;
       }
 
       this.profile.set(profile);
+      this.error.set(null);
     } catch (err) {
       console.error('[ProfileService] Error loading profile:', err);
       this.profile.set(null);
+      this.error.set(err instanceof Error ? err.message : 'Failed to load profile.');
     } finally {
       this.loading.set(false);
     }

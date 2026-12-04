@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternLink — Student Internship Application Flow (Entry C, Exit circle 2)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f4f6f8; color: #1f2937; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 18px; color: #374151; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .sub { font-size: 13px; color: #6b7280; margin-bottom: 24px; }
+  .sub b { color: #111827; }
+  svg { width: 100%; height: auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: visible; }
+  .note { margin-top: 16px; font-size: 13px; color: #4b5563; line-height: 1.5; }
+  .note b { color: #111827; }
+  .badge { display:inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+  .ok { background:#dcfce7; color:#166534; border:1px solid #bbf7d0; }
+  .bad { background:#fecaca; color:#991b1b; border:1px solid #fecaca; }
+  .key { display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 16px; font-size: 12px; color:#4b5563; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>InternLink — Student Internship Application Flow</h1>
+  <div class="key">
+    <span class="badge ok">Entry C</span> = from Student Dashboard hub
+    <span class="badge bad">Exit circle 2</span> = return to Student Dashboard hub
+  </div>
+  <div class="sub"><b>Corrected per the spec + live code:</b> "No" from Slots &gt; 0 loops back to the Detail Modal (not to an exit). "Student ID missing" and "Already applied" both return to the Detail Modal so the student can keep browsing. The Result Modal exits via circle 2 to the Dashboard hub.</div>
+
+  <svg viewBox="0 0 1080 1050" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student internship application flowchart">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/>
+      </marker>
+      <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+      </marker>
+      <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/>
+      </marker>
+    </defs>
+
+    <!-- Border frame -->
+    <rect x="20" y="20" width="1040" height="1000" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Color key: rect=screen #3498db, button/action #5dade2, decision diamond #fff3cd, parallelogram user input #aed6f1, pentagon connector #af7ac5, circle connector #ecf0f1 -->
+
+    <!-- ===== Entry C ===== -->
+    <g id="C" transform="translate(540, 30)">
+      <polygon points="30,0 70,0 85,25 70,50 30,50 15,25" fill="#af7ac5" stroke="#6c3483" stroke-width="2"/>
+      <text x="50" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">C</text>
+    </g>
+
+    <!-- Entry arrow C -> Postings Screen -->
+    <line x1="540" y1="80" x2="540" y2="120" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Postings Screen -->
+    <rect x="440" y="120" width="200" height="50" rx="6" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="540" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Internship Postings Screen</text>
+
+    <!-- Load open postings -->
+    <rect x="440" y="190" width="200" height="50" rx="6" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="540" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Load open postings</text>
+    <line x1="540" y1="170" x2="540" y2="190" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="540" y1="240" x2="540" y2="260" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Search parallelogram -->
+    <polygon points="415,260 495,260 515,310 435,310" fill="#aed6f1" stroke="#2980b9" stroke-width="2"/>
+    <text x="465" y="283" text-anchor="middle" font-size="12" fill="#333" font-weight="700">Search by country,</text>
+    <text x="465" y="297" text-anchor="middle" font-size="12" fill="#333" font-weight="700">track, or degree</text>
+    <line x1="540" y1="310" x2="540" y2="330" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Department filter -->
+    <polygon points="415,330 495,330 515,380 435,380" fill="#aed6f1" stroke="#2980b9" stroke-width="2"/>
+    <text x="465" y="353" text-anchor="middle" font-size="12" fill="#333" font-weight="700">Department filter</text>
+    <text x="465" y="367" text-anchor="middle" font-size="12" fill="#333" font-weight="700">dropdown</text>
+    <line x1="540" y1="380" x2="540" y2="400" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Degree program filter -->
+    <polygon points="415,400 495,400 515,450 435,450" fill="#aed6f1" stroke="#2980b9" stroke-width="2"/>
+    <text x="465" y="423" text-anchor="middle" font-size="12" fill="#333" font-weight="700">Degree program filter</text>
+    <text x="465" y="437" text-anchor="middle" font-size="12" fill="#333" font-weight="700">dropdown</text>
+    <line x1="540" y1="450" x2="540" y2="470" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Click posting card / Detail Modal -->
+    <rect x="440" y="470" width="200" height="50" rx="6" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="540" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Click posting card → open</text>
+    <text x="540" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">detail modal</text>
+    <line x1="540" y1="520" x2="540" y2="540" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="440" y="540" width="200" height="50" rx="6" fill="#5dade2" stroke="#2874a6" stroke-width="2"/>
+    <text x="540" y="568" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Internship Detail Modal</text>
+
+    <!-- Slots > 0? diamond -->
+    <polygon points="540,610 600,630 540,670 480,630" fill="#fff3cd" stroke="#856404" stroke-width="2"/>
+    <text x="540" y="625" text-anchor="middle" font-size="13" font-weight="700" fill="#333">Slots &gt; 0?</text>
+    <line x1="540" y1="590" x2="540" y2="610" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Slots YES path -->
+    <path d="M600,630 L720,630 L720,690" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="695" y="620" text-anchor="end" font-size="12" font-weight="700" fill="#166534">Yes</text>
+
+    <!-- Slots NO path -->
+    <path d="M480,630 L360,630 L360,690 L460,690" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="385" y="620" text-anchor="start" font-size="12" font-weight="700" fill="#991b1b">No</text>
+    <!-- back into Detail Modal -->
+    <line x1="460" y1="690" x2="460" y2="590" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="445" y="645" text-anchor="end" font-size="11" fill="#991b1b" font-style="italic">back to Detail Modal</text>
+
+    <!-- Apply Now button -->
+    <rect x="740" y="690" width="150" height="48" rx="6" fill="#5dade2" stroke="#2874a6" stroke-width="2"/>
+    <text x="815" y="716" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Apply Now button</text>
+
+    <!-- Student ID present? diamond -->
+    <polygon points="815,760 875,780 815,800 755,780" fill="#fff3cd" stroke="#856404" stroke-width="2"/>
+    <text x="815" y="774" text-anchor="middle" font-size="12" font-weight="700" fill="#333">Student ID</text>
+    <text x="815" y="788" text-anchor="middle" font-size="12" font-weight="700" fill="#333">present?</text>
+    <line x1="815" y1="738" x2="815" y2="760" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Student ID NO path -->
+    <path d="M755,780 L640,780 L640,690 L660,690" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="665" y="770" text-anchor="start" font-size="12" font-weight="700" fill="#991b1b">No</text>
+    <!-- Up to "Unable to identify account" -->
+    <line x1="640" y1="780" x2="640" y2="600" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="640" y1="600" x2="600" y2="600" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="630" y="585" text-anchor="end" font-size="11" fill="#991b1b" font-style="italic">Unable to identify account</text>
+
+    <!-- Unable to identify account rect -->
+    <rect x="500" y="560" width="200" height="48" rx="6" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="600" y="586" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Unable to identify account</text>
+
+    <!-- Student ID YES path -->
+    <path d="M875,780 L1000,780 L1000,690" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="1005" y="770" font-size="12" font-weight="700" fill="#166534">Yes</text>
+
+    <!-- Already applied to this company? diamond -->
+    <polygon points="1040,650 1100,670 1040,690 980,670" fill="#fff3cd" stroke="#856404" stroke-width="2"/>
+    <text x="1040" y="662" text-anchor="middle" font-size="11" font-weight="700" fill="#333">Already applied</text>
+    <text x="1040" y="676" text-anchor="middle" font-size="11" font-weight="700" fill="#333">to this company?</text>
+    <line x1="1000" y1="690" x2="1000" y2="650" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Already applied YES -->
+    <path d="M1100,670 L1160,670 L1160,430 L860,430" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="1180" y="660" font-size="12" font-weight="700" fill="#991b1b">Yes</text>
+    <line x1="860" y1="430" x2="860" y2="520" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+    <text x="1185" y="510" text-anchor="start" font-size="11" fill="#991b1b" font-style="italic">Already applied alert</text>
+
+    <!-- Already applied alert rect -->
+    <rect x="820" y="380" width="160" height="48" rx="6" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+    <text x="900" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Already applied alert</text>
+    <!-- alert -> back to Detail Modal -->
+    <line x1="900" y1="380" x2="900" y2="540" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+
+    <!-- Already applied NO path -->
+    <path d="M1040,690 L1040,800 L815,800" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="1055" y="695" font-size="12" font-weight="700" fill="#166534">No</text>
+
+    <!-- Create application record -->
+    <rect x="710" y="800" width="210" height="50" rx="6" fill="#5dade2" stroke="#2874a6" stroke-width="2"/>
+    <text x="815" y="828" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Create application record</text>
+
+    <!-- Application Submitted Result Modal -->
+    <rect x="710" y="860" width="210" height="50" rx="6" fill="#5dade2" stroke="#2874a6" stroke-width="2"/>
+    <text x="815" y="888" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Application Submitted</text>
+    <text x="815" y="902" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Result Modal</text>
+
+    <!-- circle 2 exit -->
+    <circle cx="815" cy="940" r="20" fill="#ecf0f1" stroke="#7f8c8d" stroke-width="2"/>
+    <text x="815" y="945" text-anchor="middle" font-size="13" font-weight="700" fill="#333">2</text>
+    <line x1="815" y1="910" x2="815" y2="920" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="820" y="965" text-anchor="start" font-size="11" fill="#111827" font-weight="700">→ return to Student Dashboard hub</text>
+
+  </svg>
+
+  <div class="note">
+    <b>What changed vs. your image:</b>
+    <ul style="margin:6px 0 0 20px; padding:0;">
+      <li>Slots &gt; 0? → <span style="color:#991b1b">No</span> now loops back to the <b>Internship Detail Modal</b> (was sent to an exit circle, ending the flow early).</li>
+      <li>Student ID missing → <b>Unable to identify account</b> now returns to the Detail Modal (was a dead-end arrow).</li>
+      <li>Already applied → alert now returns to the Detail Modal (was a dead end).</li>
+      <li>Application Submitted Result Modal exits via <b>circle 2</b> back to the Student Dashboard hub (was pentagon E).</li>
+      <li>Circle 2 is now the single exit point of this sub-flow, matching the spec ("Entry C / Exit circle 2").</li>
+    </ul>
+    <div class="note" style="margin-top:10px;"><b>Note on live code:</b> the Angular app actually navigates to <code>/dashboard/document-checklist</sub> after a successful submission (<code>internship-postings-page.ts:493</code>), whereas the spec sends students back to the dashboard hub via circle 2. The chart above follows the spec; swap circle 2's target to Document Checklist if you want it to match the running app exactly.</div>
+  </div>
+</div>
+
+</body>
+</html>

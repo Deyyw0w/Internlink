@@ -159,7 +159,10 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    await this.loadProfile(session.user);
+    // Load profile via shared service (includes retry logic for transient fetch failures)
+    await this.profileService.loadProfile(session.user.id);
+    await this.applyProfile(this.profileService.profile());
+
     await this.subscribeToApplicationUpdates();
 
     // Listen to auth state changes (covers page refreshes and redirects)
@@ -177,7 +180,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
         return;
       }
 
-      await this.loadProfile(session.user);
+      await this.profileService.loadProfile(session.user.id);
+      await this.applyProfile(this.profileService.profile());
     });
   }
 
@@ -261,58 +265,46 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       });
   }
 
-  private async loadProfile(user: any): Promise<void> {
-    console.log('[Dashboard] Loading profile for user:', user.id);
-
-    try {
-      const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .single();
-
-      console.log('[Dashboard] Profile result:', { profile: profile?.full_name, profileError });
-
-      if (profileError || !profile) {
-        console.log('[Dashboard] No profile found for user:', user.id);
-        this.profileService.profile.set(null);
-        this.profileService.loading.set(false);
-        this.loading = false;
-        this.cdr.markForCheck();
-        void this.router.navigate(['/login']);
-        return;
-      }
-
-      this.studentName = profile.full_name;
-      this.studentEmail = profile.email;
-      this.studentId = profile.student_id;
-      this.degreeProgram = profile.degree_program;
-      this.departmentName = profile.department_name;
-      this.departmentAbbreviation = profile.department_abbreviation;
-      this.practicumHours = profile.practicum_hours ?? 0;
-      this.profileInitials = this.computeInitials(profile.full_name);
-
-      // Expose to the topbar (and any other component) via shared service
-      this.profileService.profile.set(profile);
-      this.profileService.loading.set(false);
-
-      await this.loadDashboardData(profile.student_id);
-
-      this.studentPills = [
-        { label: 'Student ID', value: this.studentId, accent: false },
-        { label: 'Program', value: this.degreeProgram, accent: false },
-        { label: 'Required Hours', value: `${this.practicumHours} hrs`, accent: true },
-      ];
-
-      console.log('[Dashboard] Profile loaded:', this.studentName, this.studentId);
-    } catch (err) {
-      console.error('[Dashboard] Error loading profile:', err);
-      this.profileService.profile.set(null);
-    } finally {
+  private async applyProfile(profile: StudentProfile | null): Promise<void> {
+    if (!profile) {
+      console.log('[Dashboard] No profile available — clearing state');
+      this.studentName = '';
+      this.studentEmail = '';
+      this.studentId = '';
+      this.degreeProgram = '';
+      this.departmentName = '';
+      this.departmentAbbreviation = '';
+      this.practicumHours = 0;
+      this.profileInitials = '';
       this.loading = false;
       this.profileService.loading.set(false);
       this.cdr.markForCheck();
+      void this.router.navigate(['/login']);
+      return;
     }
+
+    this.studentName = profile.full_name;
+    this.studentEmail = profile.email;
+    this.studentId = profile.student_id;
+    this.degreeProgram = profile.degree_program;
+    this.departmentName = profile.department_name;
+    this.departmentAbbreviation = profile.department_abbreviation;
+    this.practicumHours = profile.practicum_hours ?? 0;
+    this.profileInitials = this.computeInitials(profile.full_name);
+
+    this.loading = false;
+    this.profileService.loading.set(false);
+    this.cdr.markForCheck();
+
+    await this.loadDashboardData(profile.student_id);
+
+    this.studentPills = [
+      { label: 'Student ID', value: this.studentId, accent: false },
+      { label: 'Program', value: this.degreeProgram, accent: false },
+      { label: 'Required Hours', value: `${this.practicumHours} hrs`, accent: true },
+    ];
+
+    console.log('[Dashboard] Profile applied:', this.studentName, this.studentId);
   }
 
   private computeInitials(fullName: string): string {
@@ -493,7 +485,7 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
         )
       : [];
 
-    const filtered = program && matchesProgram.length > 0 ? matchesProgram : all;
+    const filtered = matchesProgram;
 
     return filtered
       .slice(0, 3)

@@ -1,0 +1,236 @@
+LUCID CHART BUILD PROMPT — Capstone System Flowcharts
+=====================================================
+Copy and paste this entire prompt into an AI diagram generator, or give it to a designer/person building it in Lucid Chart.
+
+SHAPE & COLOR KEY
+-----------------
+| Element              | Lucid Chart Shape       | Fill Color   | Border Color   | Text Color   |
+|----------------------|------------------------|--------------|----------------|--------------|
+| Start/End            | Terminator (oval)      | #2ecc71      | #27ae60        | #ffffff      |
+| Page/Screen          | Rectangle              | #3498db      | #2980b9        | #ffffff      |
+| Button/Action        | Rectangle              | #5dade2      | #2874a6        | #ffffff      |
+| Decision (Yes/No)    | Diamond                | #fff3cd      | #856404        | #333333      |
+| User Input           | Parallelogram          | #aed6f1      | #2980b9        | #333333      |
+| Connector (letter)   | Pentagon / Home-plate  | #af7ac5      | #6c3483        | #ffffff      |
+| Connector (number)   | Circle (small)         | #ecf0f1      | #7f8c8d        | #333333      |
+
+Arrow Colors:
+- Yes path = Green line (#27ae60), label text "Yes"
+- No path  = Red line   (#e74c3c), label text "No"
+- Normal flow = Gray line (#666666)
+- Use 90-degree orthogonal lines inside a clean rectangular border frame
+
+---
+
+FIGURE 5.1 — MAIN DASHBOARD & NAVIGATION HUB (Page 1)
+
+Build this flow:
+1. Start: User Login (Oval/Terminator)
+2. Login (Rectangle)
+3. Input User ID and Password (Parallelogram)
+4. Email and Password Valid? (Diamond)
+5. Contact GLOCAL (Rectangle) — reached on "No" from diamond #4
+6. GLOCAL Administrator? (Diamond) — reached on "Yes" from diamond #4
+7. A (Pentagon off-page connector to Admin) — reached on "Yes" from diamond #6
+8. B (Pentagon off-page connector to Student) — reached on "No" from diamond #6
+9. 1a (Small circle loop) — Contact GLOCAL loops back to Login
+
+Connections:
+- Start → Login → Input User ID and Password → Email and Password Valid?
+- Email and Password Valid? --No (red)--> Contact GLOCAL → 1a → Login (loop)
+- Email and Password Valid? --Yes (green)--> GLOCAL Administrator?
+- GLOCAL Administrator? --Yes (green)--> A (Admin hub)
+- GLOCAL Administrator? --No (red)--> B (Student hub)
+
+---
+
+STUDENT ROLE PAGES (Entry from connector B)
+Each student sub-flowchart starts at its incoming letter pentagon and ends at its numbered return circle pointing back to the Student Dashboard hub.
+
+Page: Student Dashboard Overview (Entry: B)
+- Rectangle: Student Dashboard Overview
+- Rectangle: Load dashboard data
+- Diamond: View Dashboard tab? (Yes loops back to Dashboard; No goes to next)
+- Diamond: View Internship Postings tab? (Yes → connector C; No → next)
+- Diamond: View My Application tab? (Yes → connector D; No → next)
+- Diamond: View Document Checklist tab? (Yes → connector E; No → next)
+- Diamond: View Notifications tab? (Yes → connector F; No → next)
+- Diamond: View Student Profile tab? (Yes → connector G; No → next)
+- Diamond: View Account Settings tab? (Yes → connector H; No → Sign Out button)
+- Rectangle: Sign Out Button → Login Screen
+
+Page: Student Internship Postings (Entry: C, Exit: circle 2)
+- Rectangle: Internship Postings Screen
+- Rectangle: Load open postings
+- Parallelogram: Search by country, track, or degree
+- Parallelogram: Department filter dropdown
+- Parallelogram: Degree program filter dropdown
+- Rectangle: Click posting card → open detail modal
+- Rectangle: Internship Detail Modal
+- Diamond: Slots > 0? (Yes → Apply Now button; No → back to Detail Modal)
+- Rectangle: Apply Now button
+- Diamond: Student ID present? (No → Unable to identify account → back to Modal; Yes → next)
+- Diamond: Already applied to this company? (Yes → Already applied alert → back to Modal; No → next)
+- Rectangle: Create application record
+- Rectangle: Application Submitted Result Modal
+- Small Circle: 2 (return to Student Dashboard)
+
+Page: Student My Application (Entry: D, Exit: circle 3)
+- Rectangle: My Application Screen
+- Rectangle: Load application + requirements
+- Rectangle: Print Application Form button
+- Rectangle: Requirements list display
+- Rectangle: Re-upload button — rejected docs only
+- Parallelogram: File upload input — max 20 MB
+- Diamond: File valid? (Yes → Upload file → update status to pending → Re-uploaded popup; No → File too large alert → back to File upload input)
+- Rectangle: Request Removal button
+- Rectangle: Confirm Removal dialog
+- Rectangle: Removal pending admin approval
+- Small Circle: 3
+
+Page: Student Document Checklist (Entry: E, Exit: circle 4)
+- Rectangle: Document Checklist Screen
+- Rectangle: Load requirements
+- Diamond: Removal requested? (Yes → Removal Requested banner → exit; No → next)
+- Rectangle: Requirement row: status pill + file chip
+- Rectangle: Upload File / Resubmit File button
+- Parallelogram: File upload input
+- Diamond: File valid — max 20 MB + account? (Yes → Upload file → update status to pending → File chip shown; No → Upload failed alert → back to Upload button)
+- Small Circle: 4
+
+Page: Student Notifications (Entry: F, Exit: circle 5)
+- Rectangle: Student Notifications Screen
+- Rectangle: Load notifications
+- Rectangle: Notification list — application status / document states
+- Small Circle: 5
+
+Page: Student Student Profile (Entry: G, Exit: circle 6)
+- Rectangle: Student Profile Screen
+- Rectangle: Read-only: academic & contact information
+- Rectangle: Edit Information button → Edit Information modal → Parallelogram: Mobile number input → Rectangle: Save Changes button → Rectangle: Profile Updated popup
+- Rectangle: Change Password button → Change Password modal → Parallelogram: Current password input → Parallelogram: New password input → Parallelogram: Confirm password input → Rectangle: Change Password button → Diamond: Current password correct? (No → Current password incorrect → back to modal; Yes → Update to new password → Password Changed popup → circle 6)
+- Small Circle: 6
+
+Page: Student Account Settings (Entry: H, Exit: circle 7)
+- Rectangle: Account Settings Screen
+- Rectangle: Profile form: full name, email, student ID, mobile, degree
+- Rectangle: Save Changes button → Account Updated popup
+- Rectangle: Password form: current, new, confirm
+- Rectangle: Change Password button → Password Changed popup
+- Rectangle: Back to Dashboard button
+- Rectangle: My Documents button
+- Small Circle: 7
+
+---
+
+ADMIN ROLE PAGES (Entry from connector A)
+
+Page: Admin Shell Navigation Hub (Entry: A)
+- Rectangle: Admin Shell: AdminSidebar + AdminNavbar
+- Sidebar buttons (Rectangles): Dashboard, Student Applicants, Document Verification, Partner Agencies, Contracts & MOAs, Forms & Templates, Reports & Analytics, Notification Logs, Audit Logs, Account Manage, Account Settings
+- Navbar buttons: Notifications bell, Sign Out → Login Screen
+- Pentagon exits: J, K, L, M, N, O, P, Q, R, S, T corresponding to each sidebar button
+
+Page: Admin Dashboard (Entry: J)
+- Rectangle: Admin Dashboard Screen
+- Rectangle: Load dashboard statistics
+- Rectangles: Stat cards — Pending Documents, Applications Today, Active Agencies, New Students This Month
+- Each stat card routes to its module pentagon: L (Pending Documents), K (Applications Today), M (Active Agencies), S (New Students This Month)
+
+Page: Admin Student Applicants (Entry: K, Exit: circle 8)
+- Rectangle: Student Applicants Screen
+- Rectangle: Load applicants table
+- Rectangle: Filters: search, status, department, degree
+- Rectangle: Applicants table rows
+- Rectangle: Review & Decision button → Review & Decision modal
+- Modal contents: Approve button, Reject button, Return to Review button, Requirements Incomplete button, Admin Notes textarea, Save Decision button
+- Diamond: Removal requested? (Yes → Approve Removal button → Application removed → circle 8; No → Dismiss Removal button → Returned to under review → circle 8)
+- Rectangle: Add Applicant button → Add Applicant modal → Create Applicant button → circle 8
+
+Page: Admin Document Verification (Entry: L, Exit: circle 9)
+- Rectangle: Document Verification Queue Screen
+- Rectangle: Load student requirements
+- Rectangle: Filters: search, status, sort, pagination
+- Rectangle: Student groups table
+- Rectangle: Review button — per student → Document Review modal per student
+- Modal contents: Open File button → File opens in new tab → circle 9; Verify button — pending only → Update requirement: status + admin notes → circle 9; Reject button — pending only → Remove rejected file from storage → Update requirement → circle 9
+- Rectangle: Add Requirement button → Add Requirement modal → Parallelogram: Requirement name input → Parallelogram: Optional file upload input → Create Requirement button → circle 9
+- Rectangle: Delete document button → circle 9
+
+Page: Admin Partner Agencies (Entry: M, Exit: circle 10)
+- Rectangle: Partner Agencies Screen
+- Rectangle: Load agencies table
+- Rectangle: Filters: category, search, country
+- Rectangle: Agencies table rows
+- Rectangle: Status pill — click to toggle → Diamond: Toggle agency active/inactive? (Yes → update status → back to table; No → back to table)
+- Rectangle: Slots inline edit — Save
+- Rectangle: View Applicants button → Applicants modal → circle 10
+- Rectangle: Edit Posting button → Edit Posting modal → Save Changes button → circle 10
+- Rectangle: Delete button → circle 10
+- Rectangle: Manage Agency — Add Agency button → Add Agency modal → Create Agency button → circle 10
+- Rectangle: Manage Countries button → Countries modal → Hide / Restore country button → circle 10; Add Country button → circle 10
+
+Page: Admin Contracts & MOAs (Entry: N, Exit: circle 11)
+- Rectangle: Contracts & MOAs Screen
+- Rectangle: Load contract categories + contracts
+- Rectangle: Filters: search, category, status
+- Rectangle: Contracts table rows
+- Rectangle: Download / Open File button → File opens in new tab → circle 11
+- Rectangle: Edit details button → Edit Contract modal → Save Changes button → circle 11
+- Rectangle: Replace file button → Replace File modal → Parallelogram: New contract file upload → Replace File button → circle 11
+- Rectangle: Delete button → circle 11
+- Rectangle: Manage Categories button → Categories modal → Edit category — name, color, active / Add category / Delete category → circle 11
+- Rectangle: Upload Contract button → Upload Contract modal → Parallelograms: Category dropdown, Title input, Description input, Company dropdown, Start/End date inputs, Status dropdown, Contract file upload → Upload Contract button → circle 11
+
+Page: Admin Forms & Templates (Entry: O, Exit: circle 12)
+- Rectangle: Forms & Templates Screen
+- Rectangle: Load templates
+- Rectangle: Filters: search, category
+- Rectangle: Template table rows
+- Rectangle: Active / Inactive toggle button → Diamond: Toggle active status? (Yes → back to table; No → back to table)
+- Rectangle: Download button → circle 12
+- Rectangle: Edit button → Add / Edit Template modal → Parallelograms: Title input, Category dropdown, Sub-type input, Description input, Template file upload → Rectangle: Active checkbox → Rectangle: Save Changes / Create Template button → circle 12
+- Rectangle: Replace file button → Replace File modal → Parallelogram: New template file upload → Rectangle: Replace & Bump Version button → circle 12
+- Rectangle: Delete button → circle 12
+
+Page: Admin Reports & Analytics (Entry: P, Exit: circle 13)
+- Rectangle: Reports & Analytics Screen
+- Rectangle: Load applications, profiles, companies, requirements
+- Rectangle: Date range presets: 7d / 30d / 90d / YTD / Custom / All
+- Parallelogram: Custom From date input → Parallelogram: Custom To date input → Rectangle: Apply button
+- Rectangle: Stat cards: Total / Pending / Approved / Rejected
+- Rectangle: Charts: Monthly / Company / Degree / Donut
+- Rectangle: Insight summary text
+- Rectangle: Applications table + pagination → Rectangle: Export CSV button → circle 13
+
+Page: Admin Notification Logs (Entry: Q, Exit: circle 14)
+- Rectangle: Admin Notification Logs Screen
+- Rectangle: Load applications, requirements, audit logs
+- Rectangle: Merged activity feed — newest first
+- Rectangle: Click notification item → Rectangle: Navigate to Student Applicants / Navigate to Document Verification / Navigate to Audit Logs → circle 14
+
+Page: Admin Audit Logs (Entry: R, Exit: circle 15)
+- Rectangle: Admin Audit Logs Screen
+- Rectangle: Load audit logs + actor names
+- Rectangle: Filters: action, table, search, date from/to
+- Rectangle: Audit trail table
+- Rectangle: Review Changes button — per row → Review Changes panel — old → new field changes → circle 15
+
+Page: Admin Account Settings (Entry: T, Exit: circle 16)
+- Rectangle: Admin Account Settings Screen
+- Rectangle: Profile form: full name, email, staff ID, mobile, role → Save Changes button → Account Updated popup → circle 16
+- Rectangle: Password form: current, new, confirm → Change Password button → Password Changed popup → circle 16
+
+Page: Admin Account Manage (Entry: S, Exit: circle 17)
+- Rectangle: Account Manage Screen
+- Rectangle: Load all accounts
+- Rectangle: Filters: search, department, course
+- Rectangle: Accounts table rows
+- Rectangle: Edit button — per account → Edit Account modal → Parallelograms: Full name input, Staff/Student ID input, Email input, Mobile input, Degree program dropdown — student only, Role dropdown — student/admin → Save Changes button → circle 17
+- Rectangle: Delete button — per account → Confirm Delete dialog → circle 17
+- Rectangle: Add Account button → Add Account modal → Diamond: Student or Admin? (Student path / Admin path both lead to Full name input) → Parallelograms: Full name input, Staff/Student ID input, Email input, Password input, Degree program dropdown — student only, Mobile input → Create Account button → circle 17
+
+---
+
+FINAL ASSEMBLY NOTE:
+Place all pages side by side in Lucid Chart. Do not draw actual arrows between pages using the letter/number connectors — instead, place the connector shapes (pentagons and small circles) at the page edges where the flow enters/exits, and label them clearly so the reader can trace the system end-to-end.

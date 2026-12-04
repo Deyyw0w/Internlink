@@ -5,9 +5,6 @@
   <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
     <div class="flex flex-col gap-2">
       <h1 class="text-xl font-extrabold tracking-tight text-white">Reports &amp; Analytics</h1>
-      <p class="text-xs text-slate-300 mt-1">
-        Read-only snapshot of application volume, company activity, student breakdown, and document verification.
-      </p>
       <p *ngIf="error()" class="text-xs text-red-100 mt-2">{{ error() }}</p>
     </div>
 

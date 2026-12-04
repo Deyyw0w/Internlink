@@ -132,6 +132,11 @@ export class InternshipPostingsPageComponent implements OnInit {
     return degrees.some((d) => (post.tags || []).includes(d));
   }
 
+  /** True when at least one filtered posting belongs to this category — used to hide empty department headers. */
+  hasPostsInCategory(catDegrees: string[]): boolean {
+    return this.filteredPosts().some((post) => this.postBelongsToCategory(post, catDegrees));
+  }
+
   closeDetails() {
     this.modalOpen = false;
     this.selectedPost = null;
@@ -162,6 +167,20 @@ export class InternshipPostingsPageComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     await this.loadData();
     this.subscribeToSlotChanges();
+
+    // Default the degree filter to the student's own program so SHAS students
+    // only see SHAS-tagged postings, SEAS students only SEAS, etc.
+    // They can still switch to "All Courses" to see everything.
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      if (!this.profileService.profile() || this.profileService.profile()?.id !== session.user.id) {
+        await this.profileService.loadProfile(session.user.id);
+      }
+      const studentDegree = this.profileService.profile()?.degree_program;
+      if (studentDegree) {
+        this.selectedDegreeFilter.set(studentDegree);
+      }
+    }
   }
 
   /** Manually refresh data from Supabase (e.g. after admin-driven changes). */
@@ -303,10 +322,20 @@ export class InternshipPostingsPageComponent implements OnInit {
           deptMap.get(abbr)!.degrees.push(d.name);
         });
 
+        // Department-specific colors for category headers:
+        // SACE = rose/red, SECAP = blue, SHAS = emerald/green, SABH = amber/yellow
+        const departmentColors: Record<string, string> = {
+          SACE: 'border-rose-500 bg-rose-50 text-rose-600',
+          SECAP: 'border-blue-500 bg-blue-50 text-blue-600',
+          SHAS: 'border-emerald-500 bg-emerald-50 text-emerald-600',
+          SABH: 'border-amber-500 bg-amber-50 text-amber-600',
+        };
+
         const dynamicCategories = Array.from(deptMap.entries())
           .filter(([, cat]) => cat.department !== 'GLOCAL') // exclude admin-only GLOCAL department
           .map(([abbr, cat], idx) => {
-            const [borderColor, bgColor, dotColor] = this.colorPalette[idx % this.colorPalette.length].split(' ');
+            const colorString = departmentColors[abbr] ?? this.colorPalette[idx % this.colorPalette.length];
+            const [borderColor, bgColor, dotColor] = colorString.split(' ');
             return { ...cat, borderColor, bgColor, dotColor };
           });
 
