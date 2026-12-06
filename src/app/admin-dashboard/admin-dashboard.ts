@@ -45,6 +45,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
       this.routerSubscription.unsubscribe();
       this.routerSubscription = null;
     }
+    // Always restore body scroll on destroy so the page isn't left locked.
+    document.body.style.overflow = '';
   }
 
   toggleSidebar(): void {
