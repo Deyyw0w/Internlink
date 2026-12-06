@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NewsCarouselComponent } from '../../news-carousel/news-carousel.component';
 
 export interface StatCard {
   label: string;
@@ -20,7 +21,7 @@ export interface NewsItem {
 @Component({
   selector: 'app-admin-dashboard-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, NewsCarouselComponent],
   templateUrl: './dashboard-page.html',
   styleUrls: ['./dashboard-page.css']
 })
