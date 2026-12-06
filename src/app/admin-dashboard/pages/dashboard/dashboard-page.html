@@ -1,24 +1,24 @@
-<div class="grid gap-8 px-4 md:px-8">
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-7 shadow-sm flex items-start justify-between gap-6">
+<div class="grid gap-8 px-4 md:px-8 overflow-x-hidden">
+  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-4 md:p-7 shadow-sm flex flex-col items-start justify-between gap-6 overflow-x-hidden">
 
-    <div class="max-w-[42rem] px-4 md:px-0">
-        <h1 class="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.04em]">Internship Department Overview</h1>
+    <div class="w-full px-4 md:px-0">
+        <h1 class="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] font-extrabold tracking-[-0.04em] break-words">Internship Department Overview</h1>
 
       </div>
 
   </section>
 
-  <section class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+  <section class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 overflow-x-hidden">
     <article
       *ngFor="let card of statCards(); trackBy: trackByStat"
       [routerLink]="statRoute(card)"
       routerLinkActive="bg-amber-50"
       class="border border-slate-200 rounded-[1.75rem] bg-white p-[1.25rem] shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition-all duration-[180ms] hover:-translate-y-[2px] hover:border-[#3b82f6]/18 hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)] cursor-pointer group"
     >
-      <div class="flex items-start justify-between gap-4">
+      <div class="flex items-start justify-between gap-4 min-w-0">
         <div>
           <p class="text-[0.6875rem] font-extrabold tracking-[0.24em] uppercase text-slate-400">{{ card.label }}</p>
-          <h2 class="mt-[0.75rem] text-[clamp(2rem,3vw,3.25rem)] leading-1 font-extrabold tracking-[-0.05em] text-slate-900">{{ card.value }}</h2>
+          <h2 class="mt-[0.75rem] text-[clamp(1.5rem,3vw,2.5rem)] leading-1 font-extrabold tracking-[-0.05em] text-slate-900 break-words">{{ card.value }}</h2>
         </div>
 
         <div
