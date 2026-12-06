@@ -49,9 +49,21 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
   toggleSidebar(): void {
     this.isSidebarOpen.update((v) => !v);
+    this.applyBodyScrollLock();
   }
 
   closeSidebar(): void {
     this.isSidebarOpen.set(false);
+    this.applyBodyScrollLock();
+  }
+
+  /** Lock body scroll when the mobile sidebar drawer is open so the
+   *  page content can't be scrolled behind the overlay. */
+  private applyBodyScrollLock(): void {
+    if (this.isMobile() && this.isSidebarOpen()) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
   }
 }
