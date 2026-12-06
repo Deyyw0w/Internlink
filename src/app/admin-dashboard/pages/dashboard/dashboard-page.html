@@ -1,81 +1,75 @@
-<div class="grid gap-8 px-4 md:px-8 overflow-x-hidden">
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-4 md:p-7 shadow-sm flex flex-col items-start justify-between gap-6 overflow-x-hidden">
+<main class="w-full px-4 py-6 space-y-6 overflow-x-hidden">
 
-    <div class="w-full px-4 md:px-0 max-w-full overflow-x-hidden">
-        <h1 class="mt-5 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] font-extrabold tracking-[-0.04em] break-words max-w-full">Internship Department Overview</h1>
-
+  <!-- Top Header & Stats Card (matches student-applicants layout) -->
+  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm space-y-5 overflow-x-hidden">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 class="text-xl font-extrabold tracking-tight">Internship Department Overview</h1>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Monitor pending documents, applications, and new students for your program.
+        </p>
       </div>
 
-  </section>
-
-  <section class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 overflow-x-hidden">
-    <article
-      *ngFor="let card of statCards(); trackBy: trackByStat"
-      [routerLink]="statRoute(card)"
-      routerLinkActive="bg-amber-50"
-      class="border border-slate-200 rounded-[1.75rem] bg-white p-[1.25rem] shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition-all duration-[180ms] hover:-translate-y-[2px] hover:border-[#3b82f6]/18 hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)] cursor-pointer group"
-    >
-      <div class="flex items-start justify-between gap-4 min-w-0 overflow-x-hidden">
-        <div>
-          <p class="text-[0.6875rem] font-extrabold tracking-[0.24em] uppercase text-slate-400">{{ card.label }}</p>
-          <h2 class="mt-[0.75rem] text-[clamp(1.5rem,3vw,2.5rem)] leading-1 font-extrabold tracking-[-0.05em] text-slate-900 break-words">{{ card.value }}</h2>
-        </div>
-
-        <div
-          class="grid place-items-center w-[3rem] h-[3rem] rounded-[1rem]"
-          [ngClass]="{
-            'bg-blue-50 text-blue-600': card.tone === 'blue',
-            'bg-orange-50 text-orange-600': card.tone === 'orange',
-            'bg-emerald-50 text-emerald-600': card.tone === 'green',
-            'bg-violet-50 text-violet-500': card.tone === 'purple'
-          }"
-        >
-          <ng-container [ngSwitch]="card.icon">
-            <svg *ngSwitchCase="'users'" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21a5 5 0 0 0-10 0" stroke-linecap="round" />
-              <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
-            </svg>
-
-            <svg *ngSwitchCase="'clock'" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-            <svg *ngSwitchCase="'file-text'" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <path d="M16 13h-3" />
-              <path d="M16 17H9" />
-            </svg>
-
-            <svg *ngSwitchCase="'check'" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-
-            <svg *ngSwitchCase="'building'" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 21V7l8-4 8 4v14H4Z" stroke-linejoin="round" />
-              <path d="M12 3v18" stroke-linecap="round" />
-              <path d="M8 11h2M8 15h2M14 11h2M14 15h2" stroke-linecap="round" />
-            </svg>
-          </ng-container>
-        </div>
+      <!-- Right Side: Total Records -->
+      <div class="flex flex-wrap gap-3 items-end lg:items-end">
+        <span class="inline-flex items-center rounded-full bg-blue-600/20 px-3 py-1.5 text-xs font-semibold border border-blue-600/30 text-blue-100">
+          Total Records: <span class="font-bold text-white">{{ totalRecords() }}</span>
+        </span>
       </div>
+    </div>
 
-      <p
-        class="mt-[1rem] text-[0.95rem] font-bold leading-[1.8]"
-        [ngClass]="{
-          'text-blue-600': card.tone === 'blue',
-          'text-orange-600': card.tone === 'orange',
-          'text-emerald-600': card.tone === 'green',
-          'text-violet-500': card.tone === 'purple'
-        }"
+    <!-- Stat Row -->
+    <div class="grid gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 items-end overflow-x-hidden">
+      <article
+        *ngFor="let card of statCards(); trackBy: trackByStat"
+        [routerLink]="statRoute(card)"
+        routerLinkActive="bg-amber-50"
+        class="border border-slate-200/50 rounded-xl bg-white/10 backdrop-blur-sm p-4 shadow-sm cursor-pointer group transition-all hover:border-blue-400/30"
       >
-        {{ card.subtext }}
-      </p>
-    </article>
+        <div class="flex items-start justify-between gap-3 min-w-0">
+          <div class="min-w-0">
+            <p class="text-[0.65rem] font-extrabold tracking-[0.2em] uppercase text-blue-200 mb-1">{{ card.label }}</p>
+            <h2 class="mt-0.5 text-[clamp(1.25rem,3vw,2rem)] leading-1 font-extrabold tracking-[-0.05em] text-white break-words">{{ card.value }}</h2>
+          </div>
+          <div class="grid place-items-center w-10 h-10 rounded-lg"
+                 [ngClass]="{
+                   'bg-blue-500/20 text-blue-400': card.tone === 'blue',
+                   'bg-orange-500/20 text-orange-400': card.tone === 'orange',
+                   'bg-emerald-500/20 text-emerald-400': card.tone === 'green',
+                   'bg-violet-500/20 text-violet-400': card.tone === 'purple'
+                 }">
+            <ng-container [ngSwitch]="card.icon">
+              <svg *ngSwitchCase="'users'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21a5 5 0 0 0-10 0" stroke-linecap="round" />
+                <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+              </svg>
+              <svg *ngSwitchCase="'clock'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg *ngSwitchCase="'file-text'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M16 13h-3" />
+                <path d="M16 17H9" />
+              </svg>
+              <svg *ngSwitchCase="'check'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg *ngSwitchCase="'building'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 21V7l8-4 8 4v14H4Z" stroke-linejoin="round" />
+                <path d="M12 3v18" stroke-linecap="round" />
+                <path d="M8 11h2M8 15h2M14 11h2M14 15h2" stroke-linecap="round" />
+              </svg>
+            </ng-container>
+          </div>
+        </div>
+        <p class="mt-3 text-[0.8rem] font-bold leading-[1.6] text-slate-300">{{ card.subtext }}</p>
+      </article>
+    </div>
   </section>
 
   <app-news-carousel [title]="'News & Updates'" [items]="newsItems()" />
 
-</div>
+</main>
