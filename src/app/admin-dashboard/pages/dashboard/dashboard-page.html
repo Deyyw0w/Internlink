@@ -25,19 +25,19 @@
       *ngFor="let card of statCards(); trackBy: trackByStat"
       [routerLink]="statRoute(card)"
       routerLinkActive="bg-amber-50"
-      class="border border-slate-200/50 rounded-xl bg-white/10 backdrop-blur-sm p-4 shadow-sm cursor-pointer group transition-all hover:border-blue-400/30"
+      class="border border-slate-200 rounded-xl bg-white p-4 shadow-sm cursor-pointer group transition-all hover:border-blue-400/30 hover:shadow-[0_16px_38px_rgba(15,23,42,0.09)]"
     >
       <div class="flex items-start justify-between gap-3 min-w-0">
         <div class="min-w-0">
-          <p class="text-[0.65rem] font-extrabold tracking-[0.2em] uppercase text-blue-200 mb-1">{{ card.label }}</p>
-          <h2 class="mt-0.5 text-[clamp(1.25rem,3vw,2rem)] leading-1 font-extrabold tracking-[-0.05em] text-white break-words">{{ card.value }}</h2>
+          <p class="text-[0.65rem] font-extrabold tracking-[0.2em] uppercase text-slate-400 mb-1">{{ card.label }}</p>
+          <h2 class="mt-0.5 text-[clamp(1.25rem,3vw,2rem)] leading-1 font-extrabold tracking-[-0.05em] text-[#0f172a] break-words">{{ card.value }}</h2>
         </div>
         <div class="grid place-items-center w-10 h-10 rounded-lg"
                [ngClass]="{
-                 'bg-blue-500/20 text-blue-400': card.tone === 'blue',
-                 'bg-orange-500/20 text-orange-400': card.tone === 'orange',
-                 'bg-emerald-500/20 text-emerald-400': card.tone === 'green',
-                 'bg-violet-500/20 text-violet-400': card.tone === 'purple'
+                 'bg-blue-50 text-blue-600': card.tone === 'blue',
+                 'bg-orange-50 text-orange-600': card.tone === 'orange',
+                 'bg-emerald-50 text-emerald-600': card.tone === 'green',
+                 'bg-violet-50 text-violet-600': card.tone === 'purple'
                }">
           <ng-container [ngSwitch]="card.icon">
             <svg *ngSwitchCase="'users'" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
@@ -66,7 +66,7 @@
           </ng-container>
         </div>
       </div>
-      <p class="mt-3 text-[0.8rem] font-bold leading-[1.6] text-slate-300">{{ card.subtext }}</p>
+      <p class="mt-3 text-[0.8rem] font-bold leading-[1.6] text-slate-600">{{ card.subtext }}</p>
     </article>
   </section>
 
