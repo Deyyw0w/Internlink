@@ -129,7 +129,7 @@ function auditBody(row: any): string {
       <!-- Dropdown panel (overflow-safe on mobile, positioned below bell without overlapping page header) -->
       <div *ngIf="isOpen"
            role="menu"
-           class="absolute z-50 mt-3 w-full max-w-[90vw] md:w-80 overflow-hidden rounded-xl border border-white/20 bg-[#1E3A5F]/95 shadow-lg backdrop-blur-sm text-white left-1/2 -translate-x-1/2 md:left-auto md:right-0 md:max-w-none">
+           class="absolute z-50 mt-3 min-w-[280px] max-w-[90vw] md:w-80 overflow-hidden rounded-xl border border-white/20 bg-[#1E3A5F]/95 shadow-lg backdrop-blur-sm text-white left-1/2 -translate-x-1/2 md:left-auto md:right-0 md:max-w-none">
 
         <!-- Header -->
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
