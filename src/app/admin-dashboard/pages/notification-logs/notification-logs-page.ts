@@ -115,9 +115,6 @@ function timeAgo(iso: string | null): string {
       <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <h2 class="text-xl font-extrabold tracking-tight">Admin Notification Logs</h2>
-          <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
-            Monitor student application submissions, document verification events, admin CRUD changes, and approval actions in real time.
-          </p>
         </div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-[0.7rem] font-bold text-slate-600 border border-slate-200">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

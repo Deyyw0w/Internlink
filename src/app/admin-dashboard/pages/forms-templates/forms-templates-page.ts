@@ -54,10 +54,6 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
       <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <h2 class="text-xl font-extrabold tracking-tight text-white">Forms &amp; Templates</h2>
-          <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
-            Organize blank forms and admin template files by category. Students download, fill out, and upload
-            completed copies through their Document Checklist.
-          </p>
         </div>
 
         <button
