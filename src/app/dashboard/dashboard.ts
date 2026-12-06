@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, signal, inject, OnInit, OnDestroy } from '@angular/core';
+import { Router, Event, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { RouterOutlet } from '@angular/router';
 
 import { StudentSidebarComponent } from './student-sidebar/student-sidebar.component';
@@ -12,17 +14,37 @@ import { TopbarComponent } from './topbar/topbar.component';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard {
+export class Dashboard implements OnInit, OnDestroy {
   /** Sidebar open/closed state (mobile overlay). */
   readonly isSidebarOpen = signal(false);
 
   /** True below the md breakpoint where the sidebar becomes a mobile overlay. */
   readonly isMobile = signal(window.innerWidth < 768);
 
+  readonly router = inject(Router);
+  private routerSubscription: Subscription | null = null;
+
   @HostListener('window:resize')
   onResize(): void {
     this.isMobile.set(window.innerWidth < 768);
     if (!this.isMobile()) this.isSidebarOpen.set(false);
+  }
+
+  ngOnInit(): void {
+    // Auto-close the mobile sidebar when navigating to a new route so page
+    // content details are visible instead of being blocked by the open drawer.
+    this.routerSubscription = this.router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationEnd && this.isMobile() && this.isSidebarOpen()) {
+        this.isSidebarOpen.set(false);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+      this.routerSubscription = null;
+    }
   }
 
   toggleSidebar(): void {
