@@ -10,7 +10,7 @@ import { ProfileService } from '../../../auth/profile.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <main class="w-full px-8 py-6 space-y-6">
+    <main class="w-full px-4 sm:px-8 py-6 space-y-6">
 
       <!-- Profile Header Banner -->
       <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -32,12 +32,12 @@ import { ProfileService } from '../../../auth/profile.service';
             </div>
           </div>
         </div>
-        <div class="flex gap-2">
-          <button type="button" (click)="openEditModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-500 transition-all inline-flex items-center gap-2 active:scale-95 pointer-events-auto">
+        <div class="flex flex-col sm:flex-row gap-2 w-full">
+          <button type="button" (click)="openEditModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-500 transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             Edit Information
           </button>
-          <button type="button" (click)="openChangePasswordModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-amber-300 bg-amber-900/30 border border-amber-500/40 hover:bg-amber-900/50 hover:border-amber-500 hover:text-amber-200 transition-all inline-flex items-center gap-2 active:scale-95 pointer-events-auto">
+          <button type="button" (click)="openChangePasswordModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-900/30 border border-amber-500/40 hover:bg-amber-900/50 hover:border-amber-500 hover:text-amber-200 transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
             Change Password
           </button>
@@ -118,7 +118,7 @@ import { ProfileService } from '../../../auth/profile.service';
       ></div>
 
       <!-- Modal Card -->
-      <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10 transform transition-all">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10 transform transition-all">
 
         <div class="flex justify-between items-start mb-6">
           <div>
@@ -295,7 +295,7 @@ import { ProfileService } from '../../../auth/profile.service';
       ></div>
 
       <!-- Modal Card -->
-      <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10 transform transition-all">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10 transform transition-all">
 
         <div class="flex justify-between items-start mb-6">
           <div>
@@ -482,7 +482,7 @@ import { ProfileService } from '../../../auth/profile.service';
       ></div>
 
       <!-- Popup Card -->
-      <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10">
         <div class="flex items-start gap-3">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"

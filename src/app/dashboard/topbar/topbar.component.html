@@ -2,10 +2,10 @@
   <div *ngIf="isProfileMenuOpen" class="fixed inset-0 z-10" (click)="closeProfileMenu()"
        aria-hidden="true"></div>
 
-  <header class="sticky top-0 z-40 left-0 right-0 md:fixed md:left-72 flex items-center justify-between gap-6 border-b-[3px] border-amber-500 bg-[#1E3A5F] text-white px-6 h-20">
+  <header class="sticky top-0 z-40 left-0 right-0 md:fixed md:left-72 flex items-center justify-between gap-6 border-b-[3px] border-amber-500 bg-[#1E3A5F] text-white px-4 sm:px-6 h-16 sm:h-20">
 
     <!-- Search -->
-    <div class="flex w-full max-w-2xl items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-3">
+    <div class="flex flex-1 min-w-0 max-w-md sm:max-w-2xl items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-3">
       <svg class="h-5 w-5 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" stroke-linecap="round" />
@@ -16,7 +16,7 @@
     </div>
 
     <!-- Right cluster -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3">
 
       <!-- Notifications -->
       <app-notifications-dropdown></app-notifications-dropdown>
@@ -27,7 +27,7 @@
                 (click)="toggleProfileMenu()"
                 [attr.aria-expanded]="isProfileMenuOpen"
                 aria-haspopup="menu"
-                class="flex cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 transition-colors hover:bg-white/20 hover:text-amber-300">
+                class="flex cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 transition-colors hover:bg-white/20 hover:text-amber-300">
           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-extrabold text-white">
             {{ userInitials() || '?' }}
           </div>
@@ -42,7 +42,7 @@
         <!-- Dropdown (overflow-safe on mobile) -->
         <div *ngIf="isProfileMenuOpen"
              role="menu"
-             class="absolute z-50 mt-3 min-w-[280px] max-w-[90vw] md:w-72 overflow-hidden rounded-xl border border-white/20 bg-[#1E3A5F]/95 shadow-lg backdrop-blur-sm text-white left-1/2 -translate-x-1/2 md:left-auto md:right-0 md:max-w-none">
+             class="absolute z-50 mt-3 min-w-[200px] max-w-[96vw] sm:max-w-[90vw] md:w-72 overflow-hidden rounded-xl border border-white/20 bg-[#1E3A5F]/95 shadow-lg backdrop-blur-sm text-white right-0 md:left-auto md:right-0 md:max-w-none">
 
           <!-- User info -->
           <div class="px-4 pb-3 pt-4">

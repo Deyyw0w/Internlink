@@ -82,9 +82,14 @@ export class InternshipPostingsPageComponent implements OnInit {
 
   posts = signal<InternshipPosting[]>([]);
   searchQuery = signal('');
-  selectedDegreeFilter = signal('');
   departmentFilter = signal('');
   availableDegreeFilters: string[] = [];
+
+  /** The student's own degree program, derived reactively from their profile.
+   *  Postings are always filtered to this program only — no "All Programs" override. */
+  readonly selectedDegreeFilter = computed(() =>
+    this.profileService.profile()?.degree_program || ''
+  );
 
   readonly availableDepartments = computed(() => {
     return [...new Set(this.categories().map((c) => c.department))]
@@ -152,8 +157,12 @@ export class InternshipPostingsPageComponent implements OnInit {
         post.degree.toLowerCase().includes(q)
       );
     }
-    if (this.selectedDegreeFilter()) {
-      result = result.filter((post) => post.tags.includes(this.selectedDegreeFilter()));
+    const degreeFilter = this.selectedDegreeFilter();
+    if (degreeFilter) {
+      const filterLower = degreeFilter.toLowerCase();
+      result = result.filter((post) =>
+        post.tags.some((t) => t.toLowerCase() === filterLower)
+      );
     }
     if (this.departmentFilter()) {
       result = result.filter((post) => {
@@ -168,18 +177,13 @@ export class InternshipPostingsPageComponent implements OnInit {
     await this.loadData();
     this.subscribeToSlotChanges();
 
-    // Default the degree filter to the student's own program so SHAS students
-    // only see SHAS-tagged postings, SEAS students only SEAS, etc.
-    // They can still switch to "All Courses" to see everything.
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.user) {
       if (!this.profileService.profile() || this.profileService.profile()?.id !== session.user.id) {
         await this.profileService.loadProfile(session.user.id);
       }
-      const studentDegree = this.profileService.profile()?.degree_program;
-      if (studentDegree) {
-        this.selectedDegreeFilter.set(studentDegree);
-      }
+      // selectedDegreeFilter is computed reactively from profile().degree_program,
+      // so no manual set() is needed here — it updates as soon as the profile loads.
     }
   }
 

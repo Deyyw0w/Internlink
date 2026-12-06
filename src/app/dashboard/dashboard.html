@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-slate-50 text-slate-900 flex md:flex-row overflow-x-visible">
+<div class="flex h-screen overflow-hidden overflow-x-hidden bg-slate-50 text-slate-900 md:flex-row max-w-full">
   <!-- Mobile sidebar backdrop -->
   <div *ngIf="isSidebarOpen()" class="fixed inset-0 z-20 bg-black/40 backdrop-blur-sm" (click)="closeSidebar()" aria-hidden="true"></div>
 
@@ -8,7 +8,7 @@
     [isSidebarOpen]="isSidebarOpen()"
   ></app-student-sidebar>
 
-  <section class="flex min-w-0 flex-1 flex-col md:ml-72">
+  <section class="flex h-full min-w-0 flex-1 flex-col md:ml-72 overflow-visible">
     <!-- Mobile hamburger + title bar -->
     <header class="md:hidden h-20 px-4 flex items-center gap-4 border-b border-slate-200 bg-white z-30">
       <button
@@ -45,8 +45,10 @@
 
     <app-topbar></app-topbar>
 
-    <main class="flex-1 w-full pt-44 pb-6 px-6 md:pt-28 md:pb-8 md:px-8 space-y-4">
-      <router-outlet></router-outlet>
+    <main class="flex-1 overflow-hidden overflow-y-auto pt-40 pb-4 px-4 md:pt-20 lg:pt-24 lg:pb-8 lg:px-8 max-w-full">
+      <div class="mx-auto flex w-full max-w-full flex-col gap-8 overflow-x-hidden">
+        <router-outlet></router-outlet>
+      </div>
     </main>
 
     <!-- Footer -->
