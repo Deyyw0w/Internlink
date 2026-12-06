@@ -1,4 +1,4 @@
-<div class="flex h-screen overflow-hidden overflow-x-hidden bg-slate-50 text-slate-900 md:flex-row">
+<div class="flex h-screen overflow-hidden overflow-x-hidden bg-slate-50 text-slate-900 md:flex-row max-w-full">
   <!-- Mobile sidebar backdrop -->
   <div *ngIf="isSidebarOpen()" class="fixed inset-0 z-20 bg-black/40 backdrop-blur-sm" (click)="closeSidebar()" aria-hidden="true"></div>
 
@@ -45,7 +45,7 @@
 
     <app-admin-navbar />
 
-    <main class="flex-1 overflow-hidden overflow-y-auto pt-40 pb-4 px-4 md:pt-20 lg:pt-24 lg:pb-8 lg:px-8">
+    <main class="flex-1 overflow-hidden overflow-y-auto pt-40 pb-4 px-4 md:pt-20 lg:pt-24 lg:pb-8 lg:px-8 max-w-full">
       <div class="mx-auto flex w-full max-w-full flex-col gap-8 overflow-x-hidden">
         <router-outlet />
       </div>
