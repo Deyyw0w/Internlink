@@ -12,16 +12,16 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
     <div class="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true">
       <!-- Backdrop -->
       <div
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
         (click)="close.emit()"
       ></div>
 
       <!-- Modal Card -->
-      <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10 transform transition-all">
+      <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border-[#E2E8F0]/80 shadow-2xl p-8 sm:p-10 transform transition-all">
 
         <div class="flex justify-between items-start mb-6">
           <div>
-            <h2 class="text-2xl font-bold text-[#1E3A5F]">Create Student Account</h2>
+            <h2 class="text-2xl font-bold text-[#1C3A63]">Create Student Account</h2>
             <p class="text-sm text-slate-500 mt-1">
               Join the InternLink GLOCAL portal as a student.
             </p>
@@ -29,7 +29,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
           <button
             type="button"
             (click)="close.emit()"
-            class="text-slate-400 hover:text-slate-600 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+            class="text-slate-400 hover:text-slate-600 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -41,8 +41,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Full Name -->
           <div class="flex flex-col gap-2">
-            <label for="modal-fullName" class="text-sm font-semibold text-slate-700">Full Name</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-fullName" class="text-sm font-semibold text-[#64748B]">Full Name</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
@@ -54,15 +54,15 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.fullName"
                 name="fullName"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
             </div>
           </div>
 
           <!-- Student ID -->
           <div class="flex flex-col gap-2">
-            <label for="modal-studentId" class="text-sm font-semibold text-slate-700">Student ID</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-studentId" class="text-sm font-semibold text-[#64748B]">Student ID</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -74,7 +74,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.studentId"
                 name="studentId"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
               <p *ngIf="errors.studentId" class="text-xs text-rose-600 mt-0.5">{{ errors.studentId }}</p>
             </div>
@@ -82,8 +82,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Email -->
           <div class="flex flex-col gap-2">
-            <label for="modal-email" class="text-sm font-semibold text-slate-700">Email Address</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-email" class="text-sm font-semibold text-[#64748B]">Email Address</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2 .9-2 2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
@@ -95,7 +95,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.email"
                 name="email"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
               <p *ngIf="errors.email" class="text-xs text-rose-600 mt-0.5">{{ errors.email }}</p>
             </div>
@@ -103,8 +103,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Password -->
           <div class="flex flex-col gap-2">
-            <label for="modal-password" class="text-sm font-semibold text-slate-700">Password</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-password" class="text-sm font-semibold text-[#64748B]">Password</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -117,7 +117,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 name="password"
                 required
                 minlength="6"
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
               <p *ngIf="errors.password" class="text-xs text-rose-600 mt-0.5">{{ errors.password }}</p>
             </div>
@@ -125,8 +125,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Confirm Password -->
           <div class="flex flex-col gap-2">
-            <label for="modal-confirmPassword" class="text-sm font-semibold text-slate-700">Confirm Password</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-confirmPassword" class="text-sm font-semibold text-[#64748B]">Confirm Password</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -138,7 +138,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.confirmPassword"
                 name="confirmPassword"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
               <p *ngIf="errors.confirmPassword" class="text-xs text-rose-600 mt-0.5">{{ errors.confirmPassword }}</p>
             </div>
@@ -146,8 +146,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Degree Program -->
           <div class="flex flex-col gap-2">
-            <label for="modal-degreeProgram" class="text-sm font-semibold text-slate-700">Degree Program</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-degreeProgram" class="text-sm font-semibold text-[#64748B]">Degree Program</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 12l2-2m0 0l2 2m-2-2l-2 2m2-2l2 2" />
                 <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -157,7 +157,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.degreeProgram"
                 name="degreeProgram"
                 required
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset appearance-none"
+                class="w-full pl-10 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset appearance-none"
               >
                 <option value="">Select your degree program</option>
                 <option *ngFor="let program of availableDegreePrograms()" [value]="program">{{ program }}</option>
@@ -171,8 +171,8 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
 
           <!-- Mobile Number -->
           <div class="flex flex-col gap-2">
-            <label for="modal-mobile" class="text-sm font-semibold text-slate-700">Mobile Number</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="modal-mobile" class="text-sm font-semibold text-[#64748B]">Mobile Number</label>
+            <div class="relative rounded-xl border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -184,7 +184,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.mobile"
                 name="mobile"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
               />
               <p *ngIf="errors.mobile" class="text-xs text-rose-600 mt-0.5">{{ errors.mobile }}</p>
             </div>
@@ -198,7 +198,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
             <button
               type="button"
               (click)="close.emit()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              class="flex-1 border-[#E2E8F0] text-[#0F172A] font-semibold py-3 rounded-xl hover:bg-[#F1F5F9] transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
             >
               Cancel
             </button>
@@ -207,7 +207,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
               (click)="onSubmit()"
               [disabled]="isLoading()"
               [class.bg-[#162C49]]="isLoading()"
-              class="flex-1 bg-[#1E3A5F] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              class="flex-1 bg-[#1C3A63] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
             >
               <span *ngIf="!isLoading()">Create Account</span>
               <span *ngIf="isLoading()" class="flex items-center justify-center gap-2">
