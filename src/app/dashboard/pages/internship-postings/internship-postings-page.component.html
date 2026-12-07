@@ -85,7 +85,7 @@
                   View Internship Details
                 </button>
                 <span class="slot-counter text-xs font-bold text-slate-500">
-                  {{ post.slots <= 0 ? 'Full' : post.slots + ' ' + (post.slots === 1 ? 'slot' : 'slots') }} ({{ post.applicants }} applied)
+                  {{ post.slots === 0 ? '0' : post.slots + ' ' + (post.slots === 1 ? 'slot' : 'slots') }} ({{ post.applicants }} applied)
                 </span>
               </div>
             </article>
