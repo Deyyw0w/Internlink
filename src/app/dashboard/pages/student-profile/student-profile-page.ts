@@ -15,30 +15,33 @@ import { ProfileService } from '../../../auth/profile.service';
       <!-- Profile Header Banner -->
       <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
 
-        <div class="flex flex-col gap-2">
+        <!-- User info (left on desktop, top on mobile) -->
+        <div class="flex flex-col gap-2 flex-1 min-w-0">
           <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-[#EAA724]/20 border border-[#EAA724]/30 flex items-center justify-center">
+            <div class="flex-shrink-0 h-14 w-14 rounded-2xl flex items-center justify-center bg-[#EAA724]/20 border border-[#EAA724]/30">
               {{ profileInitials() }}
             </div>
-            <div>
+            <div class="min-w-0">
               <p class="text-xs font-bold uppercase tracking-wider text-[#CBD5E1] mb-0.5">Student Identity</p>
-              <h1 class="text-xl font-bold tracking-tight text-white">{{ profile()?.full_name || 'Loading…' }}</h1>
-              <div class="flex items-center gap-3 text-sm text-[#CBD5E1]">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+              <h1 class="text-lg font-bold tracking-tight text-white">{{ profile()?.full_name || 'Loading…' }}</h1>
+              <div class="flex flex-wrap items-center gap-2 text-sm text-[#CBD5E1]">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Enrolled for Practicum
                 </span>
-                <span class="border-r border-[#E2E8F0] pr-3">{{ profile()?.student_id || '—' }}</span>
+                <span class="border-r border-[#E2E8F0] pr-2">{{ profile()?.student_id || '—' }}</span>
                 <span>Member since {{ memberSince() }}</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row gap-2 w-full">
-          <button type="button" (click)="openEditModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#1C3A63] hover:bg-[#162C49] border-transparent transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
+
+        <!-- Action buttons grouped tightly on the right -->
+        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <button type="button" (click)="openEditModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#1C3A63] hover:bg-[#162C49] border-transparent transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             Edit Information
           </button>
-          <button type="button" (click)="openChangePasswordModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-[#EAA724] bg-[#1C3A63]/20 border border-[#EAA724]/30 hover:bg-[#1C3A63]/30 hover:border-[#EAA724] hover:text-[#EAA724] transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
+          <button type="button" (click)="openChangePasswordModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold text-[#EAA724] bg-[#1C3A63]/20 border border-[#EAA724]/30 hover:bg-[#1C3A63]/30 hover:border-[#EAA724] hover:text-[#EAA724] transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
             Change Password
           </button>
