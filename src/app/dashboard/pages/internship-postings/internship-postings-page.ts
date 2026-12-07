@@ -108,6 +108,8 @@ export class InternshipPostingsPageComponent implements OnInit {
   applying = signal(false);
   confirmApplyOpen = false;
   postToApply: InternshipPosting | null = null;
+  noSlotsOpen = signal(false);
+  noSlotsPost: InternshipPosting | null = null;
 
   /** Result shown in a modal after a successful application (replaces alert()). */
   applyResultOpen = false;
@@ -414,11 +416,18 @@ export class InternshipPostingsPageComponent implements OnInit {
   openApplyConfirm(post: InternshipPosting): void {
     if (this.applying()) return;
     if (!post || post.slots <= 0) {
-      alert(`No slots available for ${post.companyName} at the moment. You cannot apply to this internship right now.`);
+      this.noSlotsPost = post ?? null;
+      this.noSlotsOpen.set(true);
       return;
     }
     this.postToApply = post;
     this.confirmApplyOpen = true;
+  }
+
+  /** Close the no-slots-available modal. */
+  closeNoSlotsModal(): void {
+    this.noSlotsOpen.set(false);
+    this.noSlotsPost = null;
   }
 
   /** Confirmed from the dialog — submit the application. */
