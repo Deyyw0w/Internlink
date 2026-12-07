@@ -41,7 +41,7 @@ import { ProfileService } from '../../../auth/profile.service';
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             Edit Information
           </button>
-          <button type="button" (click)="openChangePasswordModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold text-[#EAA724] bg-[#1C3A63]/20 border border-[#EAA724]/30 hover:bg-[#1C3A63]/30 hover:border-[#EAA724] hover:text-[#EAA724] transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
+          <button type="button" (click)="openChangePasswordModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold text-[#1C3A63] bg-white hover:bg-[#F1F5F9] border-transparent transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
             Change Password
           </button>
