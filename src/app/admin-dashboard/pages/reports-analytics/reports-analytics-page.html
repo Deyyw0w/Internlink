@@ -21,7 +21,7 @@
             'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-md': dateRange() === p.key,
             'bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 shadow-sm': dateRange() !== p.key
           }"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all border-b-2 border-transparent"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all border-b-2 border-transparent focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         >
           {{ p.label }}
         </button>
@@ -53,7 +53,7 @@
         />
         <button
           (click)="applyCustomRange()"
-          class="px-2 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-800 border border-slate-300 shadow-sm"
+          class="px-2 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-800 border border-slate-300 shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         >
           Apply
         </button>
@@ -62,7 +62,7 @@
       <button
         type="button"
         (click)="exportCSV()"
-        class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-[#1E3A5F] font-semibold text-xs hover:bg-slate-100 transition-colors"
+        class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-[#1E3A5F] font-semibold text-xs hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke-linecap="round" stroke-linejoin="round" />
@@ -261,7 +261,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         [ngClass]="{
           'bg-[#1E3A5F] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1

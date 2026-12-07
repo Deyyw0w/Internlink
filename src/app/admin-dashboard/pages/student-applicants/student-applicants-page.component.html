@@ -18,7 +18,7 @@
           type="button"
           (click)="openAddApplicant()"
           [disabled]="isAddingApplicant()"
-          class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:not([disabled]):bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm border border-white/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:not([disabled]):bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm border border-white/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" stroke-linecap="round" stroke-linejoin="round" />
@@ -204,7 +204,7 @@
               <button
                 type="button"
                 (click)="onReviewDecision(applicant)"
-                class="bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition-colors whitespace-nowrap"
+                class="bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
               >
                 Review & Decision
               </button>
@@ -227,7 +227,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         [ngClass]="{
           'bg-[#1E3A5F] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
@@ -276,7 +276,7 @@
         <button
           type="button"
           (click)="closeReviewModal()"
-          class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -481,7 +481,7 @@
               type="button"
               (click)="closeReviewModal()"
               [disabled]="isSavingReview()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               Cancel
             </button>
@@ -490,7 +490,7 @@
               (click)="saveReviewDecision()"
               [disabled]="isSavingReview() || !reviewDecision()"
               *ngIf="reviewApplicant()?.status !== 'removal-requested'"
-              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm shadow-[#1E3A5F]/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm shadow-[#1E3A5F]/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <span *ngIf="!isSavingReview()" class="flex items-center justify-center gap-2">Save Decision</span>
               <span *ngIf="isSavingReview()" class="flex items-center justify-center gap-2">
@@ -528,7 +528,7 @@
         <button
           type="button"
           (click)="closeAddApplicant()"
-          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -648,14 +648,14 @@
               type="button"
               (click)="closeAddApplicant()"
               [disabled]="isAddingApplicant()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               Cancel
             </button>
             <button
               type="submit"
               [disabled]="isAddingApplicant()"
-              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <span *ngIf="!isAddingApplicant()" class="flex items-center justify-center gap-2">Create Applicant</span>
               <span *ngIf="isAddingApplicant()" class="flex items-center justify-center gap-2">

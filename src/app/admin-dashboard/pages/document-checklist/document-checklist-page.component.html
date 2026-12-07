@@ -18,7 +18,7 @@
           type="button"
           (click)="openAddDocument()"
           [disabled]="isAddingDocument()"
-          class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:not([disabled]):bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm border border-white/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:not([disabled]):bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm border border-white/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" stroke-linecap="round" stroke-linejoin="round" />
@@ -123,7 +123,7 @@
             <button
               type="button"
               (click)="openReviewStudent(group)"
-              class="bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition-colors flex items-center gap-1.5"
+              class="bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition-colors flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
               Review
@@ -146,7 +146,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         [ngClass]="{
           'bg-[#1E3A5F] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
@@ -194,7 +194,7 @@
         <button
           type="button"
           (click)="closeReviewDocumentModal()"
-          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -235,7 +235,7 @@
                   *ngIf="req.fileUrl"
                   type="button"
                   (click)="openFile(req.fileUrl, req.fileName)"
-                  class="px-3 py-2 text-[#1E3A5F] hover:text-[#162C49] underline underline-offset-4 transition-colors text-sm font-semibold"
+                  class="px-3 py-2 text-[#1E3A5F] hover:text-[#162C49] underline underline-offset-4 transition-colors text-sm font-semibold focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500"
                 >
                   Open File
                 </button>
@@ -247,7 +247,7 @@
                   type="button"
                   (click)="decideRequirement(req, 'verified')"
                   [disabled]="isSavingDocument()"
-                  class="bg-emerald-600 border-emerald-600 text-white font-medium py-1 px-2 rounded-md hover:bg-emerald-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-xs"
+                  class="bg-emerald-600 border-emerald-600 text-white font-medium py-1 px-2 rounded-md hover:bg-emerald-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-xs focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                 >
                   Verify
                 </button>
@@ -256,7 +256,7 @@
                   type="button"
                   (click)="decideRequirement(req, 'rejected')"
                   [disabled]="isSavingDocument()"
-                  class="bg-rose-600 border-rose-600 text-white font-medium py-1 px-2 rounded-md hover:bg-rose-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-xs"
+                  class="bg-rose-600 border-rose-600 text-white font-medium py-1 px-2 rounded-md hover:bg-rose-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-xs focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                 >
                   Reject
                 </button>
@@ -286,7 +286,7 @@
             type="button"
             (click)="closeReviewDocumentModal()"
             [disabled]="isSavingDocument()"
-            class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             Close
           </button>
@@ -384,14 +384,14 @@
             type="button"
             (click)="closeAddDocument()"
             [disabled]="isAddingDocument()"
-            class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             Cancel
           </button>
           <button
             type="submit"
             [disabled]="isAddingDocument()"
-            class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             <span *ngIf="!isAddingDocument()" class="flex items-center justify-center gap-2">Create Requirement</span>
             <span *ngIf="isAddingDocument()" class="flex items-center justify-center gap-2">

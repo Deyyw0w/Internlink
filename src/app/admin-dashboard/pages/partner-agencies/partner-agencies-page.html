@@ -9,7 +9,7 @@
 
     <!-- Right Side: Add Agency + Manage Countries buttons -->
     <div class="flex gap-3">
-      <button type="button" class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all" (click)="openCountryModal()">
+      <button type="button" class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="openCountryModal()">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
         Manage Countries
       </button>
@@ -72,7 +72,7 @@
     <div class="text-center">
       <p class="text-rose-600 text-sm font-medium mb-2">Unable to load agencies</p>
       <p class="text-xs text-slate-500 mb-4">{{ error() }}</p>
-      <button type="button" class="px-4 py-2 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700" (click)="loadAgencies()">
+      <button type="button" class="px-4 py-2 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="loadAgencies()">
         Retry
       </button>
     </div>
@@ -185,15 +185,15 @@
                 </ng-template>
               </td>
               <td class="px-6 py-4">
-                <button type="button" class="px-3 py-1.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700 transition-colors" (click)="openApplicants(agency.name)">
+                <button type="button" class="px-3 py-1.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="openApplicants(agency.name)">
                   View Applicants
                 </button>
               </td>
               <td class="px-6 py-4">
-                <button type="button" class="mb-2 w-full px-4 py-2 rounded-md bg-[#1E3A5F] text-white text-sm font-bold hover:bg-blue-700 transition-colors" (click)="postingsForAgency(agency.id).length > 0 ? openPostingEdit(agency.id, postingsForAgency(agency.id)[0]) : openPostingEdit(agency.id, { id: '', company_id: agency.id, position_title: '', description: null, application_deadline: null, available_slots: null, eligible_degrees: null, status: '' })">
+                <button type="button" class="mb-2 w-full px-4 py-2 rounded-md bg-[#1E3A5F] text-white text-sm font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="postingsForAgency(agency.id).length > 0 ? openPostingEdit(agency.id, postingsForAgency(agency.id)[0]) : openPostingEdit(agency.id, { id: '', company_id: agency.id, position_title: '', description: null, application_deadline: null, available_slots: null, eligible_degrees: null, status: '' })">
                   Edit Posting
                 </button>
-                <button type="button" class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-600 text-xs font-bold border border-rose-100 hover:bg-rose-100 hover:text-rose-700 transition-colors" (click)="deleteAgency(agency)">
+                <button type="button" class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-600 text-xs font-bold border border-rose-100 hover:bg-rose-100 hover:text-rose-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="deleteAgency(agency)">
                   Delete
                 </button>
               </td>
@@ -210,7 +210,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         [ngClass]="{
           'bg-[#1E3A5F] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
@@ -240,7 +240,7 @@
           <h3 class="text-lg font-bold text-slate-900 mb-1">Applicants</h3>
           <p class="text-xs text-slate-500">Students who have applied to this agency.</p>
         </div>
-        <button type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" (click)="closeApplicants()">
+        <button type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="closeApplicants()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -316,8 +316,8 @@
           </div>
         </div>
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition-colors" (click)="closeAddForm()">Cancel</button>
-          <button type="button" [disabled]="addingAgency()" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-xs hover:bg-blue-700 transition-colors opacity-50 pointer-events-none:disabled" (click)="addAgency()" [class.opacity-50]="addingAgency()">Create Agency</button>
+          <button type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closeAddForm()">Cancel</button>
+          <button type="button" [disabled]="addingAgency()" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-xs hover:bg-blue-700 transition-colors opacity-50 pointer-events-none:disabled focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="addAgency()" [class.opacity-50]="addingAgency()">Create Agency</button>
         </div>
       </div>
     </div>
@@ -428,7 +428,7 @@
       </div>
 
       <div class="p-6 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button type="button" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors" (click)="closeCountryModal()">
+        <button type="button" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closeCountryModal()">
           Done
         </button>
       </div>
@@ -488,8 +488,8 @@
           <p class="text-[11px] text-slate-400 mt-1">Click to select multiple degrees. Leave none to derive from company industry.</p>
         </div>
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" class="px-5 py-2.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors" (click)="closePostingEdit()">Cancel</button>
-          <button type="button" [disabled]="savingPosting()" class="px-5 py-2.5 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors" [class.opacity-50]="savingPosting()" (click)="savePostingEdit()">Save Changes</button>
+          <button type="button" class="px-5 py-2.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closePostingEdit()">Cancel</button>
+          <button type="button" [disabled]="savingPosting()" class="px-5 py-2.5 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" [class.opacity-50]="savingPosting()" (click)="savePostingEdit()">Save Changes</button>
         </div>
       </div>
     </div>

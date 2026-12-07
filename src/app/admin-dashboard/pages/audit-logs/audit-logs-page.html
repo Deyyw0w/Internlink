@@ -135,7 +135,7 @@
                   <button
                     type="button"
                     (click)="toggleReview(l.id)"
-                    class="w-full px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 text-slate-600 hover:bg-[#1E3A5F] hover:text-white hover:border-[#1E3A5F] transition-colors"
+                    class="w-full px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 text-slate-600 hover:bg-[#1E3A5F] hover:text-white hover:border-[#1E3A5F] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                     [class.bg-[#1E3A5F]]="isExpanded(l.id)"
                     [class.text-white]="isExpanded(l.id)"
                     [class.border-[#1E3A5F]]="isExpanded(l.id)"
@@ -156,7 +156,7 @@
                     <button
                       type="button"
                       (click)="toggleReview(l.id)"
-                      class="text-xs text-slate-600 hover:text-slate-800 font-medium"
+                      class="text-xs text-slate-600 hover:text-slate-800 font-medium focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500"
                     >
                       Close
                     </button>
@@ -231,7 +231,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
         [ngClass]="{
           'bg-[#1E3A5F] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
