@@ -148,7 +148,8 @@ export class InternshipPostingsPageComponent implements OnInit {
   }
 
   readonly filteredPosts = computed(() => {
-    let result = this.posts();
+    // Never show postings with no remaining slots — students can't apply to them anyway.
+    let result = this.posts().filter((post) => post.slots > 0);
     const q = this.searchQuery().toLowerCase().trim();
     if (q) {
       result = result.filter((post) =>
