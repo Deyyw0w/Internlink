@@ -221,10 +221,12 @@ import { ProfileService } from '../../../auth/profile.service';
               <input
                 id="edit-mobile"
                 type="tel"
+                inputmode="numeric"
                 placeholder="+63 912 345 6789"
                 [(ngModel)]="editMobile"
                 name="mobile"
                 required
+                (input)="onMobileInput($event)"
                 class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus:ring-0"
               />
               <p *ngIf="editErrors().mobile" class="text-xs text-rose-600 mt-0.5">{{ editErrors().mobile }}</p>
@@ -632,6 +634,14 @@ export class StudentProfilePageComponent implements OnInit {
       month: 'short',
       day: 'numeric',
     });
+  }
+
+  /** Strip any non-numeric characters from the mobile input so only digits, +, and spaces can be entered. */
+  onMobileInput(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    const filtered = target.value.replace(/[^0-9+\s]/g, '');
+    target.value = filtered;
+    this.editMobile = filtered;
   }
 
   /** Open edit modal pre-filled with current profile data. */
