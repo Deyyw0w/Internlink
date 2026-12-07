@@ -148,8 +148,7 @@ export class InternshipPostingsPageComponent implements OnInit {
   }
 
   readonly filteredPosts = computed(() => {
-    // Never show postings with no remaining slots — students can't apply to them anyway.
-    let result = this.posts().filter((post) => post.slots > 0);
+    let result = this.posts();
     const q = this.searchQuery().toLowerCase().trim();
     if (q) {
       result = result.filter((post) =>
@@ -414,7 +413,10 @@ export class InternshipPostingsPageComponent implements OnInit {
   /** Open the apply-confirm dialog for the given posting. */
   openApplyConfirm(post: InternshipPosting): void {
     if (this.applying()) return;
-    if (!post || post.slots <= 0) return;
+    if (!post || post.slots <= 0) {
+      alert(`No slots available for ${post.companyName} at the moment. You cannot apply to this internship right now.`);
+      return;
+    }
     this.postToApply = post;
     this.confirmApplyOpen = true;
   }
