@@ -99,7 +99,7 @@ export class InternshipPostingsPageComponent implements OnInit {
 
   // Dynamic categories grouped by department from degree_programs table
   categories = signal<{ department: string; abbreviation: string; degrees: string[]; borderColor: string; bgColor: string; dotColor: string }[]>([]);
-  colorPalette = ['border-blue-500 bg-blue-50 text-blue-600', 'border-amber-500 bg-amber-50 text-amber-600', 'border-indigo-500 bg-indigo-50 text-indigo-600', 'border-emerald-500 bg-emerald-50 text-emerald-600'];
+  colorPalette = ['border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]'];
 
   degreePracticumHours = signal<Record<string, string>>({});
 
@@ -331,10 +331,10 @@ export class InternshipPostingsPageComponent implements OnInit {
         // Department-specific colors for category headers:
         // SACE = rose/red, SECAP = blue, SHAS = emerald/green, SABH = amber/yellow
         const departmentColors: Record<string, string> = {
-          SACE: 'border-rose-500 bg-rose-50 text-rose-600',
-          SECAP: 'border-blue-500 bg-blue-50 text-blue-600',
-          SHAS: 'border-emerald-500 bg-emerald-50 text-emerald-600',
-          SABH: 'border-amber-500 bg-amber-50 text-amber-600',
+          SACE: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+          SECAP: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+          SHAS: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+          SABH: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
         };
 
         const dynamicCategories = Array.from(deptMap.entries())

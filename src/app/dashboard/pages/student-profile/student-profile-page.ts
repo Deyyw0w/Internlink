@@ -13,31 +13,32 @@ import { ProfileService } from '../../../auth/profile.service';
     <main class="w-full px-4 sm:px-8 py-6 space-y-6">
 
       <!-- Profile Header Banner -->
-      <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
 
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-amber-900/20 border border-amber-500/30 flex items-center justify-center">
+            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-[#EAA724]/20 border border-[#EAA724]/30 flex items-center justify-center">
               {{ profileInitials() }}
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-0.5">Student Identity</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#CBD5E1] mb-0.5">Student Identity</p>
               <h1 class="text-xl font-bold tracking-tight text-white">{{ profile()?.full_name || 'Loading…' }}</h1>
-              <div class="flex items-center gap-3 text-sm text-slate-300">
+              <div class="flex items-center gap-3 text-sm text-[#CBD5E1]">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Enrolled for Practicum
                 </span>
-                <span class="border-r border-slate-700 pr-3">{{ profile()?.student_id || '—' }}</span>
+                <span class="border-r border-[#E2E8F0] pr-3">{{ profile()?.student_id || '—' }}</span>
+                <span>Member since {{ memberSince() }}</span>
               </div>
             </div>
           </div>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 w-full">
-          <button type="button" (click)="openEditModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-500 transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
+          <button type="button" (click)="openEditModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#1C3A63] hover:bg-[#162C49] border-transparent transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             Edit Information
           </button>
-          <button type="button" (click)="openChangePasswordModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-900/30 border border-amber-500/40 hover:bg-amber-900/50 hover:border-amber-500 hover:text-amber-200 transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
+          <button type="button" (click)="openChangePasswordModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-[#EAA724] bg-[#1C3A63]/20 border border-[#EAA724]/30 hover:bg-[#1C3A63]/30 hover:border-[#EAA724] hover:text-[#EAA724] transition-all inline-flex items-center justify-center gap-2 active:scale-95 pointer-events-auto sm:text-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
             Change Password
           </button>
@@ -48,26 +49,26 @@ import { ProfileService } from '../../../auth/profile.service';
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <!-- Left Card: Academic & Department Information -->
-        <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
-          <h2 class="text-lg font-bold text-slate-900">Academic &amp; Department Information</h2>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+        <section class="bg-white rounded-2xl p-6 border border-[#E2E8F0]/80 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-[#0F172A]">Academic &amp; Department Information</h2>
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Degree Program</p>
-              <span class="text-sm font-medium text-slate-900">{{ profile()?.degree_program || '—' }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Degree Program</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ profile()?.degree_program || '—' }}</span>
             </div>
           </div>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Collegiate Department</p>
-              <span class="text-sm font-medium text-slate-900">{{ schoolForDegree(profile()?.degree_program || '') }} – {{ schoolNameForDegree(profile()?.degree_program || '') }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Collegiate Department</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ schoolForDegree(profile()?.degree_program || '') }} – {{ schoolNameForDegree(profile()?.degree_program || '') }}</span>
             </div>
           </div>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Practicum Required Hours</p>
-              <span class="text-sm font-medium text-slate-900">{{ practicumHours(profile()?.degree_program || '') }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Practicum Required Hours</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ practicumHours(profile()?.degree_program || '') }}</span>
             </div>
-            <div class="mt-2 pt-2 border-t border-slate-200/50">
+            <div class="mt-2 pt-2 border-t border-[#E2E8F0]/50">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span class="text-xs font-bold uppercase text-emerald-600">100% Eligible</span>
@@ -77,30 +78,30 @@ import { ProfileService } from '../../../auth/profile.service';
         </section>
 
         <!-- Right Card: Contact & Security -->
-        <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
-          <h2 class="text-lg font-bold text-slate-900">Contact &amp; Security</h2>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+        <section class="bg-white rounded-2xl p-6 border border-[#E2E8F0]/80 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-[#0F172A]">Contact &amp; Security</h2>
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Official University Email</p>
-              <span class="text-sm font-medium text-slate-900">{{ profile()?.email || '—' }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Official University Email</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ profile()?.email || '—' }}</span>
             </div>
           </div>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Student ID Number</p>
-              <span class="text-sm font-medium text-slate-900">{{ profile()?.student_id || '—' }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Student ID Number</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ profile()?.student_id || '—' }}</span>
             </div>
           </div>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Account Created</p>
-              <span class="text-sm font-medium text-slate-900">{{ createdAt(profile()?.created_at) }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Account Created</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ createdAt(profile()?.created_at) }}</span>
             </div>
           </div>
-          <div class="bg-slate-50/70 border border-slate-100 p-4 rounded-xl">
+          <div class="bg-[#F1F5F9]/70 border border-[#E2E8F0] p-4 rounded-xl">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mobile Number</p>
-              <span class="text-sm font-medium text-slate-900">{{ profile()?.mobile || '—' }}</span>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Mobile Number</p>
+              <span class="text-sm font-medium text-[#0F172A]">{{ profile()?.mobile || '—' }}</span>
             </div>
           </div>
         </section>
@@ -113,17 +114,17 @@ import { ProfileService } from '../../../auth/profile.service';
     <div *ngIf="isEditModalOpen()" class="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true">
       <!-- Backdrop -->
       <div
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
         (click)="closeEditModal()"
       ></div>
 
       <!-- Modal Card -->
-      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10 transform transition-all">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-10 transform transition-all">
 
         <div class="flex justify-between items-start mb-6">
           <div>
-            <h2 class="text-2xl font-bold text-[#1E3A5F]">Edit Information</h2>
-            <p class="text-sm text-slate-500 mt-1">
+            <h2 class="text-2xl font-bold text-[#1C3A63]">Edit Information</h2>
+            <p class="text-sm text-[#64748B] mt-1">
               Update your profile details below.
             </p>
           </div>
@@ -142,8 +143,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Full Name -->
           <div class="flex flex-col gap-2">
-            <label for="edit-fullName" class="text-sm font-semibold text-slate-700">Full Name</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="edit-fullName" class="text-sm font-semibold text-[#64748B]">Full Name</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
@@ -156,7 +157,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 name="fullName"
                 required
                 readonly
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-slate-100 border border-transparent cursor-not-allowed focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-[#F1F5F9] border border-transparent cursor-not-allowed focus:ring-0"
               />
               <p *ngIf="editErrors().fullName" class="text-xs text-rose-600 mt-0.5">{{ editErrors().fullName }}</p>
             </div>
@@ -164,8 +165,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Student ID -->
           <div class="flex flex-col gap-2">
-            <label for="edit-studentId" class="text-sm font-semibold text-slate-700">Student ID</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="edit-studentId" class="text-sm font-semibold text-[#64748B]">Student ID</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -178,7 +179,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 name="studentId"
                 required
                 readonly
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-slate-100 border border-transparent cursor-not-allowed focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-[#F1F5F9] border border-transparent cursor-not-allowed focus:ring-0"
               />
               <p *ngIf="editErrors().studentId" class="text-xs text-rose-600 mt-0.5">{{ editErrors().studentId }}</p>
             </div>
@@ -186,8 +187,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Email -->
           <div class="flex flex-col gap-2">
-            <label for="edit-email" class="text-sm font-semibold text-slate-700">Email Address</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="edit-email" class="text-sm font-semibold text-[#64748B]">Email Address</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2 .9-2 2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
@@ -200,7 +201,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 name="email"
                 required
                 readonly
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-slate-100 border border-transparent cursor-not-allowed focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-[#F1F5F9] border border-transparent cursor-not-allowed focus:ring-0"
               />
               <p *ngIf="editErrors().email" class="text-xs text-rose-600 mt-0.5">{{ editErrors().email }}</p>
             </div>
@@ -208,8 +209,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Mobile Number -->
           <div class="flex flex-col gap-2">
-            <label for="edit-mobile" class="text-sm font-semibold text-slate-700">Mobile Number</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="edit-mobile" class="text-sm font-semibold text-[#64748B]">Mobile Number</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -221,7 +222,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 [(ngModel)]="editMobile"
                 name="mobile"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus:ring-0"
               />
               <p *ngIf="editErrors().mobile" class="text-xs text-rose-600 mt-0.5">{{ editErrors().mobile }}</p>
             </div>
@@ -229,8 +230,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Degree Program -->
           <div class="flex flex-col gap-2">
-            <label for="edit-degreeProgram" class="text-sm font-semibold text-slate-700">Degree Program</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="edit-degreeProgram" class="text-sm font-semibold text-[#64748B]">Degree Program</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 12l2-2m0 0l2 2m-2-2l-2 2m2-2l2 2" />
                 <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -241,7 +242,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 name="degreeProgram"
                 required
                 disabled
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-500 outline-none bg-slate-100 border border-transparent cursor-not-allowed appearance-none"
+                class="w-full pl-10 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-[#F1F5F9] border border-transparent cursor-not-allowed appearance-none"
               >
                 <option value="">Select your degree program</option>
                 <option *ngFor="let program of availableDegreePrograms()" [value]="program">{{ program }}</option>
@@ -261,16 +262,16 @@ import { ProfileService } from '../../../auth/profile.service';
             <button
               type="button"
               (click)="closeEditModal()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors"
+              class="flex-1 border border-[#E2E8F0] text-[#0F172A] font-semibold py-3 rounded-xl hover:bg-[#F1F5F9] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               [disabled]="isSaving()"
-              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <span *ngIf="!isSaving()">Save Changes</span>
+              <span *ngIf="!isSaving()" class="flex items-center justify-center gap-2">Save Changes</span>
               <span *ngIf="isSaving()" class="flex items-center justify-center gap-2">
                 <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -290,17 +291,17 @@ import { ProfileService } from '../../../auth/profile.service';
     <div *ngIf="isChangePasswordModalOpen()" class="fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true">
       <!-- Backdrop -->
       <div
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
         (click)="closeChangePasswordModal()"
       ></div>
 
       <!-- Modal Card -->
-      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10 transform transition-all">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-10 transform transition-all">
 
         <div class="flex justify-between items-start mb-6">
           <div>
-            <h2 class="text-2xl font-bold text-[#1E3A5F]">Change Password</h2>
-            <p class="text-sm text-slate-500 mt-1">
+            <h2 class="text-2xl font-bold text-[#1C3A63]">Change Password</h2>
+            <p class="text-sm text-[#64748B] mt-1">
               Update your account password below.
             </p>
           </div>
@@ -319,8 +320,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Current Password -->
           <div class="flex flex-col gap-2">
-            <label for="cp-currentPassword" class="text-sm font-semibold text-slate-700">Current Password</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="cp-currentPassword" class="text-sm font-semibold text-[#64748B]">Current Password</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -332,7 +333,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 [(ngModel)]="cpCurrentPassword"
                 name="currentPassword"
                 required
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus:ring-0"
               />
               <button
                 type="button"
@@ -348,8 +349,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- New Password -->
           <div class="flex flex-col gap-2">
-            <label for="cp-newPassword" class="text-sm font-semibold text-slate-700">New Password</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="cp-newPassword" class="text-sm font-semibold text-[#64748B]">New Password</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -363,7 +364,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 name="newPassword"
                 required
                 (input)="cpPasswordRequirements()"
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus:ring-0"
               />
               <button
                 type="button"
@@ -379,7 +380,7 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Password Requirements (standalone block between New Password and Confirm Password) -->
           <div class="mt-2 space-y-1">
-            <p class="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Password requirements</p>
+            <p class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider">Password requirements</p>
             <div class="flex items-center gap-2 text-xs leading-none">
               <span class="w-1.5 h-1.5 rounded-full shrink-0"
                     [class.bg-emerald-500]="cpPasswordRequirements().length"
@@ -412,8 +413,8 @@ import { ProfileService } from '../../../auth/profile.service';
 
           <!-- Confirm Password -->
           <div class="flex flex-col gap-2">
-            <label for="cp-confirmPassword" class="text-sm font-semibold text-slate-700">Confirm New Password</label>
-            <div class="relative rounded-xl border border-slate-200 bg-slate-100/80 flex items-center">
+            <label for="cp-confirmPassword" class="text-sm font-semibold text-[#64748B]">Confirm New Password</label>
+            <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center">
               <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -426,7 +427,7 @@ import { ProfileService } from '../../../auth/profile.service';
                 [(ngModel)]="cpConfirmPassword"
                 name="confirmPassword"
                 required
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus:ring-0"
               />
               <button
                 type="button"
@@ -448,16 +449,16 @@ import { ProfileService } from '../../../auth/profile.service';
             <button
               type="button"
               (click)="closeChangePasswordModal()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors"
+              class="flex-1 border border-[#E2E8F0] text-[#0F172A] font-semibold py-3 rounded-xl hover:bg-[#F1F5F9] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               [disabled]="cpIsSaving()"
-              class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <span *ngIf="!cpIsSaving()">Change Password</span>
+              <span *ngIf="!cpIsSaving()" class="flex items-center justify-center gap-2">Change Password</span>
               <span *ngIf="cpIsSaving()" class="flex items-center justify-center gap-2">
                 <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -477,12 +478,12 @@ import { ProfileService } from '../../../auth/profile.service';
     <div *ngIf="showEditPopup()" class="fixed inset-0 z-[60] flex items-center justify-center">
       <!-- Backdrop -->
       <div
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm"
         (click)="closeEditPopup()"
       ></div>
 
       <!-- Popup Card -->
-      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-6 sm:p-10">
+      <div class="relative w-full max-w-md mx-4 sm:mx-auto bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-10">
         <div class="flex items-start gap-3">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
@@ -509,10 +510,10 @@ import { ProfileService } from '../../../auth/profile.service';
             </svg>
           </div>
           <div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">
+            <h3 class="text-lg font-bold text-[#0F172A] mb-1">
               {{ editPopupSuccess() ? 'Profile Updated' : 'Update Failed' }}
             </h3>
-            <p class="text-slate-600 text-sm">{{ editPopupMessage() }}</p>
+            <p class="text-[#64748B] text-sm">{{ editPopupMessage() }}</p>
           </div>
         </div>
 
@@ -520,13 +521,14 @@ import { ProfileService } from '../../../auth/profile.service';
           <button
             type="button"
             (click)="closeEditPopup()"
-            class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors"
+            class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors"
           >
             OK
           </button>
         </div>
       </div>
     </div>
+
   `,
 })
 export class StudentProfilePageComponent implements OnInit {
@@ -612,6 +614,11 @@ export class StudentProfilePageComponent implements OnInit {
   profileInitials() {
     const profile = this.profileService.profile();
     return profile?.full_name ? this.profileService.computeInitials(profile.full_name) : '?';
+  }
+
+  /** Format "Member since" from profile created_at safely. */
+  memberSince(): string {
+    return this.createdAt(this.profileService.profile()?.created_at ?? null);
   }
 
   /** Format created_at timestamp safely. */

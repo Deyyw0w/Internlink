@@ -21,23 +21,23 @@
       </span>
       <div>
         <p class="text-sm text-slate-900 leading-relaxed" [innerHTML]="notification()?.message"></p>
-        <button type="button" (click)="clearNotification()" class="mt-2 text-xs text-slate-500 hover:text-slate-700 underline focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">Dismiss</button>
+        <button type="button" (click)="clearNotification()" class="mt-2 text-xs text-[#64748B] hover:text-[#0F172A] underline focus-visible:underline focus-visible:ring-1 focus-visible:ring-[#1C3A63]">Dismiss</button>
       </div>
     </div>
   </div>
 
   <!-- 1. Top Hero Welcome Card -->
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-8">
+  <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-8">
     <h1 class="text-3xl font-bold text-white mb-2">Welcome back, {{ studentName }}!</h1>
 
     <div class="flex flex-wrap gap-3 items-center">
-      <div class="h-10 w-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+      <div class="h-10 w-10 rounded-full bg-[#EAA724] text-[#0F172A] flex items-center justify-center font-bold text-lg shadow-sm">
         {{ profileInitials }}
       </div>
       <span *ngFor="let pill of studentPills" class="px-3 py-1.5 rounded-full text-sm font-medium"
             [ngClass]="{
               'bg-white/10 text-white border border-white/10': !pill.accent,
-              'bg-amber-500 text-white border border-amber-400': pill.accent
+              'bg-[#EAA724] text-[#0F172A] border-[#EAA724]': pill.accent
             }">
         {{ pill.label }}: {{ pill.value }}
       </span>
@@ -48,46 +48,46 @@
   <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
     <!-- Left Card (2/3 width): Application or empty state -->
-    <article *ngIf="internshipApplication" routerLink="/dashboard/my-application" routerLinkActive="bg-amber-50" class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between cursor-pointer hover:border-amber-200 transition-colors group">
+    <article *ngIf="internshipApplication" routerLink="/dashboard/my-application" routerLinkActive="bg-[#F1F5F9]" class="lg:col-span-2 bg-white rounded-2xl p-6 border border-[#E2E8F0] flex flex-col justify-between cursor-pointer hover:border-[#EAA724]/40 transition-colors group">
       <div>
         <div class="flex justify-between items-center gap-4 mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#FDF2E0] text-[#B45309] flex items-center justify-center">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z"/></svg>
             </div>
             <div>
               <h2 class="text-[#0f172a] font-bold text-base leading-tight">Current Internship Application</h2>
-              <p class="text-xs text-slate-400 leading-none">Ref: {{ internshipApplication.reference_number || '—' }}</p>
+              <p class="text-xs text-[#64748B] leading-none">Ref: {{ internshipApplication.reference_number || '—' }}</p>
             </div>
           </div>
-          <span class="px-3 py-1 rounded-full text-[0.8rem] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+          <span class="px-3 py-1 rounded-full text-[0.8rem] font-bold uppercase tracking-wider bg-[#FDF2E0] text-[#B45309] border border-[#FDE6A2]">
             • {{ (internshipApplication.status || 'Pending') | uppercase }}
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-4 mb-6">
-          <div class="px-4 py-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="px-4 py-3 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><polyline points="7 11 12 16 19 11"/></svg>
+              <svg class="w-4 h-4 text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><polyline points="7 11 12 16 19 11"/></svg>
             </div>
             <div class="mt-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Location</div>
-              <div class="font-semibold text-[#0f172a]">{{ internshipApplication.location || '—' }}</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Location</div>
+              <div class="font-semibold text-[#0F172A]">{{ internshipApplication.location || '—' }}</div>
             </div>
           </div>
-          <div class="px-4 py-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="px-4 py-3 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><polyline points="7 11 12 16 19 11"/></svg>
+              <svg class="w-4 h-4 text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><polyline points="7 11 12 16 19 11"/></svg>
             </div>
             <div class="mt-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Position / Internship Role</div>
-              <div class="font-semibold text-[#0f172a]">{{ internshipApplication.position_role || '—' }}</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Position / Internship Role</div>
+              <div class="font-semibold text-[#0F172A]">{{ internshipApplication.position_role || '—' }}</div>
             </div>
           </div>
         </div>
 
         <div class="mb-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">APPLICATION LIFECYCLE TRACKER</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-3">APPLICATION LIFECYCLE TRACKER</div>
           <div class="grid grid-cols-4 gap-2">
             <div *ngFor="let item of lifecycle; let i = index" class="tracker__step flex flex-col items-center gap-1.5 text-[0.78rem] font-bold py-3 rounded-xl border text-center" [ngClass]="{
               'border-emerald-200 bg-emerald-50 text-emerald-700': item.state === 'completed',
@@ -120,63 +120,63 @@
         </div>
       </div>
 
-      <div class="mt-6 pt-6 border-t border-slate-100 flex justify-between items-center gap-3">
-        <span class="text-sm text-slate-500" *ngIf="internshipApplication.submitted_at">Submitted: {{ internshipApplication.submitted_at | date:'MMM d, yyyy' }}</span>
-        <span class="text-sm text-slate-500" *ngIf="!internshipApplication.submitted_at">Submitted: —</span>
-        <a routerLink="/dashboard/my-application" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">View Full Details & History →</a>
+      <div class="mt-6 pt-6 border-t border-[#E2E8F0] flex justify-between items-center gap-3">
+        <span class="text-sm text-[#64748B]" *ngIf="internshipApplication.submitted_at">Submitted: {{ internshipApplication.submitted_at | date:'MMM d, yyyy' }}</span>
+        <span class="text-sm text-[#64748B]" *ngIf="!internshipApplication.submitted_at">Submitted: —</span>
+        <a routerLink="/dashboard/my-application" class="text-sm font-bold text-[#EAA724] hover:text-[#EAA724]/90 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-[#1C3A63]">View Full Details & History →</a>
       </div>
     </article>
 
-    <article *ngIf="!internshipApplication" class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between cursor-pointer hover:border-amber-200 transition-colors group">
+    <article *ngIf="!internshipApplication" class="lg:col-span-2 bg-white rounded-2xl p-6 border border-[#E2E8F0] flex flex-col justify-between cursor-pointer hover:border-[#EAA724]/40 transition-colors group">
       <div class="flex flex-col items-center gap-3 text-center py-8">
-        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+        <div class="w-10 h-10 rounded-full bg-[#F1F5F9] flex items-center justify-center text-[#64748B]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5z"/></svg>
         </div>
-        <h2 class="text-[#0f172a] font-bold text-base leading-tight">No Internship Application Yet</h2>
-        <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
+        <h2 class="text-[#0F172A] font-bold text-base leading-tight">No Internship Application Yet</h2>
+        <p class="text-xs text-[#64748B] leading-relaxed max-w-xs">
           You haven't applied to an internship yet. Browse open postings and submit your application to get started.
         </p>
       </div>
-      <div class="mt-auto pt-6 border-t border-slate-100 flex justify-center">
-        <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">Browse Opportunities →</a>
+      <div class="mt-auto pt-6 border-t border-[#E2E8F0] flex justify-center">
+        <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-[#EAA724] hover:text-[#EAA724]/90 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-[#1C3A63]">Browse Opportunities →</a>
       </div>
     </article>
 
     <!-- Right Card (1/3 width): Requirements -->
-    <article routerLink="/dashboard/document-checklist" routerLinkActive="bg-amber-50" class="lg:col-span-1 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between cursor-pointer hover:border-amber-200 transition-colors group">
+    <article routerLink="/dashboard/document-checklist" routerLinkActive="bg-[#F1F5F9]" class="lg:col-span-1 bg-white rounded-2xl p-6 border border-[#E2E8F0] flex flex-col justify-between cursor-pointer hover:border-[#EAA724]/40 transition-colors group">
       <div>
         <div class="flex justify-between items-center gap-3 mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#FDF2E0] text-[#B45309] flex items-center justify-center">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg>
             </div>
             <div>
-              <h2 class="text-[#0f172a] font-bold text-base leading-tight">Requirements Status</h2>
-              <p class="text-xs text-slate-400 leading-none">Monitor your requirement completion</p>
+              <h2 class="text-[#0F172A] font-bold text-base leading-tight">Requirements Status</h2>
+              <p class="text-xs text-[#64748B] leading-none">Monitor your requirement completion</p>
             </div>
           </div>
         </div>
 
         <div class="mb-5">
-          <div class="flex w-full h-4 bg-slate-200 rounded-full overflow-hidden" role="progressbar" [attr.aria-valuenow]="requirementsProgress" aria-valuemin="0" aria-valuemax="100">
-            <div class="flex items-center justify-center rounded-full overflow-hidden bg-[#1E3A5F] text-xs text-white text-center whitespace-nowrap transition-all duration-500" [style.width.%]="requirementsProgress" [attr.aria-valuenow]="requirementsProgress">
+          <div class="flex w-full h-4 bg-[#E2E8F0] rounded-full overflow-hidden" role="progressbar" [attr.aria-valuenow]="requirementsProgress" aria-valuemin="0" aria-valuemax="100">
+            <div class="flex items-center justify-center rounded-full overflow-hidden bg-[#1C3A63] text-xs text-white text-center whitespace-nowrap transition-all duration-500" [style.width.%]="requirementsProgress" [attr.aria-valuenow]="requirementsProgress">
               {{ requirementsProgress }}%
             </div>
           </div>
         </div>
 
         <div class="grid gap-3">
-          <div *ngFor="let item of checklist" class="checklist__item flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-100">
+          <div *ngFor="let item of checklist" class="checklist__item flex items-center gap-3 p-2 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0]">
             <span class="check-dot w-3 h-3 rounded-full flex-shrink-0" [ngClass]="{'bg-emerald-500': item.tone === 'success', 'bg-blue-500': item.tone === 'info'}"></span>
             <div>
-              <div class="text-xs font-semibold text-slate-700">{{ item.label }}</div>
-              <div class="text-xs text-slate-400 font-bold">{{ item.value }}</div>
+              <div class="text-xs font-semibold text-[#64748B]">{{ item.label }}</div>
+              <div class="text-xs text-[#64748B] font-bold">{{ item.value }}</div>
             </div>
           </div>
         </div>
       </div>
 
-      <button type="button" routerLink="/dashboard/document-checklist" class="secondary-btn w-full mt-auto focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Manage Uploads →</button>
+      <button type="button" routerLink="/dashboard/document-checklist" class="secondary-btn w-full mt-auto focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">Manage Uploads →</button>
     </article>
 
   </section>
@@ -185,37 +185,37 @@
   <section class="opportunities space-y-4">
     <div class="flex justify-between items-end gap-6 mb-2">
       <div>
-        <h2 class="text-[#0f172a] font-bold text-base leading-tight">Recommended Opportunities for your Program</h2>
-        <p class="text-xs text-slate-400 leading-none">Filtered for: {{ degreeProgram }}</p>
+        <h2 class="text-[#0F172A] font-bold text-base leading-tight">Recommended Opportunities for your Program</h2>
+        <p class="text-xs text-[#64748B] leading-none">Filtered for: {{ degreeProgram }}</p>
       </div>
-      <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">View All Postings →</a>
+      <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-[#EAA724] hover:text-[#EAA724]/90 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-[#1C3A63]">View All Postings →</a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <article *ngFor="let job of opportunities" class="job-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+      <article *ngFor="let job of opportunities" class="job-card bg-white rounded-2xl p-6 border border-[#E2E8F0] flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-center mb-4">
             <span class="text-[0.74rem] font-semibold inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-50 text-green-600 border border-green-100 uppercase tracking-wider">• OPEN</span>
           </div>
 
-          <h3 class="text-[#0f172a] font-bold text-base mb-1">{{ job.title }}</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-3">{{ job.description }}</p>
+          <h3 class="text-[#0F172A] font-bold text-base mb-1">{{ job.title }}</h3>
+          <p class="text-sm text-[#64748B] leading-relaxed mb-3">{{ job.description }}</p>
 
           <div class="flex flex-wrap gap-2 mb-4">
-            <span *ngFor="let tag of job.tags" class="bg-slate-100 text-xs rounded-md px-2.5 py-1 text-slate-600">{{ tag }}</span>
+            <span *ngFor="let tag of job.tags" class="bg-[#F1F5F9] text-xs rounded-md px-2.5 py-1 text-[#64748B]">{{ tag }}</span>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex justify-between items-center gap-3">
+        <div class="pt-4 border-t border-[#E2E8F0] flex justify-between items-center gap-3">
           <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 6 10 2 16 10"/><path d="M18 14h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/></svg>
-            <span class="text-sm font-semibold text-slate-700">{{ job.location }}</span>
+            <svg class="w-4 h-4 text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 6 10 2 16 10"/><path d="M18 14h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/></svg>
+            <span class="text-sm font-semibold text-[#0F172A]">{{ job.location }}</span>
           </div>
         </div>
 
         <div class="mt-4 grid grid-cols-2 gap-2">
-          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-200 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1">Agency Info</a>
-          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1">Select & Apply</a>
+          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-[#F1F5F9] border border-[#E2E8F0] text-[#64748B] hover:bg-[#E2E8F0] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">Agency Info</a>
+          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-[#1C3A63] text-white hover:bg-[#162C49] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">Select & Apply</a>
         </div>
       </article>
     </div>
@@ -224,5 +224,5 @@
 </section>
 
 <ng-container *ngIf="loading">
-  <p class="text-slate-500 text-sm">Loading your dashboard…</p>
+  <p class="text-[#64748B] text-sm">Loading your dashboard…</p>
 </ng-container>

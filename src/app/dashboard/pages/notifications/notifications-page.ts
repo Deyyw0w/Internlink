@@ -36,28 +36,28 @@ function timeAgo(iso: string | null): string {
     <main class="w-full px-8 py-6 space-y-6">
 
       <!-- Notifications Main Card -->
-      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
-        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
-          <h2 class="text-lg font-bold text-slate-900">Student Notifications Log</h2>
-          <span *ngIf="notifications().length > 0" class="text-xs font-bold text-[#1E3A5F] bg-[#1E3A5F]/10 px-2 py-1 rounded">{{ notifications().length }} new</span>
+      <section class="bg-white rounded-2xl border border-[#E2E8F0]/80 shadow-sm p-6">
+        <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#E2E8F0]">
+          <h2 class="text-lg font-bold text-[#0F172A]">Student Notifications Log</h2>
+          <span *ngIf="notifications().length > 0" class="text-xs font-bold text-[#1C3A63] bg-[#1C3A63]/10 px-2 py-1 rounded">{{ notifications().length }} new</span>
         </div>
 
         <!-- Notification Items List -->
-        <div class="divide-y divide-slate-100 space-y-0" *ngIf="notifications().length > 0; else emptyState">
+        <div class="divide-y divide-[#E2E8F0] space-y-0" *ngIf="notifications().length > 0; else emptyState">
 
           <div *ngFor="let n of notifications()" class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex-col gap-0.5">
-              <p class="text-sm font-semibold text-slate-900">{{ n.title }}</p>
-              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">{{ n.body }}</p>
+              <p class="text-sm font-semibold text-[#0F172A]">{{ n.title }}</p>
+              <p class="text-xs text-[#64748B] mt-0.5 leading-relaxed">{{ n.body }}</p>
             </div>
-            <span class="text-xs text-slate-400 font-medium whitespace-nowrap">{{ n.timeAgo }}</span>
+            <span class="text-xs text-[#CBD5E1] font-medium whitespace-nowrap">{{ n.timeAgo }}</span>
           </div>
 
         </div>
 
         <ng-template #emptyState>
           <div class="py-8 text-center">
-            <p class="text-xs text-slate-500 italic">No notifications yet. Activity from your application and documents will appear here.</p>
+            <p class="text-xs text-[#64748B] italic">No notifications yet. Activity from your application and documents will appear here.</p>
           </div>
         </ng-template>
       </section>

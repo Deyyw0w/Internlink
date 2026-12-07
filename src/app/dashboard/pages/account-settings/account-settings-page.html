@@ -1,21 +1,21 @@
 <main class="w-full px-8 py-6 space-y-8">
 
   <!-- Header -->
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+  <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-amber-900/20 border border-amber-500/30 flex items-center justify-center">
-          <span class="text-xl font-bold text-white">{{ profileInitials() }}</span>
+        <div class="w-12 h-12 rounded-2xl bg-[#EAA724]/20 border border-[#EAA724]/30 flex items-center justify-center">
+          <span class="text-xl font-bold text-[#0F172A]">{{ profileInitials() }}</span>
         </div>
         <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-0.5">Student Account</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-[#CBD5E1] mb-0.5">Student Account</p>
           <h1 class="text-xl font-bold tracking-tight text-white">{{ profile()?.full_name || 'Loading…' }}</h1>
-          <div class="flex items-center gap-3 text-sm text-slate-300">
+          <div class="flex items-center gap-3 text-sm text-[#CBD5E1]">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               {{ profile()?.role || 'Student' }}
             </span>
-            <span class="border-r border-slate-700 pr-3">{{ profile()?.student_id || '—' }}</span>
+            <span class="border-r border-[#E2E8F0] pr-3">{{ profile()?.student_id || '—' }}</span>
             <span>Member since {{ memberSince() }}</span>
           </div>
         </div>
@@ -36,11 +36,11 @@
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <div class="lg:col-span-8 space-y-6">
 
-      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+      <section class="bg-white rounded-2xl border border-[#E2E8F0]/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Account Information</h2>
-            <p class="text-xs text-slate-500 mt-1">Update your student profile details.</p>
+            <h2 class="text-lg font-bold text-[#0F172A]">Account Information</h2>
+            <p class="text-xs text-[#64748B] mt-1">Update your student profile details.</p>
           </div>
         </div>
 
@@ -50,11 +50,11 @@
             <div class="space-y-5">
               <!-- Full Name -->
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Full Name</label>
+                <label class="text-sm font-semibold text-[#64748B]">Full Name</label>
                 <div
-                  class="relative rounded-xl border bg-slate-50 flex items-center"
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center"
                   [ngClass]="{
-                    'border-[#1E3A5F] focus-within:ring-1 focus-within:ring-[#1E3A5F]': true,
+                    'border-[#1C3A63] focus-within:ring-1 focus-within:ring-[#1C3A63]': true,
                     'border-rose-500': editErrors()['full_name']
                   }"
                 >
@@ -69,7 +69,7 @@
                     [(ngModel)]="editForm().full_name"
                     name="full_name"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['full_name']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['full_name'] }}</p>
                 </div>
@@ -77,9 +77,9 @@
 
               <!-- Email -->
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Email Address</label>
+                <label class="text-sm font-semibold text-[#64748B]">Email Address</label>
                 <div
-                  class="relative rounded-xl border bg-slate-50 flex items-center"
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center"
                   [ngClass]="{ 'border-rose-500': editErrors()['email'] }"
                 >
                   <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -93,7 +93,7 @@
                     [(ngModel)]="editForm().email"
                     name="email"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['email']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['email'] }}</p>
                 </div>
@@ -101,9 +101,9 @@
 
               <!-- Student ID -->
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Student ID</label>
+                <label class="text-sm font-semibold text-[#64748B]">Student ID</label>
                 <div
-                  class="relative rounded-xl border bg-slate-50 flex items-center"
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center"
                   [ngClass]="{ 'border-rose-500': editErrors()['student_id'] }"
                 >
                   <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -117,7 +117,7 @@
                     [(ngModel)]="editForm().student_id"
                     name="student_id"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['student_id']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['student_id'] }}</p>
                 </div>
@@ -125,9 +125,9 @@
 
               <!-- Mobile -->
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Mobile Number</label>
+                <label class="text-sm font-semibold text-[#64748B]">Mobile Number</label>
                 <div
-                  class="relative rounded-xl border bg-slate-50 flex items-center"
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] flex items-center"
                   [ngClass]="{ 'border-rose-500': editErrors()['mobile'] }"
                 >
                   <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -141,7 +141,7 @@
                     [(ngModel)]="editForm().mobile"
                     name="mobile"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['mobile']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['mobile'] }}</p>
                 </div>
@@ -149,15 +149,15 @@
 
               <!-- Degree Program -->
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Degree Program</label>
-                <div class="relative rounded-xl border bg-slate-50">
+                <label class="text-sm font-semibold text-[#64748B]">Degree Program</label>
+                <div class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]">
                   <input
                     id="degree_program"
                     type="text"
                     placeholder="e.g. BS Information Technology"
                     [(ngModel)]="editForm().degree_program"
                     name="degree_program"
-                    class="w-full px-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full px-4 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingProfile()"
-                class="mt-2 w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                class="mt-2 w-full bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingProfile()" class="flex items-center justify-center gap-2">Save Changes</span>
                 <span *ngIf="isSavingProfile()" class="flex items-center justify-center gap-2">
@@ -185,15 +185,15 @@
       </section>
 
       <!-- Last Updated -->
-      <section class="bg-slate-50 border border-slate-100 rounded-2xl p-6">
+      <section class="bg-[#F1F5F9] border border-[#E2E8F0] rounded-2xl p-6">
         <div class="space-y-3">
-          <div class="flex justify-between items-center py-2 border-b border-slate-200/50 last:border-0">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Last Updated</span>
-            <span class="text-sm font-medium text-slate-900">{{ lastUpdated() }}</span>
+          <div class="flex justify-between items-center py-2 border-b border-[#E2E8F0]/50 last:border-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Last Updated</span>
+            <span class="text-sm font-medium text-[#0F172A]">{{ lastUpdated() }}</span>
           </div>
-          <div class="flex justify-between items-center py-2 border-b border-slate-200/50 last:border-0">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Degree Program</span>
-            <span class="text-sm font-medium text-slate-900">{{ profile()?.degree_program || '—' }}</span>
+          <div class="flex justify-between items-center py-2 border-b border-[#E2E8F0]/50 last:border-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Degree Program</span>
+            <span class="text-sm font-medium text-[#0F172A]">{{ profile()?.degree_program || '—' }}</span>
           </div>
         </div>
       </section>
@@ -202,9 +202,9 @@
 
     <!-- Password Change Section -->
     <div class="lg:col-span-4 space-y-6">
-      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden sticky top-6">
-        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h2 class="text-lg font-bold text-slate-900">Change Password</h2>
+      <section class="bg-white rounded-2xl border border-[#E2E8F0]/80 shadow-sm overflow-hidden sticky top-6">
+        <div class="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center">
+          <h2 class="text-lg font-bold text-[#0F172A]">Change Password</h2>
         </div>
 
         <div class="p-6 space-y-4">
@@ -212,9 +212,11 @@
 
             <div class="space-y-5">
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Current Password</label>
-                <div class="relative rounded-xl border bg-slate-50"
-                     [ngClass]="{ 'border-rose-500': passwordErrors()['current_password'] }">
+                <label class="text-sm font-semibold text-[#64748B]">Current Password</label>
+                <div
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]"
+                  [ngClass]="{ 'border-rose-500': passwordErrors()['current_password'] }"
+                >
                   <input
                     id="cp-currentPassword"
                     [type]="showCurrentPassword() ? 'text' : 'password'"
@@ -222,12 +224,12 @@
                     [(ngModel)]="passwordForm().current_password"
                     name="current_password"
                     required
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleCurrentPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -241,9 +243,11 @@
               </div>
 
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">New Password</label>
-                <div class="relative rounded-xl border bg-slate-50"
-                     [ngClass]="{ 'border-rose-500': passwordErrors()['new_password'] }">
+                <label class="text-sm font-semibold text-[#64748B]">New Password</label>
+                <div
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]"
+                  [ngClass]="{ 'border-rose-500': passwordErrors()['new_password'] }"
+                >
                   <input
                     id="cp-newPassword"
                     [type]="showNewPassword() ? 'text' : 'password'"
@@ -252,12 +256,12 @@
                     name="new_password"
                     required
                     (input)="checkPasswordRequirements()"
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleNewPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -268,7 +272,7 @@
                   </button>
                   <p *ngIf="passwordErrors()['new_password']" class="text-xs text-rose-600 mt-0.5">{{ passwordErrors()['new_password'] }}</p>
                   <div class="mt-2 space-y-1">
-                    <p class="text-[10px] font-semibold text-slate-600 uppercase tracking-wider">Password requirements</p>
+                    <p class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider">Password requirements</p>
                     <div class="flex items-center gap-2 text-xs">
                       <span class="w-1.5 h-1.5 rounded-full"
                             [class.bg-emerald-500]="passwordRequirements().length"
@@ -302,9 +306,11 @@
               </div>
 
               <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-slate-700">Confirm New Password</label>
-                <div class="relative rounded-xl border bg-slate-50"
-                     [ngClass]="{ 'border-rose-500': passwordErrors()['confirm_password'] }">
+                <label class="text-sm font-semibold text-[#64748B]">Confirm New Password</label>
+                <div
+                  class="relative rounded-xl border border-[#E2E8F0] bg-[#FFFFFF]"
+                  [ngClass]="{ 'border-rose-500': passwordErrors()['confirm_password'] }"
+                >
                   <input
                     id="cp-confirmPassword"
                     [type]="showConfirmPassword() ? 'text' : 'password'"
@@ -312,12 +318,12 @@
                     [(ngModel)]="passwordForm().confirm_password"
                     name="confirm_password"
                     required
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-[#0F172A] outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleConfirmPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -337,7 +343,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingPassword()"
-                class="w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                class="w-full bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingPassword()" class="flex items-center justify-center gap-2">Change Password</span>
                 <span *ngIf="isSavingPassword()" class="flex items-center justify-center gap-2">
@@ -351,19 +357,19 @@
       </section>
 
       <!-- Quick Actions -->
-      <section class="bg-slate-50 border border-slate-100 rounded-2xl p-6 space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Quick Actions</h3>
+      <section class="bg-[#F1F5F9] border border-[#E2E8F0] rounded-2xl p-6 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Quick Actions</h3>
         <button
           type="button"
           routerLink="/dashboard/overview"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-[#1E3A5F]/10 hover:text-[#1E3A5F] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold text-[#0F172A] hover:bg-[#1C3A63]/10 hover:text-[#1C3A63] transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m0 0l2 2m-2-2l-2 2m0 0l-2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Back to Dashboard
         </button>
         <button
           type="button"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-500 hover:bg-amber-50 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] text-sm font-semibold text-[#64748B] hover:bg-[#FDF2E0] transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 19A2 2 0 017 21h10a2 2 0 002-2V5a2 2 0 114 0v14a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           My Documents
@@ -376,38 +382,38 @@
 
 <!-- Profile Updated Popup -->
 <div *ngIf="showProfilePopup()" class="fixed inset-0 z-[60] flex items-center justify-center">
-  <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" (click)="closeProfilePopup()"></div>
-  <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10">
+  <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" (click)="closeProfilePopup()"></div>
+  <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-8 sm:p-10">
     <div class="flex items-start gap-3">
       <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-100 text-emerald-600">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div>
-        <h3 class="text-lg font-bold text-slate-900 mb-1">Account Updated</h3>
-        <p class="text-slate-600 text-sm">{{ profilePopupMessage() }}</p>
+        <h3 class="text-lg font-bold text-[#0F172A] mb-1">Account Updated</h3>
+        <p class="text-[#64748B] text-sm">{{ profilePopupMessage() }}</p>
       </div>
     </div>
     <div class="mt-6 flex justify-end">
-      <button type="button" (click)="closeProfilePopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">OK</button>
+      <button type="button" (click)="closeProfilePopup()" class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">OK</button>
     </div>
   </div>
 </div>
 
 <!-- Password Changed Popup -->
 <div *ngIf="showPasswordPopup()" class="fixed inset-0 z-[60] flex items-center justify-center">
-  <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" (click)="closePasswordPopup()"></div>
-  <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl p-8 sm:p-10">
+  <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" (click)="closePasswordPopup()"></div>
+  <div class="relative w-full max-w-md mx-4 bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-8 sm:p-10">
     <div class="flex items-start gap-3">
       <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-100 text-emerald-600">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div>
-        <h3 class="text-lg font-bold text-slate-900 mb-1">Password Changed</h3>
-        <p class="text-slate-600 text-sm">{{ passwordPopupMessage() }}</p>
+        <h3 class="text-lg font-bold text-[#0F172A] mb-1">Password Changed</h3>
+        <p class="text-[#64748B] text-sm">{{ passwordPopupMessage() }}</p>
       </div>
     </div>
     <div class="mt-6 flex justify-end">
-      <button type="button" (click)="closePasswordPopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors">OK</button>
+      <button type="button" (click)="closePasswordPopup()" class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors">OK</button>
     </div>
   </div>
 </div>
