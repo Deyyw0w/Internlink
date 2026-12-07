@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   template: `
     <div
       *ngIf="open()"
-      class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
       (click)="cancel.emit()"
     >
       <div
@@ -16,12 +16,9 @@ import { CommonModule } from '@angular/common';
         (click)="$event.stopPropagation()"
       >
         <div class="p-6 border-b border-slate-200 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                <title>delete-outline</title>
-                <path fill="currentColor" d="M7 21q-.825 0-1.412-.587T5 19V6H4V4h5V3h6v1h5v2h-1v13q0 .825-.587 1.413T17 21zM17 6H7v13h10zM9 17h2V8H9zm4 0h2V8h-2zM7 6v13z"/>
-              </svg>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3Z"/></svg>
             </div>
             <div>
               <h3 class="text-lg font-bold text-slate-900">{{ title() }}</h3>
@@ -62,7 +59,7 @@ import { CommonModule } from '@angular/common';
             <button
               type="button"
               [disabled]="loading()"
-              class="px-5 py-2 rounded-lg bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 transition-colors shadow-[0_4px_6px_-1px_rgba(215,29,54,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
+              class="px-5 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-900 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               (click)="confirm.emit()"
             >
               <span *ngIf="!loading()">{{ confirmLabel() }}</span>
