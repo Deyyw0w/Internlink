@@ -44,7 +44,7 @@ const STORAGE_BUCKET = 'internship-documents';
             <p class="text-white text-sm leading-relaxed">Upload verified university requirements prior to official endorsement and deployment.</p>
           </div>
         </div>
-        <div class="inline-flex items-center gap-2 border border-[#EAA724]/50 bg-[#EAA724]/15 text-[#EAA724] text-xs font-medium px-4 py-2 rounded-full">
+        <div class="inline-flex items-center gap-2 border border-[#EAA724]/50 bg-[#EAA724]/25 text-white text-xs font-medium px-4 py-2 rounded-full">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 1.5V16m-7.25-4a7.25 7.25 0 1 1 14.5 0a7.25 7.25 0 0 1-14.5 0Z"/></svg>
           <span>Keep total uploads under 20 MB per file</span>
         </div>
