@@ -29,7 +29,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
           <button
             type="button"
             (click)="close.emit()"
-            class="text-slate-400 hover:text-slate-600 transition-colors"
+            class="text-slate-400 hover:text-slate-600 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -54,7 +54,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.fullName"
                 name="fullName"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
             </div>
           </div>
@@ -74,7 +74,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.studentId"
                 name="studentId"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
               <p *ngIf="errors.studentId" class="text-xs text-rose-600 mt-0.5">{{ errors.studentId }}</p>
             </div>
@@ -95,7 +95,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.email"
                 name="email"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
               <p *ngIf="errors.email" class="text-xs text-rose-600 mt-0.5">{{ errors.email }}</p>
             </div>
@@ -117,7 +117,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 name="password"
                 required
                 minlength="6"
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
               <p *ngIf="errors.password" class="text-xs text-rose-600 mt-0.5">{{ errors.password }}</p>
             </div>
@@ -138,7 +138,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.confirmPassword"
                 name="confirmPassword"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
               <p *ngIf="errors.confirmPassword" class="text-xs text-rose-600 mt-0.5">{{ errors.confirmPassword }}</p>
             </div>
@@ -157,7 +157,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.degreeProgram"
                 name="degreeProgram"
                 required
-                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0 appearance-none"
+                class="w-full pl-10 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset appearance-none"
               >
                 <option value="">Select your degree program</option>
                 <option *ngFor="let program of availableDegreePrograms()" [value]="program">{{ program }}</option>
@@ -184,7 +184,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                 [(ngModel)]="form.mobile"
                 name="mobile"
                 required
-                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
               />
               <p *ngIf="errors.mobile" class="text-xs text-rose-600 mt-0.5">{{ errors.mobile }}</p>
             </div>
@@ -198,7 +198,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
             <button
               type="button"
               (click)="close.emit()"
-              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors"
+              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               Cancel
             </button>
@@ -207,7 +207,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
               (click)="onSubmit()"
               [disabled]="isLoading()"
               [class.bg-[#162C49]]="isLoading()"
-              class="flex-1 bg-[#1E3A5F] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="flex-1 bg-[#1E3A5F] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <span *ngIf="!isLoading()">Create Account</span>
               <span *ngIf="isLoading()" class="flex items-center justify-center gap-2">

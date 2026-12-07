@@ -66,7 +66,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.fullName"
                   name="fullName"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
               </div>
             </div>
@@ -86,7 +86,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.studentId"
                   name="studentId"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
               </div>
               <p *ngIf="errors.studentId" class="text-xs text-rose-600 mt-0.5">{{ errors.studentId }}</p>
@@ -107,7 +107,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.email"
                   name="email"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
               </div>
               <p *ngIf="errors.email" class="text-xs text-rose-600 mt-0.5">{{ errors.email }}</p>
@@ -129,7 +129,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   name="password"
                   required
                   minlength="6"
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
               </div>
               <p *ngIf="errors.password" class="text-xs text-rose-600 mt-0.5">{{ errors.password }}</p>
@@ -150,7 +150,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.confirmPassword"
                   name="confirmPassword"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
               </div>
               <p *ngIf="errors.confirmPassword" class="text-xs text-rose-600 mt-0.5">{{ errors.confirmPassword }}</p>
@@ -169,7 +169,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.degreeProgram"
                   name="degreeProgram"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0 appearance-none"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset appearance-none"
                 >
                   <option value="">Select your degree program</option>
                   <option *ngFor="let program of availableDegreePrograms()" [value]="program">{{ program }}</option>
@@ -196,7 +196,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
                   [(ngModel)]="form.mobile"
                   name="mobile"
                   required
-                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus:ring-0"
+                  class="w-full pl-10 pr-4 py-3.5 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 />
                 <p *ngIf="errors.mobile" class="text-xs text-rose-600 mt-0.5">{{ errors.mobile }}</p>
               </div>
@@ -211,7 +211,7 @@ import { AuthService, RegisterFormData } from '../auth/auth.service';
               (click)="onSubmit()"
               [disabled]="isLoading()"
               [class.bg-[#162C49]]="isLoading()"
-              class="bg-[#1E3A5F] text-white font-semibold py-3.5 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              class="bg-[#1E3A5F] text-white font-semibold py-3.5 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <span *ngIf="!isLoading()" class="flex items-center justify-center gap-2">
                 Create Account
