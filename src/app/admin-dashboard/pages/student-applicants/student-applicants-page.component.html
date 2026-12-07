@@ -237,7 +237,7 @@
         (click)="goToPage(p)"
         [disabled]="typeof p === 'string'"
         [ngClass]="{
-          'bg-[#EAA724] text-white border-[#EAA724]': typeof p === 'number' && p === currentPage(),
+          'bg-[#1C3A63] text-white border-[#1C3A63]': typeof p === 'number' && p === currentPage(),
           'border-slate-200 bg-white text-slate-600 hover:bg-slate-50': typeof p === 'number' && p !== currentPage(),
           'text-slate-400': typeof p === 'string'
         }"
@@ -246,7 +246,6 @@
         {{ p === '...' ? '...' : p }}
       </button>
     </div>
-    <span class="text-xs text-slate-500">Page {{ currentPage() }} of {{ totalPages() }}</span>
       <button
         (click)="nextPage()"
         [disabled]="currentPage() === totalPages()"
