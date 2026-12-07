@@ -766,6 +766,12 @@
     "ast_hash": "c187caee98d1c26ccb2ec728d3565866",
     "semantic_hash": ""
   },
+  "design-system/internlink/MASTER.md": {
+    "mtime": 1796651698.911483,
+    "seen": 1796651865.3910942,
+    "ast_hash": "0f16f66f9298cad0fdf552b0dd4d23d8",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1794761721.4538584,
     "seen": 1796585213.5570087,
