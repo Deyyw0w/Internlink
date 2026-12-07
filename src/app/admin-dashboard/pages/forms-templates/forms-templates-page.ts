@@ -258,22 +258,28 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
           <button
             (click)="previousPage()"
             [disabled]="currentPage() === 1"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-            [ngClass]="{
-              'bg-[#1C3A63] text-white': currentPage() > 1,
-              'bg-slate-100 text-slate-500': currentPage() === 1
-            }">
+            class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">
             Prev
           </button>
-          <span class="text-xs text-slate-500">Page {{ currentPage() }} of {{ totalPages() }}</span>
+          <div class="flex items-center gap-1">
+            <button
+              *ngFor="let p of pages()"
+              (click)="goToPage(p)"
+              [disabled]="typeof p === 'string'"
+              [ngClass]="{
+                'bg-[#1C3A63] text-white border-[#1C3A63]': typeof p === 'number' && p === currentPage(),
+                'border-slate-200 bg-white text-slate-600 hover:bg-slate-50': typeof p === 'number' && p !== currentPage(),
+                'text-slate-400': typeof p === 'string'
+              }"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-default shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
+            >
+              {{ p === '...' ? '...' : p }}
+            </button>
+          </div>
           <button
             (click)="nextPage()"
             [disabled]="currentPage() === totalPages()"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-            [ngClass]="{
-              'bg-[#1C3A63] text-white': currentPage() < totalPages(),
-              'bg-slate-100 text-slate-500': currentPage() === totalPages()
-            }">
+            class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">
             Next
           </button>
         </div>
@@ -674,6 +680,33 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
     Math.max(1, Math.ceil(this.filteredTemplates().length / this.pageSize))
   );
 
+  /** Page numbers shown in the pagination control (with ellipsis when there are many pages). */
+  readonly pages = computed(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    const result: (number | string)[] = [];
+    const maxVisible = 5;
+
+    if (total <= maxVisible) {
+      for (let i = 1; i <= total; i++) result.push(i);
+      return result;
+    }
+
+    result.push(1);
+    let start = Math.max(2, current - 1);
+    let end = Math.min(total - 1, current + 1);
+
+    if (start === 2 && end < total - 1) end = Math.min(total - 1, end + 1);
+    if (end === total - 1 && start > 2) start = Math.max(2, start - 1);
+
+    if (start > 2) result.push('...');
+    for (let i = start; i <= end; i++) result.push(i);
+    if (end < total - 1) result.push('...');
+    result.push(total);
+
+    return result;
+  });
+
   /** Reset to page 1 whenever filters change. */
   private resetPage(): void {
     this.currentPage.set(1);
@@ -696,6 +729,14 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
 
   nextPage(): void {
     if (this.currentPage() < this.totalPages()) this.currentPage.update((p) => p + 1);
+  }
+
+  /** Jump to a specific page number. */
+  goToPage(page: number | string): void {
+    if (typeof page !== 'number') return;
+    if (page < 1 || page > this.totalPages()) return;
+    this.currentPage.set(page);
+    this.cdr.markForCheck();
   }
 
   /** Friendly time-ago string for template rows. */
