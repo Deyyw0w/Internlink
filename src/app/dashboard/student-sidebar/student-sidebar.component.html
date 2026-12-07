@@ -34,9 +34,9 @@
     <a *ngFor="let item of menuItems; trackBy: trackBySidebar"
        #rla="routerLinkActive"
        [routerLink]="item.route"
-       routerLinkActive="text-white border-l-[#1C3A63]"
+       routerLinkActive="bg-[#162C49] text-white border-[#EAA724]/30"
        [routerLinkActiveOptions]="{ exact: true }"
-       class="group mb-1 flex w-full items-center gap-3 rounded-2xl border-l-4 border-transparent px-4 py-3 text-left text-sm font-medium text-[#CBD5E1] transition hover:bg-white/10 hover:text-[#94A3B8] focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">
+       class="group mb-1 flex w-full items-center gap-3 rounded-full border-transparent px-4 py-3 text-left text-sm font-medium text-[#CBD5E1] transition hover:bg-white/10 hover:text-[#94A3B8] focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">
 
       <!-- Icon tile (every svg has explicit w-5 h-5) -->
       <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-[#64748B] transition group-hover:bg-white/10 group-hover:text-[#94A3B8]"
