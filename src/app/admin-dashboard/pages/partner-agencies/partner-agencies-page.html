@@ -1,7 +1,7 @@
 <div class="partner-agencies-page min-h-full bg-[#f1f5f9]">
 
   <!-- Header -->
-  <div class="bg-[#1E3A5F] text-white rounded-2xl p-8 shadow-sm relative overflow-hidden border-l-4 border-amber-500 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mt-6">
+  <div class="bg-[#1C3A63] text-white rounded-2xl p-8 shadow-sm relative overflow-hidden border-l-4 border-[#EAA724] flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mt-6">
     <div class="flex flex-col gap-4 lg:flex-1 min-w-0">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 block">Partner Agencies</span>
       <h2 class="text-3xl font-extrabold text-white mb-2">Agency Network</h2>
@@ -9,11 +9,11 @@
 
     <!-- Right Side: Add Agency + Manage Countries buttons -->
     <div class="flex gap-3">
-      <button type="button" class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="openCountryModal()">
+      <button type="button" class="flex items-center gap-2 bg-white text-[#1C3A63] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="openCountryModal()">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
         Manage Countries
       </button>
-      <button type="button" class="flex items-center gap-2 bg-white text-[#1E3A5F] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all" (click)="openAddForm()">
+      <button type="button" class="flex items-center gap-2 bg-white text-[#1C3A63] hover:bg-slate-100 font-semibold text-xs px-4 py-2 rounded-xl shadow-sm transition-all" (click)="openAddForm()">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         Manage Agency
       </button>
@@ -25,7 +25,7 @@
     <article class="border border-slate-200 rounded-xl bg-white p-4 shadow-sm transition-all duration-150 hover:-translate-y-1 hover:border-blue-200/60">
       <div class="flex items-start gap-3">
         <div>
-          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1E3A5F]">Total Agencies</p>
+          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1C3A63]">Total Agencies</p>
           <h2 class="mt-2 text-xl leading-1 font-extrabold tracking-tight text-slate-900">{{ totalCount }}</h2>
         </div>
               </div>
@@ -34,7 +34,7 @@
     <article class="border border-slate-200 rounded-xl bg-white p-4 shadow-sm transition-all duration-150 hover:-translate-y-1 hover:border-blue-200/60">
       <div class="flex items-start gap-3">
         <div>
-          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1E3A5F]">Active Partners</p>
+          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1C3A63]">Active Partners</p>
           <h2 class="mt-2 text-xl leading-1 font-extrabold tracking-tight text-slate-900">{{ activeCount }}</h2>
         </div>
               </div>
@@ -43,7 +43,7 @@
     <article class="border border-slate-200 rounded-xl bg-white p-4 shadow-sm transition-all duration-150 hover:-translate-y-1 hover:border-blue-200/60">
       <div class="flex items-start gap-3">
         <div>
-          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1E3A5F]">Total Application Slots</p>
+          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1C3A63]">Total Application Slots</p>
           <h2 class="mt-2 text-xl leading-1 font-extrabold tracking-tight text-slate-900">{{ totalSlots }}</h2>
         </div>
               </div>
@@ -52,7 +52,7 @@
     <article class="border border-slate-200 rounded-xl bg-white p-4 shadow-sm transition-all duration-150 hover:-translate-y-1 hover:border-blue-200/60">
       <div class="flex items-start gap-3">
         <div>
-          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1E3A5F]">Students Applied</p>
+          <p class="text-[0.625rem] font-extrabold tracking-tighter uppercase text-[#1C3A63]">Students Applied</p>
           <h2 class="mt-2 text-xl leading-1 font-extrabold tracking-tight text-slate-900">{{ filledSlots }}</h2>
         </div>
               </div>
@@ -62,7 +62,7 @@
   <!-- Loading State -->
   <div *ngIf="loading()" class="w-full px-8 py-20 flex justify-center">
     <div class="flex flex-col items-center gap-3">
-      <div class="w-8 h-8 border-4 border-[#1E3A5F] border-t-transparent rounded-full animate-[spin_1s_linear_infinite]"></div>
+      <div class="w-8 h-8 border-4 border-[#1C3A63] border-t-transparent rounded-full animate-[spin_1s_linear_infinite]"></div>
       <p class="text-slate-500 text-sm">Loading agencies…</p>
     </div>
   </div>
@@ -72,7 +72,7 @@
     <div class="text-center">
       <p class="text-rose-600 text-sm font-medium mb-2">Unable to load agencies</p>
       <p class="text-xs text-slate-500 mb-4">{{ error() }}</p>
-      <button type="button" class="px-4 py-2 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="loadAgencies()">
+      <button type="button" class="px-4 py-2 rounded-xl bg-[#1C3A63] text-white text-xs font-bold hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="loadAgencies()">
         Retry
       </button>
     </div>
@@ -90,7 +90,7 @@
           *ngFor="let category of categories"
           (click)="setCategory(category)"
           [ngClass]="{
-            'bg-[#1E3A5F] text-white': activeCategory() === category,
+            'bg-[#1C3A63] text-white': activeCategory() === category,
             'bg-slate-100 text-slate-600': activeCategory() !== category
           }"
           class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm whitespace-nowrap"
@@ -104,7 +104,7 @@
     <div class="flex items-center gap-3">
       <div class="relative flex items-center flex-1 max-w-md">
         <svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" placeholder="Search agencies by name or location..." [ngModel]="searchQuery()" (ngModelChange)="onSearchChange($event)" class="bg-white border border-slate-200 text-slate-800 placeholder-slate-400 rounded-full pl-10 pr-4 py-2 text-sm w-full shadow-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/15 transition-all"/>
+        <input type="text" placeholder="Search agencies by name or location..." [ngModel]="searchQuery()" (ngModelChange)="onSearchChange($event)" class="bg-white border border-slate-200 text-slate-800 placeholder-slate-400 rounded-full pl-10 pr-4 py-2 text-sm w-full shadow-sm focus:outline-none focus:border-[#1C3A63] focus:ring-2 focus:ring-[#1C3A63]/15 transition-all"/>
       </div>
 
       <div class="flex items-center gap-2 min-w-[190px]">
@@ -112,7 +112,7 @@
         <select
           [ngModel]="countryFilter()"
           (ngModelChange)="onCountryChange($event)"
-          class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] min-w-[160px] w-full"
+          class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63] min-w-[160px] w-full"
         >
           <option value="">-- All Countries --</option>
           <option *ngFor="let c of managedCountries()" [value]="c.name">{{ c.name }}</option>
@@ -149,7 +149,7 @@
             <tr *ngFor="let agency of pagedAgencies(); trackBy: trackByAgency" class="hover:bg-slate-50 transition-colors">
               <td class="px-6 py-4">
                 <div class="flex items-center gap-3">
-                  <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-[#1E3A5F]">
+                  <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-[#1C3A63]">
                     <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
                       <path d="M2.5 12.5h19m-17 0v9m9.5-9v9h5.5v-9M6.939 7.561l2.5-2.5a1.5 1.5 0 0 1 2.122 0l2.5 2.5a1.5 1.5 0 0 1 .439 1.06V11a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 11V8.621a1.5 1.5 0 0 1 .439-1.06M14 16.75h5.5"/>
                     </svg>
@@ -161,8 +161,8 @@
                 </div>
               </td>
               <td class="px-6 py-4">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1E3A5F] text-[10px] font-bold uppercase whitespace-nowrap">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#1E3A5F]"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1C3A63] text-[10px] font-bold uppercase whitespace-nowrap">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#1C3A63]"></span>
                   {{ categoryLabels[agency.category] }}
                 </span>
               </td>
@@ -174,26 +174,26 @@
               </td>
               <td class="px-6 py-4">
                 <div *ngIf="editingId() === agency.id; else viewSlots" class="flex items-center gap-2">
-                  <input type="number" [(ngModel)]="editSlots" class="w-20 border border-slate-300 rounded-md px-2 py-1.5 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" min="0" />
-                  <button type="button" class="bg-[#1E3A5F] text-white text-xs font-bold px-2.5 py-1.5 rounded-md hover:bg-blue-700 transition-colors" (click)="saveEdit(agency)">Save</button>
+                  <input type="number" [(ngModel)]="editSlots" class="w-20 border border-slate-300 rounded-md px-2 py-1.5 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" min="0" />
+                  <button type="button" class="bg-[#1C3A63] text-white text-xs font-bold px-2.5 py-1.5 rounded-md hover:bg-blue-700 transition-colors" (click)="saveEdit(agency)">Save</button>
                   <button type="button" class="text-slate-500 hover:text-rose-600 text-xs font-bold" (click)="cancelEdit()">Cancel</button>
                 </div>
                 <ng-template #viewSlots>
                   <span class="text-sm font-medium text-slate-800">{{ agency.slots }}</span>
                   <span *ngIf="agency.interns > 0" class="text-xs text-slate-400 ml-1">({{ agency.interns }} applied)</span>
-                  <button type="button" class="ml-2 text-[#1E3A5F] text-xs font-bold hover:underline" (click)="startEdit(agency)">Edit</button>
+                  <button type="button" class="ml-2 text-[#1C3A63] text-xs font-bold hover:underline" (click)="startEdit(agency)">Edit</button>
                 </ng-template>
               </td>
               <td class="px-6 py-4">
-                <button type="button" class="px-3 py-1.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="openApplicants(agency.name)">
+                <button type="button" class="px-3 py-1.5 rounded-md bg-[#1C3A63] text-white text-xs font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1" (click)="openApplicants(agency.name)">
                   View Applicants
                 </button>
               </td>
               <td class="px-6 py-4">
-                <button type="button" class="mb-2 w-full px-4 py-2 rounded-md bg-[#1E3A5F] text-white text-sm font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="postingsForAgency(agency.id).length > 0 ? openPostingEdit(agency.id, postingsForAgency(agency.id)[0]) : openPostingEdit(agency.id, { id: '', company_id: agency.id, position_title: '', description: null, application_deadline: null, available_slots: null, eligible_degrees: null, status: '' })">
+                <button type="button" class="mb-2 w-full px-4 py-2 rounded-md bg-[#1C3A63] text-white text-sm font-bold hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1" (click)="postingsForAgency(agency.id).length > 0 ? openPostingEdit(agency.id, postingsForAgency(agency.id)[0]) : openPostingEdit(agency.id, { id: '', company_id: agency.id, position_title: '', description: null, application_deadline: null, available_slots: null, eligible_degrees: null, status: '' })">
                   Edit Posting
                 </button>
-                <button type="button" class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-600 text-xs font-bold border border-rose-100 hover:bg-rose-100 hover:text-rose-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="deleteAgency(agency)">
+                <button type="button" class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-600 text-xs font-bold border border-rose-100 hover:bg-rose-100 hover:text-rose-700 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1" (click)="deleteAgency(agency)">
                   Delete
                 </button>
               </td>
@@ -210,9 +210,9 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
         [ngClass]="{
-          'bg-[#1E3A5F] text-white': currentPage() > 1,
+          'bg-[#1C3A63] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
         }">
         Prev
@@ -223,7 +223,7 @@
         [disabled]="currentPage() === totalPages()"
         class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
         [ngClass]="{
-          'bg-[#1E3A5F] text-white': currentPage() < totalPages(),
+          'bg-[#1C3A63] text-white': currentPage() < totalPages(),
           'bg-slate-100 text-slate-500': currentPage() === totalPages()
         }">
         Next
@@ -240,7 +240,7 @@
           <h3 class="text-lg font-bold text-slate-900 mb-1">Applicants</h3>
           <p class="text-xs text-slate-500">Students who have applied to this agency.</p>
         </div>
-        <button type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1" (click)="closeApplicants()">
+        <button type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1" (click)="closeApplicants()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -285,39 +285,39 @@
       <div class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Agency Name</label>
-          <input type="text" [(ngModel)]="newName" placeholder="e.g. SoftBank Group" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" />
+          <input type="text" [(ngModel)]="newName" placeholder="e.g. SoftBank Group" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Country</label>
-          <select [ngModel]="newCountryId()" (ngModelChange)="onCountryIdChange($event)" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]">
+          <select [ngModel]="newCountryId()" (ngModelChange)="onCountryIdChange($event)" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]">
             <option value="">-- Select Country --</option>
             <option *ngFor="let c of managedCountries()" [value]="c.id">{{ c.name }}</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Location</label>
-          <input type="text" [(ngModel)]="newLocation" placeholder="e.g. Tokyo, Japan" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" />
+          <input type="text" [(ngModel)]="newLocation" placeholder="e.g. Tokyo, Japan" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Description / Industry</label>
-          <textarea [(ngModel)]="newDescription" rows="2" placeholder="Industry or description" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+          <textarea [(ngModel)]="newDescription" rows="2" placeholder="Industry or description" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]"></textarea>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Application Slots</label>
-            <input type="number" [(ngModel)]="newSlots" placeholder="0" min="0" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" />
+            <input type="number" [(ngModel)]="newSlots" placeholder="0" min="0" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" />
           </div>
           <div class="flex items-end">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Status</label>
-            <select [(ngModel)]="newStatus" class="ml-1 w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]">
+            <select [(ngModel)]="newStatus" class="ml-1 w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]">
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
             </select>
           </div>
         </div>
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closeAddForm()">Cancel</button>
-          <button type="button" [disabled]="addingAgency()" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-xs hover:bg-blue-700 transition-colors opacity-50 pointer-events-none:disabled focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="addAgency()" [class.opacity-50]="addingAgency()">Create Agency</button>
+          <button type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="closeAddForm()">Cancel</button>
+          <button type="button" [disabled]="addingAgency()" class="px-4 py-2 rounded-lg bg-[#1C3A63] text-white font-semibold text-xs hover:bg-blue-700 transition-colors opacity-50 pointer-events-none:disabled focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="addAgency()" [class.opacity-50]="addingAgency()">Create Agency</button>
         </div>
       </div>
     </div>
@@ -353,7 +353,7 @@
             <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">
               {{ managedCountries().length }} countries
             </div>
-            <button type="button" (click)="showAddCountryRow.set(true)" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E3A5F] text-[#1E3A5F] text-xs font-bold hover:bg-[#1E3A5F]/10 transition-colors">
+            <button type="button" (click)="showAddCountryRow.set(true)" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1C3A63] text-[#1C3A63] text-xs font-bold hover:bg-[#1C3A63]/10 transition-colors">
               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
               Add Country
             </button>
@@ -366,7 +366,7 @@
               type="button"
               (click)="setCountryViewFilter(view)"
               [ngClass]="{
-                'bg-[#1E3A5F] text-white': countryViewFilter() === view,
+                'bg-[#1C3A63] text-white': countryViewFilter() === view,
                 'bg-slate-100 text-slate-600': countryViewFilter() !== view
               }"
               class="px-3 py-1.5 rounded-md text-xs font-bold transition-colors"
@@ -397,7 +397,7 @@
               <div class="border border-slate-200 rounded-xl p-1 shadow-sm">
                 <div class="flex items-center gap-2">
                   <input type="text" [(ngModel)]="newCountry" placeholder="New country name…" class="flex-1 border-none outline-none bg-transparent text-sm placeholder-slate-400 px-3 py-2"/>
-                  <button type="button" (click)="addCountry(); showAddCountryRow.set(false)" class="bg-[#1E3A5F] hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors" [disabled]="!newCountry().trim()">
+                  <button type="button" (click)="addCountry(); showAddCountryRow.set(false)" class="bg-[#1C3A63] hover:bg-[#162C49] text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors" [disabled]="!newCountry().trim()">
                     Add
                   </button>
                   <button type="button" (click)="showAddCountryRow.set(false); newCountry.set('')" class="w-7 h-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors">
@@ -418,8 +418,8 @@
             <h3 class="text-sm font-bold text-slate-900 mb-1">No countries yet</h3>
             <p class="text-xs text-slate-500 mb-4">Add your first country to use it in agency assignments.</p>
             <div class="flex gap-2">
-              <input type="text" [(ngModel)]="newCountry" placeholder="New country name" class="flex-1 border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]"/>
-              <button type="button" (click)="addCountry()" class="bg-[#1E3A5F] hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors" [disabled]="!newCountry().trim()">
+              <input type="text" [(ngModel)]="newCountry" placeholder="New country name" class="flex-1 border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]"/>
+              <button type="button" (click)="addCountry()" class="bg-[#1C3A63] hover:bg-[#162C49] text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors" [disabled]="!newCountry().trim()">
                 Add Country
               </button>
             </div>
@@ -428,7 +428,7 @@
       </div>
 
       <div class="p-6 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button type="button" class="px-4 py-2 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closeCountryModal()">
+        <button type="button" class="px-4 py-2 rounded-lg bg-[#1C3A63] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="closeCountryModal()">
           Done
         </button>
       </div>
@@ -450,19 +450,19 @@
       <div class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Position Title</label>
-          <input type="text" [(ngModel)]="postingEditPosition" placeholder="e.g. IT Support Intern" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" />
+          <input type="text" [(ngModel)]="postingEditPosition" placeholder="e.g. IT Support Intern" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Description</label>
-          <textarea [(ngModel)]="postingEditDescription" rows="3" placeholder="Short description of the role…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+          <textarea [(ngModel)]="postingEditDescription" rows="3" placeholder="Short description of the role…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]"></textarea>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Application Deadline</label>
-          <input type="date" [(ngModel)]="postingEditDeadline" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F]" />
+          <input type="date" [(ngModel)]="postingEditDeadline" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-[#1C3A63] focus:ring-1 focus:ring-[#1C3A63]" />
         </div>
         <div>
           <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-1">Eligible Courses / Degrees</label>
-          <div class="w-full flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 border border-slate-300 rounded-md bg-white focus-within:border-[#1E3A5F] focus-within:ring-1 focus-within:ring-[#1E3A5F]">
+          <div class="w-full flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 border border-slate-300 rounded-md bg-white focus-within:border-[#1C3A63] focus-within:ring-1 focus-within:ring-[#1C3A63]">
             <button
               type="button"
               *ngFor="let d of degreePrograms()"
@@ -488,8 +488,8 @@
           <p class="text-[11px] text-slate-400 mt-1">Click to select multiple degrees. Leave none to derive from company industry.</p>
         </div>
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" class="px-5 py-2.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" (click)="closePostingEdit()">Cancel</button>
-          <button type="button" [disabled]="savingPosting()" class="px-5 py-2.5 rounded-lg bg-[#1E3A5F] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" [class.opacity-50]="savingPosting()" (click)="savePostingEdit()">Save Changes</button>
+          <button type="button" class="px-5 py-2.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" (click)="closePostingEdit()">Cancel</button>
+          <button type="button" [disabled]="savingPosting()" class="px-5 py-2.5 rounded-lg bg-[#1C3A63] text-white font-semibold text-sm hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2" [class.opacity-50]="savingPosting()" (click)="savePostingEdit()">Save Changes</button>
         </div>
       </div>
     </div>

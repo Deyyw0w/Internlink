@@ -51,7 +51,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
     <main class="w-full px-8 py-6 space-y-6">
 
       <!-- Header Banner -->
-      <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <h2 class="text-xl font-extrabold tracking-tight text-white">Forms &amp; Templates</h2>
         </div>
@@ -211,7 +211,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                       *ngIf="item.file_url"
                       type="button"
                       (click)="downloadFile(item)"
-                      class="text-xs font-semibold text-[#1E3A5F] hover:text-blue-900 underline underline-offset-4 transition-colors"
+                      class="text-xs font-semibold text-[#1C3A63] hover:text-[#162C49] underline underline-offset-4 transition-colors"
                       title="Download"
                     >
                       <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -260,7 +260,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
             [disabled]="currentPage() === 1"
             class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             [ngClass]="{
-              'bg-[#1E3A5F] text-white': currentPage() > 1,
+              'bg-[#1C3A63] text-white': currentPage() > 1,
               'bg-slate-100 text-slate-500': currentPage() === 1
             }">
             Prev
@@ -271,7 +271,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
             [disabled]="currentPage() === totalPages()"
             class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             [ngClass]="{
-              'bg-[#1E3A5F] text-white': currentPage() < totalPages(),
+              'bg-[#1C3A63] text-white': currentPage() < totalPages(),
               'bg-slate-100 text-slate-500': currentPage() === totalPages()
             }">
             Next
@@ -309,7 +309,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                 [(ngModel)]="editForm.title"
                 name="title"
                 required
-                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1E3A5F] focus:border-transparent outline-none transition-colors"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1C3A63] focus:border-transparent outline-none transition-colors"
                 placeholder="e.g. Practicum Application Form"
               />
             </div>
@@ -320,7 +320,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
               <select
                 [(ngModel)]="editForm.category"
                 name="category"
-                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1E3A5F] focus:border-transparent outline-none transition-colors cursor-pointer"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1C3A63] focus:border-transparent outline-none transition-colors cursor-pointer"
               >
                 <option *ngFor="let cat of allCategories" [value]="cat">{{ categoryLabel(cat) }}</option>
               </select>
@@ -333,7 +333,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                 type="text"
                 [(ngModel)]="editForm.sub_type"
                 name="sub_type"
-                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1E3A5F] focus:border-transparent outline-none transition-colors"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1C3A63] focus:border-transparent outline-none transition-colors"
                 placeholder="e.g. OJT Application, Medical Clearance, Waiver of Liability"
               />
             </div>
@@ -345,7 +345,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                 [(ngModel)]="editForm.description"
                 name="description"
                 rows="2"
-                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1E3A5F] focus:border-transparent outline-none transition-colors"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1C3A63] focus:border-transparent outline-none transition-colors"
                 placeholder="What is this form for?"
               ></textarea>
             </div>
@@ -397,7 +397,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                 [(ngModel)]="editForm.is_active"
                 name="is_active"
                 id="is_active"
-                class="w-4 h-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F] bg-slate-50"
+                class="w-4 h-4 rounded border-slate-300 text-[#1C3A63] focus:ring-[#1C3A63] bg-slate-50"
               />
               <label for="is_active" class="text-sm font-medium text-slate-700 cursor-pointer">Active (visible to users)</label>
             </div>
@@ -420,7 +420,7 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
               <button
                 type="submit"
                 [disabled]="isSavingForm()"
-                class="flex-1 bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                class="flex-1 bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <span *ngIf="!isSavingForm()" class="flex items-center justify-center gap-2">
                   {{ editingTemplate() ? 'Save Changes' : 'Create Template' }}

@@ -1,7 +1,7 @@
 <main class="w-full px-8 py-6 space-y-8">
 
   <!-- Header -->
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+  <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl bg-amber-900/20 border border-amber-500/30 flex items-center justify-center">
@@ -46,7 +46,7 @@
                 <div
                   class="relative rounded-xl border bg-slate-50 flex items-center"
                   [ngClass]="{
-                    'border-[#1E3A5F] focus-within:ring-1 focus-within:ring-[#1E3A5F]': true,
+                    'border-[#1C3A63] focus-within:ring-1 focus-within:ring-[#1C3A63]': true,
                     'border-rose-500': editErrors()['full_name']
                   }"
                 >
@@ -61,7 +61,7 @@
                     [(ngModel)]="editForm().full_name"
                     name="full_name"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['full_name']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['full_name'] }}</p>
                 </div>
@@ -85,7 +85,7 @@
                     [(ngModel)]="editForm().email"
                     name="email"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['email']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['email'] }}</p>
                 </div>
@@ -132,7 +132,7 @@
                     [(ngModel)]="editForm().mobile"
                     name="mobile"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['mobile']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['mobile'] }}</p>
                 </div>
@@ -163,7 +163,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingProfile()"
-                class="mt-2 w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                class="mt-2 w-full bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingProfile()" class="flex items-center justify-center gap-2">Save Changes</span>
                 <span *ngIf="isSavingProfile()" class="flex items-center justify-center gap-2">
@@ -212,7 +212,7 @@
                     [(ngModel)]="passwordForm().current_password"
                     name="current_password"
                     required
-                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="passwordErrors()['current_password']" class="text-xs text-rose-600 mt-0.5">{{ passwordErrors()['current_password'] }}</p>
                 </div>
@@ -231,7 +231,7 @@
                     [(ngModel)]="passwordForm().new_password"
                     name="new_password"
                     required
-                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="passwordErrors()['new_password']" class="text-xs text-rose-600 mt-0.5">{{ passwordErrors()['new_password'] }}</p>
                 </div>
@@ -250,7 +250,7 @@
                     [(ngModel)]="passwordForm().confirm_password"
                     name="confirm_password"
                     required
-                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
+                    class="w-full pl-4 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#1C3A63] focus-visible:ring-inset"
                   />
                   <p *ngIf="passwordErrors()['confirm_password']" class="text-xs text-rose-600 mt-0.5">{{ passwordErrors()['confirm_password'] }}</p>
                 </div>
@@ -263,7 +263,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingPassword()"
-                class="w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                class="w-full bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingPassword()" class="flex items-center justify-center gap-2">Change Password</span>
                 <span *ngIf="isSavingPassword()" class="flex items-center justify-center gap-2">
@@ -295,7 +295,7 @@
       </div>
     </div>
     <div class="mt-6 flex justify-end">
-      <button type="button" (click)="closeProfilePopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">OK</button>
+      <button type="button" (click)="closeProfilePopup()" class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">OK</button>
     </div>
   </div>
 </div>
@@ -314,7 +314,7 @@
       </div>
     </div>
     <div class="mt-6 flex justify-end">
-      <button type="button" (click)="closePasswordPopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors">OK</button>
+      <button type="button" (click)="closePasswordPopup()" class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors">OK</button>
     </div>
   </div>
 </div>

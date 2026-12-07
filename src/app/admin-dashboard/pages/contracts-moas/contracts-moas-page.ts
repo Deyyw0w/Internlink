@@ -143,7 +143,7 @@ export class ContractsMoasPageComponent implements OnInit, OnDestroy {
   categoryForm = {
     id: '',
     name: '',
-    color: '#1E3A5F',
+    color: '#1C3A63',
     is_active: true,
   };
   categorySubmitError = signal('');
@@ -378,7 +378,7 @@ export class ContractsMoasPageComponent implements OnInit, OnDestroy {
   /** Open the manage-categories modal. */
   openCategoryModal(): void {
     this.editingCategory.set(null);
-    this.categoryForm = { id: '', name: '', color: '#1E3A5F', is_active: true };
+    this.categoryForm = { id: '', name: '', color: '#1C3A63', is_active: true };
     this.categorySubmitError.set('');
     this.showCategoryModal.set(true);
     this.cdr.markForCheck();
@@ -388,7 +388,7 @@ export class ContractsMoasPageComponent implements OnInit, OnDestroy {
   closeCategoryModal(): void {
     this.showCategoryModal.set(false);
     this.editingCategory.set(null);
-    this.categoryForm = { id: '', name: '', color: '#1E3A5F', is_active: true };
+    this.categoryForm = { id: '', name: '', color: '#1C3A63', is_active: true };
     this.categorySubmitError.set('');
     this.cdr.markForCheck();
   }

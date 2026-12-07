@@ -112,7 +112,7 @@ function timeAgo(iso: string | null): string {
     <main class="w-full px-8 py-6 space-y-6">
 
       <!-- Header -->
-      <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <h2 class="text-xl font-extrabold tracking-tight">Admin Notification Logs</h2>
         </div>

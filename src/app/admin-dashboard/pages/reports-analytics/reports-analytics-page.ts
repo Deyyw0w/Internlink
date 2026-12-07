@@ -463,7 +463,7 @@ export class ReportsAnalyticsPageComponent implements OnInit {
   /** Background color class for stat card icons. */
   statIconBg(tone: StatCard['tone']): Record<string, boolean> {
     const map: Record<StatCard['tone'], string> = {
-      blue: 'bg-[#1E3A5F]',
+      blue: 'bg-[#1C3A63]',
       orange: 'bg-orange-500',
       green: 'bg-emerald-500',
       red: 'bg-rose-500',

@@ -2,7 +2,7 @@
 <main class="w-full px-8 py-6 space-y-8">
 
   <!-- Header -->
-  <section class="bg-[#1E3A5F] border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+  <section class="bg-[#1C3A63] border-l-4 border-[#EAA724] text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
     <div class="flex flex-col gap-2">
       <h1 class="text-xl font-extrabold tracking-tight text-white">Admin Audit Logs</h1>
       <p *ngIf="error()" class="text-xs text-red-100 mt-2">{{ error() }}</p>
@@ -39,7 +39,7 @@
             *ngFor="let o of actionOptions"
             (click)="setActionFilter(o.key)"
             [ngClass]="{
-              'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-sm': actionFilter() === o.key,
+              'bg-[#1C3A63] text-white border-[#1C3A63] shadow-sm': actionFilter() === o.key,
               'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50': actionFilter() !== o.key
             }"
             class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border"
@@ -52,7 +52,7 @@
         <select
           [(ngModel)]="tableFilter"
           (ngModelChange)="setTableFilter($event)"
-          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2.5 py-1.5 focus:ring-2 focus-ring-[#1E3A5F] outline-none"
+          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2.5 py-1.5 focus:ring-2 focus-ring-[#1C3A63] outline-none"
         >
           <option *ngFor="let t of tableOptions" [value]="t.key">{{ t.label }}</option>
         </select>
@@ -64,7 +64,7 @@
           [(ngModel)]="searchQuery"
           (ngModelChange)="onSearchChange()"
           placeholder="Search record, admin, table…"
-          class="w-full md:w-64 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-3 py-1.5 focus:ring-2 focus-ring-[#1E3A5F] outline-none"
+          class="w-full md:w-64 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-3 py-1.5 focus:ring-2 focus-ring-[#1C3A63] outline-none"
         />
 
         <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider mt-2 md:mt-0">From</label>
@@ -72,14 +72,14 @@
           type="date"
           [(ngModel)]="dateFrom"
           (ngModelChange)="onDateChange()"
-          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2 py-1.5 focus:ring-2 focus-ring-[#1E3A5F] outline-none"
+          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2 py-1.5 focus:ring-2 focus-ring-[#1C3A63] outline-none"
         />
         <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider mt-2 md:mt-0">To</label>
         <input
           type="date"
           [(ngModel)]="dateTo"
           (ngModelChange)="onDateChange()"
-          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2 py-1.5 focus:ring-2 focus-ring-[#1E3A5F] outline-none"
+          class="bg-white border border-slate-300 rounded-lg text-xs text-slate-900 px-2 py-1.5 focus:ring-2 focus-ring-[#1C3A63] outline-none"
         />
 
         <button
@@ -103,7 +103,7 @@
 
     <div class="overflow-x-auto">
       <table class="w-full text-left">
-        <thead class="bg-[#1E3A5F] border-b border-[#1E3A5F]">
+        <thead class="bg-[#1C3A63] border-b border-[#1C3A63]">
           <tr>
             <th class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-white text-center">Time</th>
             <th class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-white text-center">Action</th>
@@ -135,10 +135,10 @@
                   <button
                     type="button"
                     (click)="toggleReview(l.id)"
-                    class="w-full px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 text-slate-600 hover:bg-[#1E3A5F] hover:text-white hover:border-[#1E3A5F] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
-                    [class.bg-[#1E3A5F]]="isExpanded(l.id)"
+                    class="w-full px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 text-slate-600 hover:bg-[#162C49] hover:text-white hover:border-[#1C3A63] transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
+                    [class.bg-[#1C3A63]]="isExpanded(l.id)"
                     [class.text-white]="isExpanded(l.id)"
-                    [class.border-[#1E3A5F]]="isExpanded(l.id)"
+                    [class.border-[#1C3A63]]="isExpanded(l.id)"
                   >
                     {{ isExpanded(l.id) ? 'Hide Changes' : 'Review Changes' }}
                   </button>
@@ -156,7 +156,7 @@
                     <button
                       type="button"
                       (click)="toggleReview(l.id)"
-                      class="text-xs text-slate-600 hover:text-slate-800 font-medium focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500"
+                      class="text-xs text-slate-600 hover:text-slate-800 font-medium focus-visible:underline focus-visible:ring-1 focus-visible:ring-[#1C3A63]"
                     >
                       Close
                     </button>
@@ -231,9 +231,9 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
         [ngClass]="{
-          'bg-[#1E3A5F] text-white': currentPage() > 1,
+          'bg-[#1C3A63] text-white': currentPage() > 1,
           'bg-slate-100 text-slate-500': currentPage() === 1
         }"
       >
@@ -245,7 +245,7 @@
         [disabled]="currentPage() === totalPages()"
         class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
         [ngClass]="{
-          'bg-[#1E3A5F] text-white': currentPage() < totalPages(),
+          'bg-[#1C3A63] text-white': currentPage() < totalPages(),
           'bg-slate-100 text-slate-500': currentPage() === totalPages()
         }"
       >
