@@ -2,17 +2,17 @@
 <div *ngIf="isProfileMenuOpen" class="fixed inset-0 z-10" (click)="closeProfileMenu()"
      aria-hidden="true"></div>
 
-<header class="sticky top-0 z-40 left-0 right-0 md:fixed md:left-72 shrink-0 flex items-center justify-between gap-6 border-b-[3px] border-amber-500 bg-[#1E3A5F] text-white px-4 sm:px-6 h-16 sm:h-20">
+<header class="sticky top-0 z-40 left-0 right-0 md:fixed md:left-72 shrink-0 flex items-center justify-between gap-6 border-b-[3px] border-[#EAA724] bg-[#1C3A63] text-white px-4 sm:px-6 h-16 sm:h-20">
 
   <!-- Search -->
-  <div class="flex flex-1 min-w-0 max-w-md sm:max-w-2xl items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-3">
+  <div class="flex flex-1 min-w-0 max-w-md sm:max-w-2xl items-center gap-3 rounded-full border border-white/20 bg-white/15 px-4 py-3">
     <svg class="h-5 w-5 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" stroke-linecap="round" />
    </svg>
     <input type="search"
            placeholder="Search students, agencies, MOAs..."
-           class="w-full bg-transparent text-sm text-white outline-none placeholder-slate-300" />
+           class="w-full bg-transparent text-sm text-white outline-none placeholder-[#CBD5E1]" />
  </div>
 
   <!-- Right cluster -->
@@ -27,8 +27,8 @@
               (click)="toggleProfileMenu()"
               [attr.aria-expanded]="isProfileMenuOpen"
               aria-haspopup="menu"
-              class="flex cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 transition-colors hover:bg-white/20 hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
-        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-amber-600 text-white text-sm font-extrabold">{{ adminInitials() }}</div>
+              class="flex cursor-pointer items-center gap-3 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 sm:px-3 sm:py-1.5 transition-colors hover:bg-white/20 hover:text-[#EAA724] focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAA724] text-[#0F172A] text-sm font-extrabold">{{ adminInitials() }}</div>
         <div class="hidden text-left leading-tight sm:block">
           <strong class="block text-sm font-bold text-white">{{ adminName() }}</strong>
        </div>
@@ -40,25 +40,25 @@
       <!-- Dropdown (overflow-safe on mobile) -->
       <div *ngIf="isProfileMenuOpen"
            role="menu"
-           class="absolute z-50 mt-3 min-w-[200px] max-w-[96vw] sm:max-w-[90vw] md:w-72 overflow-hidden rounded-xl border border-white/20 bg-[#1E3A5F]/95 shadow-lg backdrop-blur-sm text-white right-0 md:left-auto md:right-0 md:max-w-none">
+           class="absolute z-50 mt-3 min-w-[200px] max-w-[96vw] sm:max-w-[90vw] md:w-72 overflow-hidden rounded-xl border border-[#E2E8F0]/20 bg-[#1C3A63]/95 shadow-lg backdrop-blur-sm text-white right-0 md:left-auto md:right-0 md:max-w-none">
 
         <!-- User info -->
         <div class="px-4 pb-3 pt-4">
           <p class="text-sm font-bold text-white">{{ adminName() }}</p>
           <p class="text-xs text-white/70">{{ adminEmail() }}</p>
-          <span class="mt-2 inline-block rounded-md bg-usl-gold px-2 py-1 font-mono text-xs font-medium text-white">
+          <span class="mt-2 inline-block rounded-md bg-[#EAA724] px-2 py-1 font-mono text-xs font-medium text-[#0F172A]">
             Admin
           </span>
        </div>
 
         <!-- Divider -->
-        <div class="my-2 border-t border-white/10"></div>
+        <div class="my-2 border-t border-[#E2E8F0]/20"></div>
 
         <!-- Sign Out -->
         <button type="button"
                 role="menuitem"
                 (click)="signOut()"
-                class="flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-white/80 transition-colors hover:bg-white/10 hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                class="flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-white/80 transition-colors hover:bg-white/10 hover:text-[#EAA724] focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />

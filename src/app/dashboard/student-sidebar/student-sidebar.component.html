@@ -1,5 +1,5 @@
 <aside
-  class="w-full md:w-72 fixed left-0 top-0 h-auto md:h-screen overflow-y-auto bg-[#1E3A5F] text-white flex flex-col z-[50]"
+  class="w-full md:w-72 fixed left-0 top-0 h-auto md:h-screen overflow-y-auto bg-[#1C3A63] text-white flex flex-col z-[50]"
   [class.-translate-x-full]="isMobile() && !isSidebarOpen()"
   [class.translate-x-0]="isMobile() && isSidebarOpen()"
 >
@@ -34,13 +34,13 @@
     <a *ngFor="let item of menuItems; trackBy: trackBySidebar"
        #rla="routerLinkActive"
        [routerLink]="item.route"
-       routerLinkActive="bg-amber-900/20 text-white ring-1 ring-amber-500/30 border-amber-500"
+       routerLinkActive="bg-[#EAA724]/20 text-white ring-1 ring-[#EAA724]/30 border-[#EAA724]"
        [routerLinkActiveOptions]="{ exact: true }"
-       class="group mb-1 flex w-full items-center gap-3 rounded-2xl border-l-4 border-transparent px-4 py-3 text-left text-sm font-medium text-slate-200 transition hover:bg-slate-800/50 hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+       class="group mb-1 flex w-full items-center gap-3 rounded-2xl border-l-4 border-transparent px-4 py-3 text-left text-sm font-medium text-[#CBD5E1] transition hover:bg-white/10 hover:text-[#EAA724] focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2">
 
       <!-- Icon tile (every svg has explicit w-5 h-5) -->
-      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-slate-400 transition group-hover:bg-slate-800 group-hover:text-amber-300"
-            [ngClass]="rla.isActive ? 'bg-amber-600 text-white' : ''">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-[#64748B] transition group-hover:bg-white/10 group-hover:text-[#EAA724]"
+            [ngClass]="rla.isActive ? 'bg-[#EAA724] text-[#0F172A]' : ''">
         <ng-container [ngSwitch]="item.icon">
           <svg class="w-5 h-5" *ngSwitchCase="'dashboard'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" stroke-linejoin="round" />
@@ -78,17 +78,17 @@
       <span class="flex-1">{{ item.label }}</span>
 
       <!-- Optional suffix -->
-      <span *ngIf="item.suffix" class="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-500">{{ item.suffix }}</span>
+      <span *ngIf="item.suffix" class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#94A3B8]">{{ item.suffix }}</span>
 
       <!-- Active chevron -->
-      <svg class="w-4 h-4 text-slate-300" *ngIf="rla.isActive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <svg class="w-4 h-4 text-white" *ngIf="rla.isActive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </a>
   </nav>
 
   <!-- Live-Sync footer -->
-  <div class="border-t border-white/10 px-6 py-4">
+  <div class="border-t border-[#E2E8F0]/20 px-6 py-4">
     <div class="flex items-center gap-2 text-xs">
       <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
       <span class="text-slate-300">Live Sync</span>

@@ -1,4 +1,4 @@
-<div class="flex h-screen overflow-hidden overflow-x-hidden bg-slate-50 text-slate-900 md:flex-row max-w-full">
+<div class="flex h-screen overflow-hidden overflow-x-hidden bg-[#F1F5F9] text-[#0F172A] md:flex-row max-w-full">
   <!-- Mobile sidebar backdrop -->
   <div *ngIf="isSidebarOpen()" class="fixed inset-0 z-20 bg-black/40 backdrop-blur-sm" (click)="closeSidebar()" aria-hidden="true"></div>
 
@@ -10,11 +10,11 @@
 
   <section class="flex h-full min-w-0 flex-1 flex-col md:ml-72 overflow-visible">
     <!-- Mobile hamburger + title bar -->
-    <header class="md:hidden h-20 px-4 flex items-center gap-4 border-b border-slate-200 bg-white z-30">
+    <header class="md:hidden h-20 px-4 flex items-center gap-4 border-b border-[#E2E8F0] bg-[#FFFFFF] z-30">
       <button
         type="button"
         (click)="toggleSidebar()"
-        class="flex items-center justify-center h-11 w-11 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        class="flex items-center justify-center h-11 w-11 rounded-lg text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A] transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
         [attr.aria-label]="isSidebarOpen() ? 'Close menu' : 'Open menu'"
       >
         <svg
@@ -45,14 +45,14 @@
 
     <app-topbar></app-topbar>
 
-    <main class="flex-1 overflow-hidden overflow-y-auto pt-40 pb-4 px-4 md:pt-20 lg:pt-24 lg:pb-8 lg:px-8 max-w-full">
+    <main class="flex-1 overflow-hidden overflow-y-auto pt-40 pb-6 px-4 md:pt-24 lg:pt-24 lg:pb-8 lg:px-8 max-w-full">
       <div class="mx-auto flex w-full max-w-full flex-col gap-8 overflow-x-hidden">
         <router-outlet></router-outlet>
       </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white px-6 py-3 text-xs text-slate-500 flex items-center justify-between">
+    <footer class="border-t border-[#E2E8F0] bg-[#FFFFFF] px-6 py-3 text-xs text-[#64748B] flex items-center justify-between">
       <span>University of Saint Louis Tuguegarao • GLOCAL Management System</span>
       <span class="flex items-center gap-2">
         <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
