@@ -269,11 +269,7 @@
       <button
         (click)="previousPage()"
         [disabled]="currentPage() === 1"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
-        [ngClass]="{
-          'bg-[#1C3A63] text-white': currentPage() > 1,
-          'bg-slate-100 text-slate-500': currentPage() === 1
-        }">
+        class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">
         Prev
       </button>
       <div class="flex items-center gap-1">
@@ -282,11 +278,11 @@
           (click)="goToPage(p)"
           [disabled]="typeof p === 'string'"
           [ngClass]="{
-            'bg-[#1C3A63] text-white': typeof p === 'number' && p === currentPage(),
-            'bg-slate-100 text-slate-600': typeof p === 'number' && p !== currentPage(),
+            'bg-[#EAA724] text-white border-[#EAA724]': typeof p === 'number' && p === currentPage(),
+            'border-slate-200 bg-white text-slate-600 hover:bg-slate-50': typeof p === 'number' && p !== currentPage(),
             'text-slate-400': typeof p === 'string'
           }"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-default focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border cursor-default shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
         >
           {{ p === '...' ? '...' : p }}
         </button>
@@ -295,11 +291,7 @@
       <button
         (click)="nextPage()"
         [disabled]="currentPage() === totalPages()"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-        [ngClass]="{
-          'bg-[#1C3A63] text-white': currentPage() < totalPages(),
-          'bg-slate-100 text-slate-500': currentPage() === totalPages()
-        }">
+        class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-600 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 hover:bg-slate-50 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1">
         Next
       </button>
     </div>
