@@ -137,7 +137,7 @@ function auditBody(row: any): string {
           <button
             type="button"
             (click)="viewAll()"
-            class="text-xs font-bold text-amber-400 hover:text-white underline-offset-2 hover:underline">
+            class="text-xs font-bold text-amber-400 hover:text-white underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
             View all
           </button>
         </div>
@@ -146,7 +146,7 @@ function auditBody(row: any): string {
           <button *ngFor="let n of notifications(); trackBy: trackByNotification"
                   role="menuitem"
                   (click)="close()"
-                  class="w-full px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-white/10 transition-colors border-b border-white/5 last:border-0">
+                  class="w-full px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-white/10 transition-colors border-b border-white/5 last:border-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset">
             <div class="flex-col gap-0.5">
               <p class="text-sm font-semibold text-white">{{ n.title }}</p>
               <p class="text-xs text-slate-300 mt-0.5 leading-relaxed line-clamp-2">{{ n.body }}</p>

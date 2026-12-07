@@ -27,7 +27,7 @@
                 (click)="toggleProfileMenu()"
                 [attr.aria-expanded]="isProfileMenuOpen"
                 aria-haspopup="menu"
-                class="flex cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 transition-colors hover:bg-white/20 hover:text-amber-300">
+                class="flex cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 transition-colors hover:bg-white/20 hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-extrabold text-white">
             {{ userInitials() || '?' }}
           </div>
@@ -60,7 +60,7 @@
           <button type="button"
                   role="menuitem"
                   (click)="signOut()"
-                  class="flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-amber-300">
+                  class="flex w-full cursor-pointer items-center gap-2 px-4 py-3 text-white/80 transition-colors hover:bg-white/10 hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
             <span class="text-sm font-medium">Sign Out</span>
           </button>
