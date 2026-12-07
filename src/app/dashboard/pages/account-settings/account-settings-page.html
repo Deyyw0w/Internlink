@@ -69,7 +69,7 @@
                     [(ngModel)]="editForm().full_name"
                     name="full_name"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['full_name']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['full_name'] }}</p>
                 </div>
@@ -93,7 +93,7 @@
                     [(ngModel)]="editForm().email"
                     name="email"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['email']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['email'] }}</p>
                 </div>
@@ -117,7 +117,7 @@
                     [(ngModel)]="editForm().student_id"
                     name="student_id"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['student_id']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['student_id'] }}</p>
                 </div>
@@ -141,7 +141,7 @@
                     [(ngModel)]="editForm().mobile"
                     name="mobile"
                     required
-                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none"
+                    class="w-full pl-10 pr-4 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <p *ngIf="editErrors()['mobile']" class="text-xs text-rose-600 mt-0.5">{{ editErrors()['mobile'] }}</p>
                 </div>
@@ -157,7 +157,7 @@
                     placeholder="e.g. BS Information Technology"
                     [(ngModel)]="editForm().degree_program"
                     name="degree_program"
-                    class="w-full px-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none"
+                    class="w-full px-4 py-3 text-sm text-slate-500 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingProfile()"
-                class="mt-2 w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                class="mt-2 w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingProfile()" class="flex items-center justify-center gap-2">Save Changes</span>
                 <span *ngIf="isSavingProfile()" class="flex items-center justify-center gap-2">
@@ -222,12 +222,12 @@
                     [(ngModel)]="passwordForm().current_password"
                     name="current_password"
                     required
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleCurrentPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -252,12 +252,12 @@
                     name="new_password"
                     required
                     (input)="checkPasswordRequirements()"
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleNewPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -312,12 +312,12 @@
                     [(ngModel)]="passwordForm().confirm_password"
                     name="confirm_password"
                     required
-                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none"
+                    class="w-full pl-4 pr-10 py-3 text-sm text-slate-900 outline-none bg-transparent border-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:ring-inset"
                   />
                   <button
                     type="button"
                     (click)="toggleConfirmPasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors p-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
                     aria-label="Toggle password visibility"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -337,7 +337,7 @@
               <button
                 type="submit"
                 [disabled]="isSavingPassword()"
-                class="w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                class="w-full bg-[#1E3A5F] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 <span *ngIf="!isSavingPassword()" class="flex items-center justify-center gap-2">Change Password</span>
                 <span *ngIf="isSavingPassword()" class="flex items-center justify-center gap-2">
@@ -356,14 +356,14 @@
         <button
           type="button"
           routerLink="/dashboard/overview"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-[#1E3A5F]/10 hover:text-[#1E3A5F] transition-colors"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-[#1E3A5F]/10 hover:text-[#1E3A5F] transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m0 0l2 2m-2-2l-2 2m0 0l-2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Back to Dashboard
         </button>
         <button
           type="button"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-500 hover:bg-amber-50 transition-colors"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold text-slate-500 hover:bg-amber-50 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 19A2 2 0 017 21h10a2 2 0 002-2V5a2 2 0 114 0v14a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           My Documents
@@ -388,7 +388,7 @@
       </div>
     </div>
     <div class="mt-6 flex justify-end">
-      <button type="button" (click)="closeProfilePopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors">OK</button>
+      <button type="button" (click)="closeProfilePopup()" class="bg-[#1E3A5F] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">OK</button>
     </div>
   </div>
 </div>

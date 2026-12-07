@@ -21,7 +21,7 @@
       </span>
       <div>
         <p class="text-sm text-slate-900 leading-relaxed" [innerHTML]="notification()?.message"></p>
-        <button type="button" (click)="clearNotification()" class="mt-2 text-xs text-slate-500 hover:text-slate-700 underline">Dismiss</button>
+        <button type="button" (click)="clearNotification()" class="mt-2 text-xs text-slate-500 hover:text-slate-700 underline focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">Dismiss</button>
       </div>
     </div>
   </div>
@@ -123,7 +123,7 @@
       <div class="mt-6 pt-6 border-t border-slate-100 flex justify-between items-center gap-3">
         <span class="text-sm text-slate-500" *ngIf="internshipApplication.submitted_at">Submitted: {{ internshipApplication.submitted_at | date:'MMM d, yyyy' }}</span>
         <span class="text-sm text-slate-500" *ngIf="!internshipApplication.submitted_at">Submitted: —</span>
-        <a routerLink="/dashboard/my-application" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1">View Full Details & History →</a>
+        <a routerLink="/dashboard/my-application" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">View Full Details & History →</a>
       </div>
     </article>
 
@@ -138,7 +138,7 @@
         </p>
       </div>
       <div class="mt-auto pt-6 border-t border-slate-100 flex justify-center">
-        <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1">Browse Opportunities →</a>
+        <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">Browse Opportunities →</a>
       </div>
     </article>
 
@@ -176,7 +176,7 @@
         </div>
       </div>
 
-      <button type="button" routerLink="/dashboard/document-checklist" class="secondary-btn w-full mt-auto">Manage Uploads →</button>
+      <button type="button" routerLink="/dashboard/document-checklist" class="secondary-btn w-full mt-auto focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Manage Uploads →</button>
     </article>
 
   </section>
@@ -188,7 +188,7 @@
         <h2 class="text-[#0f172a] font-bold text-base leading-tight">Recommended Opportunities for your Program</h2>
         <p class="text-xs text-slate-400 leading-none">Filtered for: {{ degreeProgram }}</p>
       </div>
-      <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1">View All Postings →</a>
+      <a routerLink="/dashboard/internship-postings" class="text-sm font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1 focus-visible:underline focus-visible:ring-1 focus-visible:ring-blue-500">View All Postings →</a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -214,8 +214,8 @@
         </div>
 
         <div class="mt-4 grid grid-cols-2 gap-2">
-          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-200 flex items-center justify-center">Agency Info</a>
-          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 flex items-center justify-center">Select & Apply</a>
+          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-200 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1">Agency Info</a>
+          <a routerLink="/dashboard/internship-postings" class="px-3 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1">Select & Apply</a>
         </div>
       </article>
     </div>
