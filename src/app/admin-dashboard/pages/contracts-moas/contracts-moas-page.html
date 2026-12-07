@@ -276,6 +276,21 @@
         }">
         Prev
       </button>
+      <div class="flex items-center gap-1">
+        <button
+          *ngFor="let p of pages()"
+          (click)="goToPage(p)"
+          [disabled]="typeof p === 'string'"
+          [ngClass]="{
+            'bg-[#1C3A63] text-white': typeof p === 'number' && p === currentPage(),
+            'bg-slate-100 text-slate-600': typeof p === 'number' && p !== currentPage(),
+            'text-slate-400': typeof p === 'string'
+          }"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-default focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
+        >
+          {{ p === '...' ? '...' : p }}
+        </button>
+      </div>
       <span class="text-xs text-slate-500">Page {{ currentPage() }} of {{ totalPages() }}</span>
       <button
         (click)="nextPage()"

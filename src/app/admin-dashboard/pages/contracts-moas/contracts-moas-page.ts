@@ -104,6 +104,33 @@ export class ContractsMoasPageComponent implements OnInit, OnDestroy {
 
   readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filteredContracts().length / this.pageSize)));
 
+  /** Page numbers shown in the pagination control (with ellipsis when there are many pages). */
+  readonly pages = computed(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    const result: (number | string)[] = [];
+    const maxVisible = 5;
+
+    if (total <= maxVisible) {
+      for (let i = 1; i <= total; i++) result.push(i);
+      return result;
+    }
+
+    result.push(1);
+    let start = Math.max(2, current - 1);
+    let end = Math.min(total - 1, current + 1);
+
+    if (start === 2 && end < total - 1) end = Math.min(total - 1, end + 1);
+    if (end === total - 1 && start > 2) start = Math.max(2, start - 1);
+
+    if (start > 2) result.push('...');
+    for (let i = start; i <= end; i++) result.push(i);
+    if (end < total - 1) result.push('...');
+    result.push(total);
+
+    return result;
+  });
+
   /** Active categories (for the category dropdown on upload + category filter). */
   activeCategories = computed(() => {
     return this.categories().filter((c) => c.is_active).sort((a, b) => a.name.localeCompare(b.name));
@@ -203,6 +230,14 @@ export class ContractsMoasPageComponent implements OnInit, OnDestroy {
 
   nextPage(): void {
     if (this.currentPage() < this.totalPages()) this.currentPage.update((p) => p + 1);
+  }
+
+  /** Jump to a specific page number. */
+  goToPage(page: number | string): void {
+    if (typeof page !== 'number') return;
+    if (page < 1 || page > this.totalPages()) return;
+    this.currentPage.set(page);
+    this.cdr.markForCheck();
   }
 
   ngOnInit(): void {
