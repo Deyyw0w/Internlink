@@ -71,12 +71,6 @@ import { ProfileService } from '../../../auth/profile.service';
               <p class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Practicum Required Hours</p>
               <span class="text-sm font-medium text-[#0F172A]">{{ practicumHours(profile()?.degree_program || '') }}</span>
             </div>
-            <div class="mt-2 pt-2 border-t border-[#E2E8F0]/50">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span class="text-xs font-bold uppercase text-emerald-600">100% Eligible</span>
-              </div>
-            </div>
           </div>
         </section>
 
