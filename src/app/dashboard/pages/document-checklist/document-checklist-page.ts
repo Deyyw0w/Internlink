@@ -162,7 +162,7 @@ const STORAGE_BUCKET = 'internship-documents';
           </div>
 
           <!-- Bottom: file status | buttons -->
-          <div class="max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+          <div class="bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
             <input
               type="file"
               #templateFileInput
