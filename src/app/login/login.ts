@@ -23,6 +23,8 @@ export class Login {
   errorPopupMessage = '';
   showForgotPasswordModal = signal(false);
   showDisclaimerModal = signal(false);
+  showFaqModal = signal(false);
+  openFaqs = signal<Record<string, boolean>>({});
 
   togglePasswordVisibility(): void {
     this.showPasswordVisibility.update((v) => !v);
@@ -143,5 +145,22 @@ export class Login {
 
   closeDisclaimerModal(): void {
     this.showDisclaimerModal.set(false);
+  }
+
+  openFaqModal(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.showFaqModal.set(true);
+  }
+
+  closeFaqModal(): void {
+    this.showFaqModal.set(false);
+  }
+
+  toggleFaq(key: string): void {
+    this.openFaqs.update((current) => ({
+      ...current,
+      [key]: !current[key],
+    }));
   }
 }
