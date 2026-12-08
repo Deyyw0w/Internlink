@@ -136,21 +136,33 @@ const STORAGE_BUCKET = 'internship-documents';
         </div>
 
         <!-- Company Required Templates -->
-        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex items-start justify-between gap-4">
-          <div class="flex-col gap-1">
+        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex flex-col gap-4">
+          <!-- Top: Icon | Title + REQUIRED badge | Pending badge -->
+          <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-2">
               <div class="w-10 h-10 rounded-xl bg-[#F1F5F9] text-[#1C3A63] flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
               </div>
-              <div>
-                <p class="text-base font-bold text-[#0F172A]">{{ tmpl.template_title }}</p>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-[#F1F5F9] text-[#1C3A63] border border-[#E2E8F0]">Required</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-base font-bold text-[#0F172A] truncate">{{ tmpl.template_title }}</p>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-[#F1F5F9] text-[#1C3A63] border border-[#E2E8F0]">Required</span>
+                </div>
+                <p class="text-xs text-[#64748B] mt-0.5 line-clamp-1">{{ tmpl.template_description || 'Template required by ' + (application()?.host_company || 'your company') }}</p>
               </div>
             </div>
-            <p class="text-xs text-[#64748B] mt-0.5">{{ tmpl.template_description || 'Template required by ' + (application()?.host_company || 'your company') }}</p>
+
+            <!-- Pending status badge (far right, same row as title) -->
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200 shrink-0"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+              {{ tmpl.studentStatus ? statusLabel(tmpl.studentStatus) : 'Pending' }}
+            </span>
           </div>
 
-          <div class="mt-4 max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+          <!-- Bottom: file status | buttons -->
+          <div class="max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
             <input
               type="file"
               #templateFileInput
@@ -168,17 +180,17 @@ const STORAGE_BUCKET = 'internship-documents';
               <span *ngIf="!tmpl.studentFileName" class="text-xs text-[#64748B] italic">No document uploaded yet.</span>
             </div>
 
-            <!-- Right: Download template button + Upload File button -->
+            <!-- Right: Download Template (secondary) + Upload File (primary) -->
             <div class="flex items-center gap-2 flex-shrink-0">
-              <!-- Download template button -->
+              <!-- Download Template button -->
               <button
                 type="button"
                 (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
-                [disabled]="!tmpl.file_path"
-                class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                [disabled]="!tmpl.file_path || isUploadingTemplate()[tmpl.form_template_id]"
+                class="inline-flex items-center gap-2 border border-[#E2E8F0] text-[#64748B] hover:bg-slate-50 text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Download template"
               >
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download Template</span>
               </button>
 
@@ -198,14 +210,6 @@ const STORAGE_BUCKET = 'internship-documents';
                   Uploading…
                 </span>
               </button>
-
-              <!-- Pending status badge -->
-              <span
-                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200"
-              >
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                {{ tmpl.studentStatus ? statusLabel(tmpl.studentStatus) : 'Pending' }}
-              </span>
             </div>
           </div>
 
