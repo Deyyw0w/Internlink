@@ -1,1 +1,64 @@
 /* Reports & Analytics page — read-only analytics, no CRUD actions */
+
+/* Range pills — step on hover, press on click */
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Stat card icons — subtle pulse on hover */
+.group:hover [data-icon="users"],
+.group:hover [data-icon="clock"],
+.group:hover [data-icon="check"],
+.group:hover [data-icon="building"],
+.group:hover [data-icon="file-text"] {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Stat card value — color shift on hover (gold accent) */
+.group:hover .text-2xl {
+  color: #EAA724;
+}
+
+/* Chart bars — gold on hover */
+.monthly-bar:hover {
+  background-color: #EAA724 !important;
+}
+
+/* Table rows — lift on hover */
+tbody tr:hover {
+  transform: translateX(4px);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Focus rings — consistent across all interactive elements */
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(234, 167, 36, 0.4);
+}
+
+/* Loading state */
+.text-center.py-12 {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stat card icon backgrounds — ensure they render */
+.stat-icon-bg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure equal left/right content edges across all sections */
+main > section > div,
+main > section > .bg-white,
+main > section > .bg-slate-50 {
+  width: 100%;
+}

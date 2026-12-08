@@ -136,7 +136,7 @@ const STORAGE_BUCKET = 'internship-documents';
         </div>
 
         <!-- Company Required Templates (same design as student requirement rows) -->
-        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex items-start justify-between gap-4">
+        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex flex-col gap-4">
           <!-- Top: Icon | Title + REQUIRED badge | Pending badge -->
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-2">
@@ -154,15 +154,16 @@ const STORAGE_BUCKET = 'internship-documents';
 
             <!-- Pending status badge (far right, same row as title) -->
             <span
-              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200 shrink-0"
+              [ngClass]="statusBadgeClass(tmpl.studentStatus || 'pending')"
+              class="px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-2 shrink-0"
             >
-              <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-              {{ tmpl.studentStatus ? statusLabel(tmpl.studentStatus) : 'Pending' }}
+              <span [class]="statusDotClass(tmpl.studentStatus || 'pending')" class="h-1.5 w-1.5 rounded-full"></span>
+              {{ statusLabel(tmpl.studentStatus || 'pending') }}
             </span>
           </div>
 
           <!-- Bottom: file status | buttons (matches student requirement rows) -->
-          <div class="mt-4 max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+          <div class="mt-4 w-full bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
             <input
               type="file"
               #templateFileInput
@@ -180,17 +181,17 @@ const STORAGE_BUCKET = 'internship-documents';
               <span *ngIf="!tmpl.studentFileName" class="text-xs text-[#64748B] italic">No document uploaded yet.</span>
             </div>
 
-            <!-- Right: Download Template (secondary outline) + Upload File (primary navy) -->
+            <!-- Right: Download Template + Upload File (both primary navy, same size) -->
             <div class="flex items-center gap-2 flex-shrink-0">
-              <!-- Download Template button (secondary outline, same height as Upload File) -->
+              <!-- Download Template button (primary navy, same size as Upload File) -->
               <button
                 type="button"
                 (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
                 [disabled]="!tmpl.file_path || isUploadingTemplate()[tmpl.form_template_id]"
-                class="inline-flex items-center gap-2 whitespace-nowrap border border-[#E2E8F0] text-[#64748B] hover:bg-slate-50 text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 min-w-[170px] disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Download template"
               >
-                <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span class="whitespace-nowrap shrink-0">Download Template</span>
               </button>
 
@@ -199,13 +200,13 @@ const STORAGE_BUCKET = 'internship-documents';
                 type="button"
                 (click)="templateFileInput.click()"
                 [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
-                class="inline-flex items-center gap-2 whitespace-nowrap bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 min-w-[170px] disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">
+                <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]" class="inline-flex items-center gap-2">
                   <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
                   <span class="whitespace-nowrap shrink-0">{{ tmpl.studentFileName ? 'Re-upload File' : 'Upload File' }}</span>
                 </span>
-                <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
+                <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]" class="inline-flex items-center gap-2">
                   <svg class="w-3 h-3 animate-spin shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span class="whitespace-nowrap shrink-0">Uploading…</span>
                 </span>
