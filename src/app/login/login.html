@@ -14,7 +14,7 @@
         <a href="https://usl.edu.ph/" target="_blank" rel="noopener noreferrer" class="hover:text-[#EAA724] transition-colors">USL Website</a>
         <a href="#" class="hover:text-[#EAA724] transition-colors">FAQ's</a>
         <a href="#" class="hover:text-[#EAA724] transition-colors">Contact Information</a>
-        <a href="#" class="hover:text-[#EAA724] transition-colors">Disclaimer</a>
+        <a href="#" class="hover:text-[#EAA724] transition-colors" (click)="openDisclaimerModal($event)">Disclaimer</a>
         <a href="#" class="hover:text-[#EAA724] transition-colors">Terms of Use</a>
       </nav>
     </div>
@@ -183,6 +183,54 @@
               class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-6 py-2 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
             >
               OK
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer Modal -->
+      <div *ngIf="showDisclaimerModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div
+          class="fixed inset-0 bg-black/40 backdrop-blur-sm"
+          (click)="closeDisclaimerModal()"
+        ></div>
+
+        <!-- Modal Card -->
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-8 sm:p-10 overflow-hidden">
+          <!-- Header -->
+          <div class="flex justify-between items-start mb-6">
+            <h2 class="text-lg font-bold text-[#1C3A63]">DISCLAIMER</h2>
+            <button
+              type="button"
+              (click)="closeDisclaimerModal()"
+              class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-1"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Disclaimer Content -->
+          <div class="space-y-5">
+            <div class="text-sm text-[#64748B] leading-relaxed">
+              <p>
+                The information provided in this portal may contain data in different stages of processing or calculations in the university. The contents of this portal are made available on a <span class="text-rose-600 font-semibold">VIEW ONLY</span> basis for the convenience and information of students, parents and other authorized users. These Pages are not official documents and may not be printed out and otherwise used or passed around as official documents. Official documents are those issued by and obtained at the Registrar's Office or at the Accounting office of the university.
+              </p>
+              <p>
+                Any questions and concerns on the information posted in these pages must be made known at the Registrar's Office for academic related concerns who may direct the students to the proper Faculty Member or Office of the University; or the Accounting Office for financial concerns. Only inquiries from students concerned, their parents or other parties authorized by students shall be entertained officially.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex justify-end">
+            <button
+              type="button"
+              (click)="closeDisclaimerModal()"
+              class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-8 py-2.5 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
+            >
+              Close
             </button>
           </div>
         </div>

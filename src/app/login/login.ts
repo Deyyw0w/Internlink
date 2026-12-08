@@ -22,6 +22,7 @@ export class Login {
   showErrorPopup = false;
   errorPopupMessage = '';
   showForgotPasswordModal = signal(false);
+  showDisclaimerModal = signal(false);
 
   togglePasswordVisibility(): void {
     this.showPasswordVisibility.update((v) => !v);
@@ -132,5 +133,15 @@ export class Login {
 
   closeForgotPasswordModal(): void {
     this.showForgotPasswordModal.set(false);
+  }
+
+  openDisclaimerModal(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.showDisclaimerModal.set(true);
+  }
+
+  closeDisclaimerModal(): void {
+    this.showDisclaimerModal.set(false);
   }
 }
