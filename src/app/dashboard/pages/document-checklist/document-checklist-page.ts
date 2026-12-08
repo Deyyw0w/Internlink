@@ -34,6 +34,7 @@ interface CompanyRequiredTemplate {
   template_title: string;
   template_description: string | null;
   file_url: string | null;
+  file_path: string | null;
   file_type: string | null;
   is_required: boolean;
   created_at: string;
@@ -153,8 +154,8 @@ const STORAGE_BUCKET = 'internship-documents';
             <!-- Download template button -->
             <button
               type="button"
-              (click)="downloadTemplate(tmpl.file_url)"
-              [disabled]="!tmpl.file_url"
+              (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
+              [disabled]="!tmpl.file_path"
               class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Download template"
             >
@@ -368,6 +369,7 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
             title,
             description,
             file_url,
+            file_path,
             file_type
           )
         `)
@@ -403,6 +405,7 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
           template_title: r.forms_templates?.title || 'Untitled Template',
           template_description: r.forms_templates?.description ?? null,
           file_url: r.forms_templates?.file_url ?? null,
+          file_path: r.forms_templates?.file_path ?? null,
           file_type: r.forms_templates?.file_type ?? null,
           is_required: r.is_required ?? true,
           created_at: r.created_at,
@@ -417,6 +420,46 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
     } catch (err) {
       console.error('[DocumentChecklist] Error loading company required templates:', err);
       this.companyRequiredTemplates.set([]);
+    }
+  }
+
+  /** Download a company-required template file (forces download, not inline view). */
+  async downloadTemplate(filePath: string | null, title: string): Promise<void> {
+    if (!filePath) {
+      alert('No file available for this template.');
+      return;
+    }
+
+    const STORAGE_BUCKET = 'forms-templates';
+
+    try {
+      // Fetch the file as a blob from Supabase storage.
+      const { data, error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .download(filePath);
+
+      if (error) throw error;
+
+      const blob = data as Blob;
+
+      // Determine filename from title + extension from file path.
+      const ext = filePath.split('.').pop() || 'file';
+      const safeTitle = title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      const fileName = `${safeTitle}.${ext}`;
+
+      // Create object URL and trigger download.
+      const downloadUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(downloadUrl);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Download failed.';
+      console.error('[DocumentChecklist] Template download failed:', message);
+      alert(message);
     }
   }
 
@@ -509,15 +552,6 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
     } finally {
       this.isUploadingTemplate.update((s) => ({ ...s, [templateId]: false }));
     }
-  }
-
-  /** Open/download a company-required template file. */
-  downloadTemplate(url: string | null): void {
-    if (!url) {
-      alert('No file URL available for this template.');
-      return;
-    }
-    void window.open(url, '_blank');
   }
 
   /** Subscribe to real-time changes so verification/rejection and removal reflect live. */
