@@ -240,6 +240,14 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
                     >
                       <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
                     </button>
+                    <button
+                      type="button"
+                      (click)="openSetReqModal(item)"
+                      class="text-xs font-semibold text-[#1C3A63] hover:text-[#162C49] transition-colors"
+                      title="Set as company requirement"
+                    >
+                      <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -549,6 +557,116 @@ const CATEGORY_CONFIG: Record<Category, { label: string; color: 'blue' | 'amber'
         </div>
       </div>
     </div>
+
+    <!-- Set as Company Requirement Modal -->
+    <div *ngIf="showSetReqModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" (click)="closeSetReqModal()">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-slate-200" (click)="$event.stopPropagation()">
+        <div class="p-6 border-b border-slate-200 flex justify-between items-start">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Set as Company Requirement</h2>
+            <p class="text-xs text-slate-500 mt-1">{{ selectedTemplate()?.title }}</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeSetReqModal()"
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Template info -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0">
+                <svg class="w-5 h-5 text-[#1C3A63]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-semibold text-slate-900 truncate" [title]="selectedTemplate()?.title">{{ selectedTemplate()?.title }}</div>
+                <div class="text-xs text-slate-500 mt-0.5">Category: {{ categoryLabel(selectedTemplate()?.category || 'other') }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company selection -->
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Company</label>
+            <select
+              [(ngModel)]="setReqForm.company_id"
+              name="company_id"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 focus:ring-1 focus:ring-[#1C3A63] focus:border-transparent outline-none transition-colors cursor-pointer"
+            >
+              <option value="">Select a company</option>
+              <option *ngFor="let c of companies()" [value]="c.id">{{ c.name }}</option>
+            </select>
+            <p *ngIf="setReqError()" class="text-xs text-rose-600 mt-0.5">{{ setReqError() }}</p>
+          </div>
+
+          <!-- Required toggle -->
+          <div class="flex items-center gap-3 pt-2 border-t border-slate-100">
+            <input
+              type="checkbox"
+              [(ngModel)]="setReqForm.is_required"
+              name="is_required"
+              id="is_required"
+              class="w-4 h-4 rounded border-slate-300 text-[#1C3A63] focus:ring-[#1C3A63] bg-slate-50"
+            />
+            <label for="is_required" class="text-sm font-medium text-slate-700 cursor-pointer">Mark as required for this company</label>
+          </div>
+
+          <!-- Existing requirements for this template -->
+          <div *ngIf="companyFormRequirements().some((r) => r.form_template_id === selectedTemplate()?.id)" class="border-t border-slate-100 pt-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Already required by:</h4>
+            <div class="space-y-2">
+              <div
+                *ngFor="let req of companyFormRequirements().filter((r) => r.form_template_id === selectedTemplate()?.id)"
+                class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 bg-white"
+              >
+                <span class="text-sm text-slate-900">{{ getCompanyName(req.company_id) }}</span>
+                <button
+                  type="button"
+                  (click)="removeCompanyRequirement(req.company_id, selectedTemplate()!.id)"
+                  class="text-xs font-semibold text-rose-600 hover:text-rose-800 transition-colors"
+                  title="Remove requirement"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Error -->
+          <div *ngIf="setReqError()" class="bg-rose-50 border-l-4 border-rose-500 text-rose-800 p-3 rounded-r text-sm">
+            {{ setReqError() }}
+          </div>
+
+          <!-- Actions -->
+          <div class="flex gap-3 pt-4 border-t border-slate-100">
+            <button
+              type="button"
+              (click)="closeSetReqModal()"
+              [disabled]="isSettingRequirement()"
+              class="flex-1 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              (click)="setCompanyRequirement()"
+              [disabled]="isSettingRequirement() || !setReqForm.company_id"
+              class="flex-1 bg-[#1C3A63] hover:not([disabled]):bg-[#162C49] text-white font-semibold py-3 rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
+            >
+              <span *ngIf="!isSettingRequirement()" class="flex items-center justify-center gap-2">Save Requirement</span>
+              <span *ngIf="isSettingRequirement()" class="flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                Saving…
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   `,
 })
 export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
@@ -561,6 +679,10 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
   loading = signal(false);
   error = signal<string | null>(null);
 
+  // Companies + company-form-requirements (new: link templates to companies as requirements)
+  companies = signal<{ id: string; name: string }[]>([]);
+  companyFormRequirements = signal<{ id: string; company_id: string; form_template_id: string; is_required: boolean; created_at: string }[]>([]);
+
   searchQuery = signal('');
   categoryFilter = signal<Category | ''>('');
 
@@ -572,6 +694,7 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
   showFormModal = signal(false);
   showReplaceModal = signal(false);
   showDeleteModal = signal(false);
+  showSetReqModal = signal(false);
 
   editingTemplate = signal<FormTemplate | null>(null);
   editForm = {
@@ -595,12 +718,22 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
 
   deleteTarget = signal<FormTemplate | null>(null);
 
+  // Set-as-requirement modal state
+  selectedTemplate = signal<FormTemplate | null>(null);
+  setReqForm = {
+    company_id: '',
+    is_required: true,
+  };
+  isSettingRequirement = signal(false);
+  setReqError = signal('');
+
   isSavingForm = signal(false);
   isReplacingFile = signal(false);
   isDeletingTemplate = signal(false);
 
   formSubmitError = signal('');
   replaceSubmitError = signal('');
+
 
   readonly allCategories: Category[] = [
     'application',
@@ -617,6 +750,8 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadTemplates();
+    this.loadCompanies();
+    this.loadCompanyFormRequirements();
     this.subscribeToUpdates();
   }
 
@@ -1168,6 +1303,179 @@ export class FormsTemplatesPageComponent implements OnInit, OnDestroy {
     } finally {
       this.isDeletingTemplate.set(false);
       this.cdr.markForCheck();
+    }
+  }
+
+  // ── Company Form Requirements (new) ───────────────────────────
+
+  /** Load all companies for the "set as requirement" dropdown. */
+  async loadCompanies(): Promise<void> {
+    try {
+      const { data, error } = await supabase
+        .from('companies')
+        .select('id, name')
+        .order('name', { ascending: true });
+
+      if (error) throw error;
+      this.companies.set((data || []) as { id: string; name: string }[]);
+    } catch (err) {
+      console.error('[FormsTemplates] Load companies failed:', err);
+      // Non-blocking: the set-requirement dropdown will simply be empty.
+    }
+  }
+
+  /** Load all company → template requirement links. */
+  async loadCompanyFormRequirements(): Promise<void> {
+    try {
+      const { data, error } = await supabase
+        .from('company_form_requirements')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      this.companyFormRequirements.set((data || []) as {
+        id: string;
+        company_id: string;
+        form_template_id: string;
+        is_required: boolean;
+        created_at: string;
+      }[]);
+    } catch (err) {
+      console.error('[FormsTemplates] Load company form requirements failed:', err);
+    }
+  }
+
+  /** Check if a template is marked as required for a given company. */
+  isRequiredForCompany(templateId: string, companyId: string): boolean {
+    return this.companyFormRequirements().some(
+      (r) => r.form_template_id === templateId && r.company_id === companyId
+    );
+  }
+
+  /** Get a company's display name by id. */
+  getCompanyName(companyId: string): string {
+    const c = this.companies().find((c) => c.id === companyId);
+    return c ? c.name : '—';
+  }
+
+  /** Open the "set as company requirement" modal for a template. */
+  openSetReqModal(item: FormTemplate): void {
+    this.selectedTemplate.set(item);
+    this.setReqForm = { company_id: '', is_required: true };
+    this.setReqError.set('');
+    this.showSetReqModal.set(true);
+    this.cdr.markForCheck();
+  }
+
+  /** Close the set-requirement modal. */
+  closeSetReqModal(): void {
+    this.showSetReqModal.set(false);
+    this.selectedTemplate.set(null);
+    this.setReqForm = { company_id: '', is_required: true };
+    this.setReqError.set('');
+    this.cdr.markForCheck();
+  }
+
+  /** Save (insert or update) a company → template requirement link. */
+  async setCompanyRequirement(): Promise<void> {
+    const template = this.selectedTemplate();
+    const { company_id, is_required } = this.setReqForm;
+
+    if (!template) {
+      this.setReqError.set('No template selected.');
+      return;
+    }
+    if (!company_id) {
+      this.setReqError.set('Please select a company.');
+      return;
+    }
+
+    this.isSettingRequirement.set(true);
+    this.setReqError.set('');
+
+    try {
+      // Upsert: update if exists, otherwise insert.
+      const existing = this.companyFormRequirements().find(
+        (r) => r.company_id === company_id && r.form_template_id === template.id
+      );
+
+      if (existing) {
+        const { error } = await supabase
+          .from('company_form_requirements')
+          .update({ is_required, updated_at: new Date().toISOString() })
+          .eq('id', existing.id);
+
+        if (error) throw error;
+
+        await this.auditLog.logActivity({
+          actionType: 'update',
+          tableName: 'company_form_requirements',
+          recordId: existing.id,
+          oldValues: { is_required: existing.is_required },
+          newValues: { is_required, company_id, form_template_id: template.id },
+        });
+      } else {
+        const { error } = await supabase
+          .from('company_form_requirements')
+          .insert({
+            company_id,
+            form_template_id: template.id,
+            is_required,
+            created_at: new Date().toISOString(),
+          });
+
+        if (error) throw error;
+
+        await this.auditLog.logActivity({
+          actionType: 'create',
+          tableName: 'company_form_requirements',
+          recordId: 'new',
+          oldValues: null,
+          newValues: { company_id, form_template_id: template.id, is_required },
+        });
+      }
+
+      this.closeSetReqModal();
+      await this.loadCompanyFormRequirements();
+      this.cdr.markForCheck();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to set requirement.';
+      console.error('[FormsTemplates] Set company requirement failed:', message);
+      this.setReqError.set(message);
+    } finally {
+      this.isSettingRequirement.set(false);
+    }
+  }
+
+  /** Remove a company → template requirement link. */
+  async removeCompanyRequirement(companyId: string, templateId: string): Promise<void> {
+    const req = this.companyFormRequirements().find(
+      (r) => r.company_id === companyId && r.form_template_id === templateId
+    );
+    if (!req) return;
+
+    try {
+      const { error } = await supabase
+        .from('company_form_requirements')
+        .delete()
+        .eq('id', req.id);
+
+      if (error) throw error;
+
+      await this.auditLog.logActivity({
+        actionType: 'delete',
+        tableName: 'company_form_requirements',
+        recordId: req.id,
+        oldValues: { company_id: companyId, form_template_id: templateId },
+        newValues: null,
+      });
+
+      await this.loadCompanyFormRequirements();
+      this.cdr.markForCheck();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to remove requirement.';
+      console.error('[FormsTemplates] Remove company requirement failed:', message);
+      alert(message);
     }
   }
 }
