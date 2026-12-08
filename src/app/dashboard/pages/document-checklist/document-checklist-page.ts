@@ -135,8 +135,8 @@ const STORAGE_BUCKET = 'internship-documents';
           </div>
         </div>
 
-        <!-- Company Required Templates -->
-        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex flex-col gap-4">
+        <!-- Company Required Templates (same design as student requirement rows) -->
+        <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="p-6 flex items-start justify-between gap-4">
           <!-- Top: Icon | Title + REQUIRED badge | Pending badge -->
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-2">
@@ -161,8 +161,8 @@ const STORAGE_BUCKET = 'internship-documents';
             </span>
           </div>
 
-          <!-- Bottom: file status | Upload File button (matches student requirement rows) -->
-          <div class="bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+          <!-- Bottom: file status | buttons (matches student requirement rows) -->
+          <div class="mt-4 max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
             <input
               type="file"
               #templateFileInput
