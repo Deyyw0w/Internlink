@@ -29,6 +29,7 @@ interface StudentApplication {
 
 interface CompanyRequiredTemplate {
   id: string;
+  company_id: string;
   form_template_id: string;
   template_title: string;
   template_description: string | null;
@@ -36,6 +37,11 @@ interface CompanyRequiredTemplate {
   file_type: string | null;
   is_required: boolean;
   created_at: string;
+  // Student's existing submission for this template (if any)
+  studentRequirementId: string | null;
+  studentFileName: string | null;
+  studentFileUrl: string | null;
+  studentStatus: DocStatus | null;
 }
 
 const STORAGE_BUCKET = 'internship-documents';
@@ -144,6 +150,7 @@ const STORAGE_BUCKET = 'internship-documents';
           </div>
 
           <div class="flex items-center gap-3">
+            <!-- Download template button -->
             <button
               type="button"
               (click)="downloadTemplate(tmpl.file_url)"
@@ -154,6 +161,67 @@ const STORAGE_BUCKET = 'internship-documents';
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Download Template</span>
             </button>
+
+            <!-- File input (hidden) -->
+            <input
+              type="file"
+              #templateFileInput
+              (change)="uploadTemplateFile(tmpl, $event)"
+              class="hidden"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            />
+
+            <!-- Upload / Re-upload or file chip -->
+            <div class="flex items-center gap-2">
+              <ng-container *ngIf="tmpl.studentFileName; else uploadButton">
+                <!-- File already uploaded: show chip + status + re-upload -->
+                <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#64748B]">
+                  <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="truncate">{{ tmpl.studentFileName }}</span>
+                </span>
+                <span
+                  [ngClass]="statusBadgeClass(tmpl.studentStatus || 'pending')"
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1"
+                >
+                  <span [class]="statusDotClass(tmpl.studentStatus || 'pending')" class="h-1.5 w-1.5 rounded-full"></span>
+                  {{ statusLabel(tmpl.studentStatus || 'pending') }}
+                </span>
+                <button
+                  type="button"
+                  (click)="templateFileInput.click()"
+                  [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
+                  class="text-xs font-semibold text-[#1C3A63] hover:text-[#162C49] underline underline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">Re-upload File</span>
+                  <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
+                    <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                </button>
+              </ng-container>
+              <ng-template #uploadButton>
+                <!-- No file yet: show upload button -->
+                <button
+                  type="button"
+                  (click)="templateFileInput.click()"
+                  [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
+                  class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                    Upload File
+                  </span>
+                  <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
+                    <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Uploading…
+                  </span>
+                </button>
+              </ng-template>
+            </div>
+
+            <!-- Upload error -->
+            <p *ngIf="templateUploadError()[tmpl.form_template_id]" class="text-xs text-rose-600 mt-0.5">
+              {{ templateUploadError()[tmpl.form_template_id] }}
+            </p>
           </div>
         </div>
       </section>
@@ -179,6 +247,10 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
   documents = signal<DocumentItem[]>([]);
   application = signal<StudentApplication | null>(null);
   companyRequiredTemplates = signal<CompanyRequiredTemplate[]>([]);
+
+  // Template upload states (keyed by form_template_id)
+  isUploadingTemplate = signal<Record<string, boolean>>({});
+  templateUploadError = signal<Record<string, string>>({});
 
   trackByDoc = (_: number, item: DocumentItem) => item.id;
   trackByTemplate = (_: number, item: CompanyRequiredTemplate) => item.id;
@@ -276,13 +348,19 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** Load form templates required by the student's host company. */
+  /** Load form templates required by the student's host company, plus any
+   *  existing student submissions for those templates. */
   async loadCompanyRequiredTemplates(companyId: string): Promise<void> {
+    const studentId = this.profileService.profile()?.student_id;
+    if (!studentId) return;
+
     try {
+      // 1. Load company → template requirement links.
       const { data, error } = await supabase
         .from('company_form_requirements')
         .select(`
           id,
+          company_id,
           form_template_id,
           is_required,
           created_at,
@@ -298,21 +376,138 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
 
       if (error) throw error;
 
-      const templates = (data || []).map((r: any) => ({
-        id: r.id,
-        form_template_id: r.form_template_id,
-        template_title: r.forms_templates?.title || 'Untitled Template',
-        template_description: r.forms_templates?.description ?? null,
-        file_url: r.forms_templates?.file_url ?? null,
-        file_type: r.forms_templates?.file_type ?? null,
-        is_required: r.is_required ?? true,
-        created_at: r.created_at,
-      }));
+      const templateIds = (data || []).map((r: any) => r.form_template_id).filter(Boolean);
+
+      // 2. Load any existing student submissions for these templates.
+      const submissionsMap = new Map<string, any>();
+      if (templateIds.length > 0) {
+        const { data: subs, error: subError } = await supabase
+          .from('student_requirements')
+          .select('*')
+          .eq('student_id', String(studentId))
+          .in('form_template_id', templateIds);
+
+        if (subError) throw subError;
+        (subs || []).forEach((s: any) => {
+          submissionsMap.set(s.form_template_id, s);
+        });
+      }
+
+      // 3. Merge submissions into template display.
+      const templates = (data || []).map((r: any) => {
+        const sub = submissionsMap.get(r.form_template_id);
+        return {
+          id: r.id,
+          company_id: r.company_id,
+          form_template_id: r.form_template_id,
+          template_title: r.forms_templates?.title || 'Untitled Template',
+          template_description: r.forms_templates?.description ?? null,
+          file_url: r.forms_templates?.file_url ?? null,
+          file_type: r.forms_templates?.file_type ?? null,
+          is_required: r.is_required ?? true,
+          created_at: r.created_at,
+          studentRequirementId: sub?.id ?? null,
+          studentFileName: sub?.file_name ?? null,
+          studentFileUrl: sub?.file_url ?? null,
+          studentStatus: (sub?.status as DocStatus) ?? null,
+        };
+      });
 
       this.companyRequiredTemplates.set(templates);
     } catch (err) {
       console.error('[DocumentChecklist] Error loading company required templates:', err);
       this.companyRequiredTemplates.set([]);
+    }
+  }
+
+  /** Upload a completed file for a company-required template.
+   *  Creates or updates a student_requirements row linked to the template. */
+  async uploadTemplateFile(tmpl: CompanyRequiredTemplate, event: Event) {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (!file) return;
+
+    const MAX_BYTES = 20 * 1024 * 1024;
+    if (file.size > MAX_BYTES) {
+      alert(`File "${file.name}" is too large. Please keep uploads under 10 MB.`);
+      return;
+    }
+
+    const studentId = this.profileService.profile()?.student_id;
+    if (!studentId) {
+      alert('Unable to identify your account. Please log in again.');
+      return;
+    }
+
+    const templateId = tmpl.form_template_id;
+
+    // Set loading state for this template.
+    this.isUploadingTemplate.update((s) => ({ ...s, [templateId]: true }));
+    this.templateUploadError.update((e) => ({ ...e, [templateId]: '' }));
+
+    try {
+      const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+      const storagePath = `document_requirements/${studentId}/${templateId}/${fileName}`;
+
+      // 1. Upload to storage.
+      const { error: uploadError } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(storagePath, file);
+
+      if (uploadError) throw uploadError;
+
+      // 2. Get public URL.
+      const { data: urlData } = supabase.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(storagePath);
+
+      const publicUrl = urlData?.publicUrl ?? null;
+      if (!publicUrl) throw new Error('Failed to generate file URL.');
+
+      // 3. Upsert student_requirements row.
+      const existingId = tmpl.studentRequirementId;
+
+      if (existingId) {
+        // Update existing submission.
+        const { error: updateError } = await supabase
+          .from('student_requirements')
+          .update({
+            file_name: file.name,
+            file_url: publicUrl,
+            status: 'pending',
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existingId);
+
+        if (updateError) throw updateError;
+      } else {
+        // Insert new submission linked to the template.
+        const { error: insertError } = await supabase
+          .from('student_requirements')
+          .insert({
+            student_id: String(studentId),
+            student_name: this.profileService.profile()?.full_name ?? '—',
+            degree_program: this.profileService.profile()?.degree_program ?? null,
+            requirement_name: tmpl.template_title,
+            file_name: file.name,
+            file_url: publicUrl,
+            form_template_id: templateId,
+            status: 'pending',
+            updated_at: new Date().toISOString(),
+          });
+
+        if (insertError) throw insertError;
+      }
+
+      // Refresh to show updated state.
+      await this.loadCompanyRequiredTemplates(tmpl.company_id);
+      this.cdr.markForCheck();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Upload failed.';
+      console.error('[DocumentChecklist] Template upload failed:', message);
+      this.templateUploadError.update((e) => ({ ...e, [templateId]: message }));
+    } finally {
+      this.isUploadingTemplate.update((s) => ({ ...s, [templateId]: false }));
     }
   }
 
