@@ -150,20 +150,7 @@ const STORAGE_BUCKET = 'internship-documents';
             <p class="text-xs text-[#64748B] mt-0.5">{{ tmpl.template_description || 'Template required by ' + (application()?.host_company || 'your company') }}</p>
           </div>
 
-          <div class="flex items-center gap-3">
-            <!-- Download template button -->
-            <button
-              type="button"
-              (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
-              [disabled]="!tmpl.file_path"
-              class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-              title="Download template"
-            >
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download Template</span>
-            </button>
-
-            <!-- File input (hidden) -->
+          <div class="mt-4 max-w-[95%] mx-auto bg-[#F1F5F9] border border-[#E2E8F0]/80 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
             <input
               type="file"
               #templateFileInput
@@ -172,58 +159,60 @@ const STORAGE_BUCKET = 'internship-documents';
               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
             />
 
-            <!-- Upload / Re-upload or file chip -->
-            <div class="flex items-center gap-2">
-              <ng-container *ngIf="tmpl.studentFileName; else uploadButton">
-                <!-- File already uploaded: show chip + status + re-upload -->
-                <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#64748B]">
-                  <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="truncate">{{ tmpl.studentFileName }}</span>
-                </span>
-                <span
-                  [ngClass]="statusBadgeClass(tmpl.studentStatus || 'pending')"
-                  class="px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1"
-                >
-                  <span [class]="statusDotClass(tmpl.studentStatus || 'pending')" class="h-1.5 w-1.5 rounded-full"></span>
-                  {{ statusLabel(tmpl.studentStatus || 'pending') }}
-                </span>
-                <button
-                  type="button"
-                  (click)="templateFileInput.click()"
-                  [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
-                  class="text-xs font-semibold text-[#1C3A63] hover:text-[#162C49] underline underline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">Re-upload File</span>
-                  <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
-                    <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  </span>
-                </button>
-              </ng-container>
-              <ng-template #uploadButton>
-                <!-- No file yet: show upload button -->
-                <button
-                  type="button"
-                  (click)="templateFileInput.click()"
-                  [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
-                  class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-                    Upload File
-                  </span>
-                  <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
-                    <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    Uploading…
-                  </span>
-                </button>
-              </ng-template>
+            <!-- Left: uploaded file chip or empty state -->
+            <div class="flex items-center gap-2 flex-1">
+              <span *ngIf="tmpl.studentFileName" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#64748B]">
+                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="truncate">{{ tmpl.studentFileName }}</span>
+              </span>
+              <span *ngIf="!tmpl.studentFileName" class="text-xs text-[#64748B] italic">No document uploaded yet.</span>
             </div>
 
-            <!-- Upload error -->
-            <p *ngIf="templateUploadError()[tmpl.form_template_id]" class="text-xs text-rose-600 mt-0.5">
-              {{ templateUploadError()[tmpl.form_template_id] }}
-            </p>
+            <!-- Right: Download template button + Upload File button -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <!-- Download template button -->
+              <button
+                type="button"
+                (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
+                [disabled]="!tmpl.file_path"
+                class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                title="Download template"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Template</span>
+              </button>
+
+              <!-- Upload / Re-upload File button -->
+              <button
+                type="button"
+                (click)="templateFileInput.click()"
+                [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
+                class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                  {{ tmpl.studentFileName ? 'Re-upload File' : 'Upload File' }}
+                </span>
+                <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
+                  <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Uploading…
+                </span>
+              </button>
+
+              <!-- Pending status badge -->
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                {{ tmpl.studentStatus ? statusLabel(tmpl.studentStatus) : 'Pending' }}
+              </span>
+            </div>
           </div>
+
+          <!-- Upload error -->
+          <p *ngIf="templateUploadError()[tmpl.form_template_id]" class="text-xs text-rose-600 mt-0.5">
+            {{ templateUploadError()[tmpl.form_template_id] }}
+          </p>
         </div>
       </section>
 
