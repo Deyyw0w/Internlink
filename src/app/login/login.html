@@ -243,7 +243,7 @@
         ></div>
 
         <!-- Modal Card -->
-        <div class="relative w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-8 overflow-hidden">
+        <div class="relative w-full max-w-xl bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-8 overflow-hidden">
           <!-- Header -->
           <div class="flex justify-between items-start mb-8">
             <div>
@@ -425,59 +425,6 @@
               </div>
             </div>
 
-            <!-- Technical -->
-            <div>
-              <h3 class="text-sm font-bold text-[#1C3A63] uppercase tracking-wider mb-3 flex items-center gap-2">
-                <svg class="w-4 h-4 text-[#EAA724]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066-2.573c.94-1.543-.826-3.31-2.37-2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-1.065-2.572c1.543.94 3.31-.826 2.37-2.37Zm9 7.426c0 1.253-.977 2.326-2.298 2.326-1.256 0-2.318-.96-2.33-2.316a4.97 4.97 0 00-1.435-4.126c0-2.243-1.573-4.206-3.79-4.762a4.98 4.98 0 00-3.272-.15c-.522.172-1.29.262-1.886.476a4.97 4.97 0 00-3.96 3.96c.214.596.304 1.364.476 1.886a4.98 4.98 0 00-.15 3.271c0 2.243 1.573 4.206 3.79 4.762a4.95 4.95 0 004.126-1.435A4.95 4.95 0 0018.325 11.743Z"></path>
-                </svg>
-                Technical & Account
-              </h3>
-              <div class="space-y-3">
-                <div class="group cursor-pointer">
-                  <button
-                    (click)="toggleFaq('technical-0')"
-                    class="w-full flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A] text-sm font-medium text-left hover:bg-[#E2E8F0] hover:text-[#1C3A63] transition-all"
-                  >
-                    <span>I forgot my password. What do I do?</span>
-                    <svg class="w-4 h-4 text-[#64748B] group-hover:text-[#1C3A63] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                  </button>
-                  <div *ngIf="openFaqs()['technical-0']" class="mt-2 p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] text-sm leading-relaxed">
-                    Click "Forgot Password?" on the login page. This opens a Contact GLOCAL modal advising you to reach out to the GLOCAL administrator or your campus coordinator for password reset assistance.
-                  </div>
-                </div>
-                <div class="group cursor-pointer">
-                  <button
-                    (click)="toggleFaq('technical-1')"
-                    class="w-full flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A] text-sm font-medium text-left hover:bg-[#E2E8F0] hover:text-[#1C3A63] transition-all"
-                  >
-                    <span>Is my data secure?</span>
-                    <svg class="w-4 h-4 text-[#64748B] group-hover:text-[#1C3A63] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                  </button>
-                  <div *ngIf="openFaqs()['technical-1']" class="mt-2 p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] text-sm leading-relaxed">
-                    Yes. InternLink GLOCAL uses Supabase with Row Level Security (RLS) policies to protect your data. Only authorized users can access their own information, and admin actions are logged in the audit trail.
-                  </div>
-                </div>
-                <div class="group cursor-pointer">
-                  <button
-                    (click)="toggleFaq('technical-2')"
-                    class="w-full flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A] text-sm font-medium text-left hover:bg-[#E2E8F0] hover:text-[#1C3A63] transition-all"
-                  >
-                    <span>Who do I contact for technical support?</span>
-                    <svg class="w-4 h-4 text-[#64748B] group-hover:text-[#1C3A63] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                  </button>
-                  <div *ngIf="openFaqs()['technical-2']" class="mt-2 p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] text-sm leading-relaxed">
-                    Contact the GLOCAL administrator or your campus coordinator through the "Contact GLOCAL" option on the login page, or visit the Registrar's Office or Accounting Office for academic and financial concerns respectively.
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div class="mt-8 flex justify-end">
