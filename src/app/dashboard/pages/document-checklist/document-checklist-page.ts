@@ -21,9 +21,21 @@ interface StudentApplication {
   id: string;
   student_id: string;
   host_company: string;
+  company_id: string | null;
   position_role: string;
   status: string;
   submitted_at: string;
+}
+
+interface CompanyRequiredTemplate {
+  id: string;
+  form_template_id: string;
+  template_title: string;
+  template_description: string | null;
+  file_url: string | null;
+  file_type: string | null;
+  is_required: boolean;
+  created_at: string;
 }
 
 const STORAGE_BUCKET = 'internship-documents';
@@ -116,6 +128,34 @@ const STORAGE_BUCKET = 'internship-documents';
           </div>
         </div>
 
+        <!-- Company Required Templates -->
+        <div *ngIf="companyRequiredTemplates().length > 0" class="mt-6">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-[#1C3A63]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <h3 class="text-sm font-bold text-[#0F172A] uppercase tracking-wider">Required Templates from {{ application()?.host_company }}</h3>
+          </div>
+          <div class="space-y-3">
+            <div *ngFor="let tmpl of companyRequiredTemplates(); trackBy: trackByTemplate" class="bg-[#F1F5F9] border border-[#E2E8F0] rounded-xl p-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-semibold text-[#0F172A] truncate" [title]="tmpl.template_title">{{ tmpl.template_title }}</p>
+                  <p *ngIf="tmpl.template_description" class="text-xs text-[#64748B] mt-0.5 line-clamp-1">{{ tmpl.template_description }}</p>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200">Required</span>
+                </div>
+                <button
+                  type="button"
+                  (click)="downloadTemplate(tmpl.file_url)"
+                  [disabled]="!tmpl.file_url"
+                  class="text-xs font-semibold text-[#1C3A63] hover:text-[#162C49] underline underline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  title="Download template"
+                >
+                  <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download Template
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <ng-template #emptyState>
@@ -138,8 +178,10 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
 
   documents = signal<DocumentItem[]>([]);
   application = signal<StudentApplication | null>(null);
+  companyRequiredTemplates = signal<CompanyRequiredTemplate[]>([]);
 
   trackByDoc = (_: number, item: DocumentItem) => item.id;
+  trackByTemplate = (_: number, item: CompanyRequiredTemplate) => item.id;
 
   statusLabel(status: DocStatus) {
     return status.charAt(0).toUpperCase() + status.slice(1);
@@ -184,7 +226,7 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
       // Fetch the student's latest application to check for removal-requested status.
       const { data: apps, error: appError } = await supabase
         .from('internship_applications')
-        .select('id, student_id, host_company, position_role, status, submitted_at')
+        .select('id, student_id, host_company, company_id, position_role, status, submitted_at')
         .eq('student_id', String(studentId))
         .order('submitted_at', { ascending: false })
         .limit(1);
@@ -195,8 +237,17 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
       // Hide document requirements when removal is requested — admin must approve first.
       if (apps?.[0]?.status === 'removal-requested') {
         this.documents.set([]);
+        this.companyRequiredTemplates.set([]);
         this.cdr.markForCheck();
         return;
+      }
+
+      // Load company-required templates for this student's host company.
+      const companyId = apps?.[0]?.company_id ?? null;
+      if (companyId) {
+        await this.loadCompanyRequiredTemplates(companyId);
+      } else {
+        this.companyRequiredTemplates.set([]);
       }
 
       const { data: reqs, error } = await supabase
@@ -223,6 +274,55 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
     } finally {
       this.cdr.markForCheck();
     }
+  }
+
+  /** Load form templates required by the student's host company. */
+  async loadCompanyRequiredTemplates(companyId: string): Promise<void> {
+    try {
+      const { data, error } = await supabase
+        .from('company_form_requirements')
+        .select(`
+          id,
+          form_template_id,
+          is_required,
+          created_at,
+          forms_templates (
+            title,
+            description,
+            file_url,
+            file_type
+          )
+        `)
+        .eq('company_id', companyId)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      const templates = (data || []).map((r: any) => ({
+        id: r.id,
+        form_template_id: r.form_template_id,
+        template_title: r.forms_templates?.title || 'Untitled Template',
+        template_description: r.forms_templates?.description ?? null,
+        file_url: r.forms_templates?.file_url ?? null,
+        file_type: r.forms_templates?.file_type ?? null,
+        is_required: r.is_required ?? true,
+        created_at: r.created_at,
+      }));
+
+      this.companyRequiredTemplates.set(templates);
+    } catch (err) {
+      console.error('[DocumentChecklist] Error loading company required templates:', err);
+      this.companyRequiredTemplates.set([]);
+    }
+  }
+
+  /** Open/download a company-required template file. */
+  downloadTemplate(url: string | null): void {
+    if (!url) {
+      alert('No file URL available for this template.');
+      return;
+    }
+    void window.open(url, '_blank');
   }
 
   /** Subscribe to real-time changes so verification/rejection and removal reflect live. */
@@ -267,6 +367,26 @@ export class DocumentChecklistPageComponent implements OnInit, OnDestroy {
             (newApp?.student_id === studentIdText && newApp.status === 'removal-requested')
           ) {
             void this.loadData();
+          }
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'company_form_requirements' },
+        async () => {
+          const app = this.application();
+          if (app?.company_id) {
+            void this.loadCompanyRequiredTemplates(app.company_id);
+          }
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'forms_templates' },
+        async () => {
+          const app = this.application();
+          if (app?.company_id) {
+            void this.loadCompanyRequiredTemplates(app.company_id);
           }
         }
       )
