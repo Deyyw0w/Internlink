@@ -182,32 +182,32 @@ const STORAGE_BUCKET = 'internship-documents';
 
             <!-- Right: Download Template (secondary outline) + Upload File (primary navy) -->
             <div class="flex items-center gap-2 flex-shrink-0">
-              <!-- Download Template button -->
+              <!-- Download Template button (secondary outline, same height as Upload File) -->
               <button
                 type="button"
                 (click)="downloadTemplate(tmpl.file_path, tmpl.template_title)"
                 [disabled]="!tmpl.file_path || isUploadingTemplate()[tmpl.form_template_id]"
-                class="inline-flex items-center gap-2 border border-[#E2E8F0] text-[#64748B] hover:bg-slate-50 text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="inline-flex items-center gap-2 whitespace-nowrap border border-[#E2E8F0] text-[#64748B] hover:bg-slate-50 text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Download template"
               >
-                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download Template</span>
+                <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="whitespace-nowrap shrink-0">Download Template</span>
               </button>
 
-              <!-- Upload / Re-upload File button -->
+              <!-- Upload / Re-upload File button (primary navy, matches student requirement rows) -->
               <button
                 type="button"
                 (click)="templateFileInput.click()"
                 [disabled]="isUploadingTemplate()[tmpl.form_template_id]"
-                class="inline-flex items-center gap-2 bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-[#1C3A63] hover:bg-[#162C49] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span *ngIf="!isUploadingTemplate()[tmpl.form_template_id]">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-                  {{ tmpl.studentFileName ? 'Re-upload File' : 'Upload File' }}
+                  <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                  <span class="whitespace-nowrap shrink-0">{{ tmpl.studentFileName ? 'Re-upload File' : 'Upload File' }}</span>
                 </span>
                 <span *ngIf="isUploadingTemplate()[tmpl.form_template_id]">
-                  <svg class="w-3 h-3 animate-spin" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  Uploading…
+                  <svg class="w-3 h-3 animate-spin shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span class="whitespace-nowrap shrink-0">Uploading…</span>
                 </span>
               </button>
             </div>
