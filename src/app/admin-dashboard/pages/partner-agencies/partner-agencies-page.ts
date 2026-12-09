@@ -792,16 +792,15 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
         return;
       }
 
-      // Look up the agency so company_name and company_email (both NOT NULL)
-      // are set on insert.
+      // Look up the agency name so company_name (NOT NULL) is set on insert.
       const agency = this.agencies().find((a) => a.id === agencyId);
 
       if (isCreate) {
         const oldValues = null;
         const newValues = {
           company_id: agencyId,
-          company_name: agency?.name || null,
-          company_email: agency?.email ?? '',
+          company_name: agency?.name || '',
+          company_email: '', // companies table has no email column; empty string satisfies NOT NULL
           position_title: positionTitle,
           description: this.postingEditDescription() || null,
           application_deadline: this.postingEditDeadline() || null,
