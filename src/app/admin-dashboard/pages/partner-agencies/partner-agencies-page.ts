@@ -782,10 +782,14 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
 
     this.savingPosting.set(true);
     try {
+      // Look up the agency name so company_name (NOT NULL) is set on insert.
+      const agency = this.agencies().find((a) => a.id === agencyId);
+
       if (isCreate) {
         const oldValues = null;
         const newValues = {
           company_id: agencyId,
+          company_name: agency?.name || null,
           position_title: this.postingEditPosition(),
           description: this.postingEditDescription() || null,
           application_deadline: this.postingEditDeadline() || null,
