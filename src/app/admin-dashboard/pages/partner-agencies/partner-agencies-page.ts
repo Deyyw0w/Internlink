@@ -839,9 +839,17 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
 
       await this.loadAgencies();
       this.closePostingEdit();
-    } catch (err) {
-      console.error('[PartnerAgencies] Save posting failed:', err);
-      alert('Failed to save posting details. Please try again.');
+    } catch (err: any) {
+      console.error('[PartnerAgencies] Save posting failed:', {
+        message: err?.message,
+        details: err?.details,
+        hint: err?.hint,
+        code: err?.code,
+        full: err,
+      });
+      alert(
+        `Failed to save posting details.\n\n${err?.message || err?.details || err}\n\nCheck browser console (F12 → Console) for full error.`
+      );
     } finally {
       this.savingPosting.set(false);
       this.cdr.markForCheck();
