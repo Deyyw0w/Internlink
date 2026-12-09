@@ -224,22 +224,30 @@ export class InternshipPostingsPageComponent implements OnInit {
     this.loadError.set(null);
 
     try {
-      // Fetch postings
-      const { data: rows, error } = await supabase
-        .from('internship_postings')
-        .select('*, eligible_degrees')
-        .eq('status', 'open');
-
-      console.log('[InternshipPostings] Raw Supabase response:', { rows: rows?.length, error });
+      // Fire all independent Supabase queries in parallel instead of awaiting
+      // each one sequentially (waterfall). Postings, companies, applications,
+      // and degree programs don't depend on each other, so the page now loads
+      // in the time of the slowest query rather than the sum of all four.
+      const [
+        { data: rows, error },
+        { data: companiesData, error: companiesError },
+        { data: apps, error: appsError },
+        { data: degreePrograms, error: degError },
+      ] = await Promise.all([
+        supabase.from('internship_postings').select('*, eligible_degrees').eq('status', 'open'),
+        supabase.from('companies').select('id, name, address, industry, is_active, slots'),
+        supabase.from('internship_applications').select('host_company'),
+        supabase
+          .from('degree_programs')
+          .select('name, department, department_abbreviation, practicum_hours, is_active')
+          .eq('is_active', true)
+          .order('name', { ascending: true }),
+      ]);
 
       if (error) throw error;
-
-      // Fetch companies separately (nested join ambiguous due to multiple FKs)
-      const { data: companiesData, error: companiesError } = await supabase
-        .from('companies')
-        .select('id, name, address, industry, is_active, slots');
-
       if (companiesError) throw companiesError;
+      if (appsError) throw appsError;
+      if (degError) throw degError;
 
       const companyMap = new Map<string, any>();
       (companiesData || []).forEach((c: any) => {
@@ -279,12 +287,6 @@ export class InternshipPostingsPageComponent implements OnInit {
       );
 
       // Derive applicant counts from internship_applications
-      const { data: apps, error: appsError } = await supabase
-        .from('internship_applications')
-        .select('host_company');
-
-      if (appsError) throw appsError;
-
       const applicantCounts: Record<string, number> = {};
       (apps || []).forEach((a: any) => {
         const host = a.host_company;
@@ -298,80 +300,68 @@ export class InternshipPostingsPageComponent implements OnInit {
         }))
       );
 
-      // Load degree programs from DB for dropdown + dynamic categories + practicum hours
-      try {
-        const { data: degreePrograms, error: degError } = await supabase
-          .from('degree_programs')
-          .select('name, department, department_abbreviation, practicum_hours, is_active')
-          .eq('is_active', true)
-          .order('name', { ascending: true });
+      // Degree programs from DB for dropdown + dynamic categories + practicum hours
+      const programs = (degreePrograms || []) as any[];
 
-        if (degError) throw degError;
+      // Degree filters for dropdown (exclude GLOCAL — it's an admin-only department)
+      this.availableDegreeFilters = programs
+        .map((d) => d.name)
+        .filter((name) => Boolean(name) && name !== 'GLOCAL');
 
-        const programs = (degreePrograms || []) as any[];
+      // Practicum hours map from DB
+      const hoursMap: Record<string, string> = {};
+      programs.forEach((d) => {
+        hoursMap[d.name] = `${d.practicum_hours} hrs`;
+      });
+      this.degreePracticumHours.set(hoursMap);
 
-        // Degree filters for dropdown (exclude GLOCAL — it's an admin-only department)
-        this.availableDegreeFilters = programs
-          .map((d) => d.name)
-          .filter((name) => Boolean(name) && name !== 'GLOCAL');
-
-        // Practicum hours map from DB
-        const hoursMap: Record<string, string> = {};
-        programs.forEach((d) => {
-          hoursMap[d.name] = `${d.practicum_hours} hrs`;
-        });
-        this.degreePracticumHours.set(hoursMap);
-
-        // Set selected degree to first available from DB
-        if (!this.selectedDegree && this.availableDegreeFilters.length > 0) {
-          this.selectedDegree = this.availableDegreeFilters[0];
-        }
-
-        // Build dynamic categories grouped by department
-        const deptMap = new Map<string, { department: string; abbreviation: string; degrees: string[] }>();
-        programs.forEach((d) => {
-          const abbr = d.department_abbreviation || 'OTHER';
-          if (!deptMap.has(abbr)) {
-            deptMap.set(abbr, {
-              department: d.department || 'Other',
-              abbreviation: abbr,
-              degrees: [],
-            });
-          }
-          deptMap.get(abbr)!.degrees.push(d.name);
-        });
-
-        // Department-specific colors for category headers:
-        // SACE = rose/red, SECAP = blue, SHAS = emerald/green, SABH = amber/yellow
-        const departmentColors: Record<string, string> = {
-          SACE: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
-          SECAP: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
-          SHAS: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
-          SABH: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
-        };
-
-        const dynamicCategories = Array.from(deptMap.entries())
-          .filter(([, cat]) => cat.department !== 'GLOCAL') // exclude admin-only GLOCAL department
-          .map(([abbr, cat], idx) => {
-            const colorString = departmentColors[abbr] ?? this.colorPalette[idx % this.colorPalette.length];
-            const [borderColor, bgColor, dotColor] = colorString.split(' ');
-            return { ...cat, borderColor, bgColor, dotColor };
-          });
-
-        this.categories.set(dynamicCategories);
-        console.log('[InternshipPostings] Dynamic categories:', dynamicCategories.length);
-
-        // Re-map post tags so they reference actual degree names from the DB
-        // (industryToDegreeTags guesses tags; this pass keeps only tags that exist in degree_programs).
-        const degreeNames = new Set(this.availableDegreeFilters.filter(Boolean));
-        const remappedPosts = this.posts().map((p) => ({
-          ...p,
-          tags: (p.tags || []).filter((t) => degreeNames.has(t)),
-        }));
-        this.posts.set(remappedPosts);
-      } catch (degErr) {
-        console.error('[InternshipPostings] Failed to load degree programs:', degErr);
+      // Set selected degree to first available from DB
+      if (!this.selectedDegree && this.availableDegreeFilters.length > 0) {
+        this.selectedDegree = this.availableDegreeFilters[0];
       }
+
+      // Build dynamic categories grouped by department
+      const deptMap = new Map<string, { department: string; abbreviation: string; degrees: string[] }>();
+      programs.forEach((d) => {
+        const abbr = d.department_abbreviation || 'OTHER';
+        if (!deptMap.has(abbr)) {
+          deptMap.set(abbr, {
+            department: d.department || 'Other',
+            abbreviation: abbr,
+            degrees: [],
+          });
+        }
+        deptMap.get(abbr)!.degrees.push(d.name);
+      });
+
+      // Department-specific colors for category headers:
+      // SACE = rose/red, SECAP = blue, SHAS = emerald/green, SABH = amber/yellow
+      const departmentColors: Record<string, string> = {
+        SACE: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+        SECAP: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+        SHAS: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+        SABH: 'border-[#EAA724] bg-[#F1F5F9] bg-[#EAA724]',
+      };
+
+      const dynamicCategories = Array.from(deptMap.entries())
+        .filter(([, cat]) => cat.department !== 'GLOCAL') // exclude admin-only GLOCAL department
+        .map(([abbr, cat], idx) => {
+          const colorString = departmentColors[abbr] ?? this.colorPalette[idx % this.colorPalette.length];
+          const [borderColor, bgColor, dotColor] = colorString.split(' ');
+          return { ...cat, borderColor, bgColor, dotColor };
+        });
+
+      this.categories.set(dynamicCategories);
+      console.log('[InternshipPostings] Dynamic categories:', dynamicCategories.length);
+
+      // Re-map post tags so they reference actual degree names from the DB
+      // (industryToDegreeTags guesses tags; this pass keeps only tags that exist in degree_programs).
+      const degreeNames = new Set(this.availableDegreeFilters.filter(Boolean));
+      const remappedPosts = this.posts().map((p) => ({
+        ...p,
+        tags: (p.tags || []).filter((t) => degreeNames.has(t)),
+      }));
+      this.posts.set(remappedPosts);
 
       const mapped = this.posts().map((p) => ({ company: p.companyName, slots: p.slots, applicants: p.applicants }));
       console.log('[InternshipPostings] Mapped posts:', this.posts().length, mapped);
