@@ -235,7 +235,7 @@
       </div>
 
       <!-- FAQ Modal -->
-      <div *ngIf="showFaqModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div *ngIf="showFaqModal()" class="fixed inset-0 z-50 flex items-start justify-center p-4 pt-4">
         <!-- Backdrop -->
         <div
           class="fixed inset-0 bg-black/40 backdrop-blur-sm"
@@ -243,7 +243,7 @@
         ></div>
 
         <!-- Modal Card -->
-        <div class="relative w-full max-w-xl bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-8 overflow-hidden">
+        <div class="relative w-full max-w-xl max-h-[calc(100dvh-2rem)] bg-white rounded-3xl border border-[#E2E8F0]/80 shadow-2xl p-6 sm:p-8 overflow-y-auto">
           <!-- Header -->
           <div class="flex justify-between items-start mb-8">
             <div>
@@ -427,15 +427,6 @@
 
           </div>
 
-          <div class="mt-8 flex justify-end">
-            <button
-              type="button"
-              (click)="closeFaqModal()"
-              class="bg-[#1C3A63] hover:bg-[#162C49] text-white font-semibold px-8 py-2.5 rounded-xl shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#1C3A63] focus-visible:ring-offset-2"
-            >
-              Close
-            </button>
-          </div>
         </div>
       </div>
 
