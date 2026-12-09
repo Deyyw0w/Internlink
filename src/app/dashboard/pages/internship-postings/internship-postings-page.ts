@@ -91,6 +91,19 @@ export class InternshipPostingsPageComponent implements OnInit {
     this.profileService.profile()?.degree_program || ''
   );
 
+  /** The student's own department, synced from degree_programs via the
+   *  sync_profile_department trigger (profiles.department_name). */
+  readonly studentDepartment = computed(() =>
+    this.profileService.profile()?.department_name || ''
+  );
+
+  /** Only the categories that belong to the student's own department, so a
+   *  SABH student never sees the SECAP/SHAS section even when a posting is
+   *  tagged with degrees from multiple departments. */
+  readonly ownDepartmentCategories = computed(() =>
+    this.categories().filter((cat) => cat.department === this.studentDepartment())
+  );
+
   readonly availableDepartments = computed(() => {
     return [...new Set(this.categories().map((c) => c.department))]
       .filter((dept) => dept !== 'GLOCAL')

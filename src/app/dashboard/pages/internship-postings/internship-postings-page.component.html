@@ -41,7 +41,7 @@
 
   <!-- Cards Grid — Dynamic Categories from degree_programs table -->
   <section *ngIf="!loading() && !loadError()" class="w-full px-8 py-6 space-y-10">
-    <ng-container *ngFor="let cat of categories()">
+    <ng-container *ngFor="let cat of ownDepartmentCategories()">
       <div class="category-section space-y-4" *ngIf="hasPostsInCategory(cat.degrees)">
         <div class="category-bar flex items-center gap-3 mb-4 pl-4 py-2 rounded-r-2xl"
           [ngClass]="'border-l-4 ' + cat.borderColor + ' ' + cat.bgColor">
