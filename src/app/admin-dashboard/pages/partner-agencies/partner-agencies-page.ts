@@ -782,6 +782,13 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
 
     this.savingPosting.set(true);
     try {
+      // Validate required fields before sending to Supabase.
+      const positionTitle = this.postingEditPosition()?.trim();
+      if (!positionTitle) {
+        alert('Position title is required.');
+        return;
+      }
+
       // Look up the agency name so company_name (NOT NULL) is set on insert.
       const agency = this.agencies().find((a) => a.id === agencyId);
 
@@ -790,7 +797,7 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
         const newValues = {
           company_id: agencyId,
           company_name: agency?.name || null,
-          position_title: this.postingEditPosition(),
+          position_title: positionTitle,
           description: this.postingEditDescription() || null,
           application_deadline: this.postingEditDeadline() || null,
           eligible_degrees: this.postingEditEligibleDegrees().join(', ') || null,
@@ -819,7 +826,7 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
           eligible_degrees: target.eligible_degrees,
         };
         const newValues = {
-          position_title: this.postingEditPosition(),
+          position_title: positionTitle,
           description: this.postingEditDescription() || null,
           application_deadline: this.postingEditDeadline() || null,
           eligible_degrees: this.postingEditEligibleDegrees().join(', ') || null,
@@ -844,15 +851,11 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
       await this.loadAgencies();
       this.closePostingEdit();
     } catch (err: any) {
-      console.error('[PartnerAgencies] Save posting failed:', {
-        message: err?.message,
-        details: err?.details,
-        hint: err?.hint,
-        code: err?.code,
-        full: err,
-      });
+      // Log the complete error body for diagnosis.
+      console.error('[PartnerAgencies] Save posting failed:', JSON.stringify(err, null, 2));
+      const detail = err?.message || err?.details || err?.hint || String(err);
       alert(
-        `Failed to save posting details.\n\n${err?.message || err?.details || err}\n\nCheck browser console (F12 → Console) for full error.`
+        `Failed to save posting details.\n\n${detail}\n\nCheck browser console (F12 → Console) for full error JSON.`
       );
     } finally {
       this.savingPosting.set(false);
