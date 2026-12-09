@@ -684,6 +684,13 @@ export class AccountsManagementPageComponent implements OnInit {
     this.isAddingAccount.set(true);
 
     try {
+      // Save the admin's session before registering. authService.register()
+      // internally signs in as the newly created student (so auth.uid() works
+      // for the profile insert RLS policy), which would otherwise flip the
+      // session to the student and trigger the admin-dashboard route guard
+      // to redirect the admin away. We restore the admin's session afterwards.
+      const { data: { session: adminSession } } = await supabase.auth.getSession();
+
       // Pre-check: don't attempt Supabase Auth signUp if a profile already exists
       // with this email or student/staff ID. This avoids creating an orphaned Auth
       // user (signUp succeeds but a later step fails) that blocks retries with the
@@ -719,6 +726,15 @@ export class AccountsManagementPageComponent implements OnInit {
         mobile: this.sanitizeMobile(this.addForm().mobile),
         role: this.addForm().role,
       });
+
+      // Restore the admin's session so they stay on the admin dashboard
+      // instead of being redirected to the student dashboard by the route guard.
+      if (adminSession) {
+        await supabase.auth.setSession({
+          access_token: adminSession.access_token,
+          refresh_token: adminSession.refresh_token,
+        });
+      }
 
       if (!result.success) {
         console.error('[AccountsManagement] Register result error:', result.error);
