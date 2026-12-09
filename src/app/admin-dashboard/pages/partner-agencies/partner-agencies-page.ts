@@ -20,7 +20,6 @@ export interface AgencyCard {
   slots: number;               // how many students can apply to this agency
   status: 'active' | 'inactive';
   initials: string;
-  email: string | null;        // company contact email
 }
 
 export interface InternshipPostingRow {
@@ -53,7 +52,6 @@ interface CompanyRow {
   is_active: boolean;
   slots: number | null;        // requires: ALTER TABLE companies ADD COLUMN IF NOT EXISTS slots integer default 0;
   country_id: string | null;   // FK into countries table
-  email: string | null;        // company contact email (NOT NULL on internship_postings.company_email)
 }
 
 @Component({
@@ -359,7 +357,7 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
       // 2. Load companies from Supabase (now includes country_id).
       const { data: companies, error: companiesError } = await supabase
         .from('companies')
-        .select('id, name, address, industry, is_active, slots, country_id, email')
+        .select('id, name, address, industry, is_active, slots, country_id')
         .order('name', { ascending: true });
 
       if (companiesError) throw companiesError;
@@ -394,7 +392,6 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
           slots: Number(r.slots) || 0,
           status: r.is_active ? 'active' : 'inactive',
           initials: this.initialsFromName(r.name),
-          email: r.email || null,
         }))
       );
 
