@@ -775,14 +775,10 @@ export class PartnerAgenciesPageComponent implements OnInit, OnDestroy {
     if (!agencyId) return;
 
     const postings = this.postingsForAgency(agencyId);
-    if (postings.length === 0) {
-      alert('No posting found for this agency.');
-      return;
-    }
 
     // If no posting exists yet, create one; otherwise update the first linked posting.
     const target = postings[0];
-    const isCreate = !target.id;
+    const isCreate = !target || !target.id;
 
     this.savingPosting.set(true);
     try {
